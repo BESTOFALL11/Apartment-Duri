@@ -15,36 +15,40 @@ const Marquee: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-brand-primary/10 border-y-2 border-brand-primary/30 overflow-hidden relative z-20">
+    <div className="w-full bg-gradient-to-r from-sky-50 via-white to-sky-50 border-y border-brand-primary/20 overflow-hidden relative z-20 shadow-sm">
+      {/* Edge Vignette / Gradient Masks */}
+      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
+
       {/* Scrolling amenities text */}
       <div className="py-4 md:py-5">
-        <div className="flex w-[200%] animate-scroll whitespace-nowrap">
+        <div className="flex w-[200%] animate-scroll whitespace-nowrap hover:[animation-play-state:paused]">
           <div className="flex items-center space-x-8 md:space-x-12 px-6">
             {items.map((text, i) => (
-              <span key={i} className="text-brand-primary font-bold tracking-[0.15em] text-base md:text-lg">
+              <span
+                key={i}
+                className={`font-bold tracking-[0.18em] text-sm md:text-base ${
+                  text === '✦' ? 'text-sky-400 text-xs' : 'text-slate-800'
+                }`}
+              >
                 {text}
               </span>
             ))}
           </div>
           <div className="flex items-center space-x-8 md:space-x-12 px-6">
             {items.map((text, i) => (
-              <span key={`dup-${i}`} className="text-brand-primary font-bold tracking-[0.15em] text-base md:text-lg">
+              <span
+                key={`dup-${i}`}
+                className={`font-bold tracking-[0.18em] text-sm md:text-base ${
+                  text === '✦' ? 'text-sky-400 text-xs' : 'text-slate-800'
+                }`}
+              >
                 {text}
               </span>
             ))}
           </div>
         </div>
       </div>
-
-      {/* View Amenities button - below the scrolling text */}
-      <button
-        onClick={scrollToAmenities}
-        className="w-full flex items-center justify-center gap-2 py-3 bg-brand-primary text-white font-bold text-sm md:text-base uppercase tracking-wide hover:bg-brand-primary/90 transition-colors cursor-pointer"
-        aria-label="View all amenities"
-      >
-        <span>View All Amenities</span>
-        <ChevronDown size={18} className="animate-bounce" />
-      </button>
     </div>
   );
 };

@@ -156,7 +156,52 @@ const Showcase: React.FC = () => {
   );
 };
 
+const FLOOR_PLAN_ROOMS = [
+  {
+    id: 'balcony',
+    label: 'Balcony (Sea View)',
+    badge: 'Sea View',
+    d: 'M 20 40 H 580 A 10 10 0 0 1 590 50 V 90 A 10 10 0 0 1 580 100 H 20 A 10 10 0 0 1 10 90 V 50 A 10 10 0 0 1 20 40 Z',
+    x: 300,
+    y: 70,
+  },
+  {
+    id: 'living',
+    label: 'Living Area',
+    badge: 'Sofa Bed & TV',
+    d: 'M 20 110 H 340 V 300 A 10 10 0 0 1 330 310 H 20 A 10 10 0 0 1 10 300 V 110 Z',
+    x: 175,
+    y: 210,
+  },
+  {
+    id: 'kitchen',
+    label: 'Kitchen',
+    badge: 'Equipped Kitchenette',
+    d: 'M 350 110 H 580 A 10 10 0 0 1 590 120 V 190 H 350 V 110 Z',
+    x: 470,
+    y: 150,
+  },
+  {
+    id: 'bedroom',
+    label: 'Bedroom',
+    badge: 'Soundproof Double Bed',
+    d: 'M 350 200 H 480 V 300 A 10 10 0 0 1 470 310 H 350 V 200 Z',
+    x: 415,
+    y: 255,
+  },
+  {
+    id: 'bath',
+    label: 'Bath',
+    badge: 'Shower & Fresh Towels',
+    d: 'M 490 200 H 580 A 10 10 0 0 1 590 210 V 300 A 10 10 0 0 1 580 310 H 490 V 200 Z',
+    x: 540,
+    y: 255,
+  },
+];
+
 const InteractiveFloorPlan: React.FC = () => {
+  const [hoveredRoom, setHoveredRoom] = useState<string | null>(null);
+
   const scrollToRoom = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -164,117 +209,115 @@ const InteractiveFloorPlan: React.FC = () => {
     }
   };
 
-  const pathVariants = {
-    hidden: { pathLength: 0, opacity: 0 },
-    visible: {
-      pathLength: 1,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const RoomShape = ({ d, id, label, x, y }: { d: string, id: string, label: string, x: string, y: string }) => (
-    <motion.g
-      onClick={() => scrollToRoom(id)}
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.99 }}
-      className="group cursor-pointer"
-    >
-      <motion.path
-        d={d}
-        variants={pathVariants}
-        className="fill-white/90 transition-colors duration-300 stroke-slate-400 stroke-[3px] group-hover:fill-sky-50 group-hover:stroke-brand-primary"
-      />
-      <motion.text
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.2 }}
-        x={x}
-        y={y}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        className="text-sm md:text-base font-bold fill-slate-600 pointer-events-none uppercase tracking-wider transition-colors duration-300 group-hover:fill-brand-primary font-sans select-none"
-      >
-        {label}
-      </motion.text>
-    </motion.g>
-  );
-
   return (
-    <div className="max-w-5xl mx-auto px-4 mb-16 md:mb-40">
+    <div className="max-w-5xl mx-auto px-4 mb-16 md:mb-36">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="glass-card p-4 md:p-12 rounded-2xl md:rounded-[3rem] relative overflow-hidden"
+        transition={{ duration: 0.5 }}
+        className="glass-card p-6 md:p-12 rounded-3xl md:rounded-[3rem] relative overflow-hidden shadow-soft border border-slate-200/80 bg-white"
       >
-        <div className="absolute top-0 right-0 p-8 opacity-10">
-          <svg width="200" height="200" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="20" fill="none" />
+        {/* Header Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-slate-100 pb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-3 w-3 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-primary"></span>
+            </span>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-700">
+              Interactive Floor Plan
+            </span>
+          </div>
+          <span className="text-xs font-semibold text-brand-primary bg-sky-50 px-3 py-1 rounded-full border border-sky-100 w-fit">
+            {hoveredRoom
+              ? `Click to view ${hoveredRoom.toUpperCase()} photos ↓`
+              : 'Click any space to view photos'}
+          </span>
+        </div>
+
+        {/* SVG Blueprint Diagram */}
+        <div className="aspect-[4/5] md:aspect-[2.2/1] w-full relative rounded-2xl overflow-hidden bg-slate-50/70 border border-slate-200 p-2 md:p-4">
+          <svg
+            viewBox="0 0 600 350"
+            className="w-full h-full select-none"
+            style={{ filter: 'drop-shadow(0 4px 12px rgba(15,23,42,0.06))' }}
+          >
+            <defs>
+              {/* Subtle architectural grid pattern */}
+              <pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" strokeWidth="0.75" />
+              </pattern>
+            </defs>
+
+            {/* Grid background */}
+            <rect width="600" height="350" fill="url(#blueprintGrid)" />
+
+            {/* Room Shapes */}
+            {FLOOR_PLAN_ROOMS.map((room) => {
+              const isHovered = hoveredRoom === room.id;
+              return (
+                <g
+                  key={room.id}
+                  onClick={() => scrollToRoom(room.id)}
+                  onMouseEnter={() => setHoveredRoom(room.id)}
+                  onMouseLeave={() => setHoveredRoom(null)}
+                  className="cursor-pointer transition-all duration-200 group"
+                >
+                  <path
+                    d={room.d}
+                    fill={isHovered ? '#E0F2FE' : '#FFFFFF'}
+                    stroke={isHovered ? '#0284C7' : '#94A3B8'}
+                    strokeWidth={isHovered ? '3.5' : '2.5'}
+                    className="transition-colors duration-200"
+                    style={{
+                      filter: isHovered
+                        ? 'drop-shadow(0 6px 12px rgba(2,132,199,0.2))'
+                        : 'drop-shadow(0 2px 4px rgba(0,0,0,0.03))'
+                    }}
+                  />
+                  <text
+                    x={room.x}
+                    y={room.y}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={isHovered ? '#0284C7' : '#1E293B'}
+                    className="text-sm md:text-base font-bold font-sans uppercase tracking-wider select-none pointer-events-none transition-colors duration-200"
+                  >
+                    {room.label}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Doors / Entryways */}
+            <path d="M 150 100 V 110" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
+            <path d="M 400 100 V 110" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
+            <path d="M 340 140 H 350" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
+            <path d="M 340 250 H 350" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
           </svg>
         </div>
 
-        <div className="absolute top-8 left-0 w-full text-center z-10 pointer-events-none">
-          <span className="text-brand-primary text-[10px] font-bold tracking-[0.3em] uppercase opacity-70">Interactive Layout</span>
-        </div>
-
-        <div className="aspect-[4/5] md:aspect-[2.2/1] w-full mt-4 md:mt-8">
-          <motion.svg
-            viewBox="0 0 600 350"
-            className="w-full h-full select-none"
-            style={{ filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.15))' }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <RoomShape
-              id="balcony"
-              label="Balcony"
-              d="M 20 40 H 580 A 10 10 0 0 1 590 50 V 90 A 10 10 0 0 1 580 100 H 20 A 10 10 0 0 1 10 90 V 50 A 10 10 0 0 1 20 40 Z"
-              x="300" y="70"
-            />
-            <RoomShape
-              id="living"
-              label="Living Area"
-              d="M 20 110 H 340 V 300 A 10 10 0 0 1 330 310 H 20 A 10 10 0 0 1 10 300 V 110 Z"
-              x="175" y="210"
-            />
-            <RoomShape
-              id="kitchen"
-              label="Kitchen"
-              d="M 350 110 H 580 A 10 10 0 0 1 590 120 V 190 H 350 V 110 Z"
-              x="470" y="150"
-            />
-            <RoomShape
-              id="bedroom"
-              label="Bedroom"
-              d="M 350 200 H 480 V 300 A 10 10 0 0 1 470 310 H 350 V 200 Z"
-              x="415" y="255"
-            />
-            <RoomShape
-              id="bath"
-              label="Bath"
-              d="M 490 200 H 580 A 10 10 0 0 1 590 210 V 300 A 10 10 0 0 1 580 310 H 490 V 200 Z"
-              x="540" y="255"
-            />
-
-            {/* Doors/Connectors */}
-            <motion.path d="M 150 100 V 110" variants={pathVariants} className="stroke-slate-300 stroke-[2px]" />
-            <motion.path d="M 400 100 V 110" variants={pathVariants} className="stroke-slate-300 stroke-[2px]" />
-            <motion.path d="M 340 140 H 350" variants={pathVariants} className="stroke-slate-300 stroke-[2px]" />
-            <motion.path d="M 340 250 H 350" variants={pathVariants} className="stroke-slate-300 stroke-[2px]" />
-          </motion.svg>
-        </div>
-
-        <div className="mt-8 text-center">
-          <span className="text-xs text-slate-500 flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
-            Select a space to view details
-          </span>
+        {/* Quick-Access Room Chips */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          {FLOOR_PLAN_ROOMS.map((room) => {
+            const isHovered = hoveredRoom === room.id;
+            return (
+              <button
+                key={room.id}
+                onClick={() => scrollToRoom(room.id)}
+                onMouseEnter={() => setHoveredRoom(room.id)}
+                onMouseLeave={() => setHoveredRoom(null)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                  isHovered
+                    ? 'bg-brand-primary text-white border-brand-primary shadow-sm scale-105'
+                    : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/80 border-slate-200'
+                }`}
+              >
+                {room.label} ↓
+              </button>
+            );
+          })}
         </div>
       </motion.div>
     </div>
@@ -359,36 +402,41 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, index, onFullscreen }) 
                 </AnimatePresence>
               </div>
 
+              {/* Image Counter Badge */}
+              <div className="absolute top-4 right-4 z-20 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-xs font-semibold border border-white/25 tracking-wider select-none shadow-sm">
+                {currentImageIndex + 1} / {room.images.length}
+              </div>
+
               {/* Controls */}
-              <div className="absolute inset-x-0 bottom-0 p-6 flex items-center justify-between z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/50 to-transparent">
-                <div className="flex space-x-4">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-center justify-between z-20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-black/60 via-black/20 to-transparent">
+                <div className="flex space-x-3">
                   <button
                     onClick={handlePrev}
-                    className="p-3 rounded-full bg-white/30 text-white hover:bg-white hover:text-brand-primary transition-colors shadow-lg border border-white/20"
+                    className="p-2.5 sm:p-3 rounded-full bg-white/40 text-white hover:bg-white hover:text-brand-primary transition-all shadow-lg border border-white/30 active:scale-95 cursor-pointer backdrop-blur-sm"
                     aria-label="Previous image"
                   >
-                    <ChevronLeft size={20} />
+                    <ChevronLeft size={18} />
                   </button>
                   <button
                     onClick={handleNext}
-                    className="p-3 rounded-full bg-white/30 text-white hover:bg-white hover:text-brand-primary transition-colors shadow-lg border border-white/20"
+                    className="p-2.5 sm:p-3 rounded-full bg-white/40 text-white hover:bg-white hover:text-brand-primary transition-all shadow-lg border border-white/30 active:scale-95 cursor-pointer backdrop-blur-sm"
                     aria-label="Next image"
                   >
-                    <ChevronRight size={20} />
+                    <ChevronRight size={18} />
                   </button>
                 </div>
 
                 <button
                   onClick={() => onFullscreen(room.images, currentImageIndex)}
-                  className="p-3 rounded-full bg-white/20 text-white hover:bg-white hover:text-brand-primary backdrop-blur-md transition-all shadow-lg border border-white/20 hover:scale-110"
+                  className="p-2.5 sm:p-3 rounded-full bg-white/30 text-white hover:bg-white hover:text-brand-primary backdrop-blur-md transition-all shadow-lg border border-white/30 hover:scale-105 active:scale-95 cursor-pointer"
                   aria-label="View fullscreen"
                 >
-                  <Maximize2 size={20} />
+                  <Maximize2 size={18} />
                 </button>
               </div>
 
               {/* Dots */}
-              <div className="absolute top-6 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
+              <div className="absolute top-5 left-1/2 -translate-x-1/2 flex space-x-1.5 z-20">
                 {room.images.map((_, idx) => (
                   <button
                     key={idx}
@@ -396,10 +444,11 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, index, onFullscreen }) 
                       setDirection(idx > currentImageIndex ? 1 : -1);
                       setCurrentImageIndex(idx);
                     }}
-                    className={`h-1.5 rounded-full transition-all duration-300 shadow-sm ${idx === currentImageIndex
-                      ? 'bg-white w-8'
-                      : 'bg-white/40 w-4 hover:bg-white/80'
-                      }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 shadow-sm cursor-pointer ${
+                      idx === currentImageIndex
+                        ? 'bg-white w-7'
+                        : 'bg-white/40 w-3 hover:bg-white/80'
+                    }`}
                     aria-label={`Go to image ${idx + 1}`}
                   />
                 ))}
@@ -417,27 +466,36 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, index, onFullscreen }) 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="glass-card p-5 md:p-10 rounded-2xl md:rounded-[2.5rem]"
+              className="glass-card p-6 md:p-10 rounded-2xl md:rounded-[2.5rem] shadow-soft"
             >
               <div className="flex items-center space-x-4 mb-4">
                 <span className="text-3xl font-bold text-brand-primary drop-shadow-[0_0_15px_rgba(2,132,199,0.2)]">0{index + 1}</span>
                 <div className="h-[1px] bg-slate-200 flex-grow"></div>
               </div>
 
-              <h3 className="text-2xl md:text-4xl font-serif font-medium text-brand-dark mb-4">
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-brand-dark mb-3">
                 {room.title}
               </h3>
 
-              <p className="text-slate-600 leading-relaxed font-light text-base">
+              <p className="text-slate-600 leading-relaxed font-light text-sm md:text-base">
                 {room.description}
               </p>
 
               <div className="flex flex-wrap gap-2 mt-6">
                 {room.features.map((feature, idx) => (
-                  <span key={idx} className="px-3 py-1 bg-slate-50 border border-slate-200 rounded-full text-xs text-slate-600 font-medium hover:border-brand-primary/30 transition-colors">
+                  <span key={idx} className="px-3 py-1 bg-slate-100/80 border border-slate-200/80 rounded-full text-xs text-slate-700 font-medium hover:border-brand-primary/40 transition-colors">
                     {feature}
                   </span>
                 ))}
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a
+                  href="#book"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:text-sky-700 tracking-wider uppercase transition-colors"
+                >
+                  Book Your Stay <span className="inline-block transition-transform hover:translate-x-0.5">→</span>
+                </a>
               </div>
             </motion.div>
           </div>

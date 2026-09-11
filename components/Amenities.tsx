@@ -50,17 +50,23 @@ const Amenities: React.FC = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="group p-6 md:p-8 rounded-xl md:rounded-[2rem] bg-white border border-slate-100/50 shadow-sm md:hover:shadow-md transition-shadow duration-300 relative overflow-hidden"
+              whileHover={{ y: -4, scale: 1.01 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="group p-6 md:p-8 rounded-2xl md:rounded-[2rem] bg-white/90 backdrop-blur-sm border border-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-sky-500/5 hover:border-sky-300/60 transition-all duration-300 relative overflow-hidden cursor-default"
             >
               {/* Hover Gradient Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-sky-100/40 via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="h-16 w-16 rounded-2xl bg-slate-50 group-hover:bg-white flex items-center justify-center text-brand-primary mb-6 transition-colors duration-500 border border-slate-100 shadow-sm group-hover:shadow-md group-hover:text-brand-secondary">
-                  <item.icon size={32} strokeWidth={1.5} />
+                <div className="h-14 w-14 rounded-2xl bg-sky-50 group-hover:bg-brand-primary flex items-center justify-center text-brand-primary group-hover:text-white mb-5 transition-all duration-300 border border-sky-100/80 shadow-sm group-hover:shadow-glow-sm group-hover:scale-105">
+                  <item.icon size={28} strokeWidth={1.75} />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-brand-dark tracking-wide group-hover:text-brand-primary transition-colors">{item.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed font-light group-hover:text-slate-600 transition-colors">{item.description}</p>
+                <h3 className="text-lg md:text-xl font-bold mb-2.5 text-brand-dark tracking-wide group-hover:text-brand-primary transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed font-light">
+                  {item.description}
+                </p>
               </div>
             </motion.div>
           ))}

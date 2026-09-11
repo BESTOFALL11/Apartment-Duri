@@ -67,36 +67,38 @@ const Location: React.FC = () => {
                 cafes, and shops.
               </p>
 
-              <ul className="space-y-4 mb-10">
+              <ul className="space-y-3.5 mb-10">
                 {[
-                  "Direct beach access within walking distance",
-                  "Close to traditional Greek tavernas",
-                  "Easy access to local markets and shops",
-                  "Quiet, residential neighborhood"
+                  "Direct beach access within 100m walking distance",
+                  "Close to traditional Greek tavernas & cafes",
+                  "Supermarket just 50m away for easy groceries",
+                  "Quiet residential setting with easy street parking"
                 ].map((item, index) => (
                   <motion.li
                     key={index}
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1 }}
-                    className="flex items-center text-slate-700"
+                    transition={{ delay: 0.3 + index * 0.1 }}
+                    className="flex items-center text-slate-700 font-medium text-sm md:text-base group/item"
                   >
-                    <span className="h-2 w-2 rounded-full bg-brand-primary mr-4 shadow-sm flex-shrink-0"></span>
-                    {item}
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand-primary mr-3.5 shadow-glow-sm flex-shrink-0 group-hover/item:scale-125 transition-transform"></span>
+                    <span>{item}</span>
                   </motion.li>
                 ))}
               </ul>
 
-              <a
+              <motion.a
                 href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-8 py-4 bg-brand-text text-white rounded-full font-bold text-lg transition-all hover:bg-brand-primary hover:scale-105 shadow-lg group"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center px-8 py-4 bg-brand-dark text-white rounded-full font-bold text-base md:text-lg transition-all hover:bg-brand-primary shadow-lg hover:shadow-glow group cursor-pointer"
               >
-                <MapPin className="mr-2" size={20} />
-                View on Google Maps
-                <ExternalLink className="ml-2 opacity-50 group-hover:opacity-100 transition-opacity" size={16} />
-              </a>
+                <MapPin className="mr-2.5 text-sky-400 group-hover:text-white transition-colors" size={20} />
+                <span>Open in Google Maps</span>
+                <ExternalLink className="ml-2.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" size={16} />
+              </motion.a>
             </div>
           </motion.div>
 

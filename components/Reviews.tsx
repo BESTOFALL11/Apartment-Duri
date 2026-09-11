@@ -122,35 +122,49 @@ const Reviews: React.FC = () => {
                         <motion.div
                             key={index}
                             variants={itemVariants}
-                            className="group p-6 md:p-8 rounded-xl md:rounded-[2rem] bg-white border border-slate-100/50 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden"
+                            whileHover={{ y: -5, scale: 1.01 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="group p-6 md:p-8 rounded-2xl md:rounded-[2rem] bg-white/95 backdrop-blur-sm border border-slate-200/70 shadow-sm hover:shadow-xl hover:shadow-sky-500/5 hover:border-sky-300/60 transition-all duration-300 relative overflow-hidden flex flex-col justify-between"
                         >
                             {/* Quote Icon */}
-                            <Quote className="absolute top-6 right-6 w-10 h-10 text-slate-100 group-hover:text-sky-100 transition-colors" />
+                            <Quote className="absolute top-6 right-6 w-12 h-12 text-slate-100/80 group-hover:text-sky-100 transition-colors pointer-events-none" />
 
-                            {/* Rating */}
-                            <div className="flex items-center gap-2 mb-4">
-                                <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-primary/10 text-brand-primary font-bold text-sm">
-                                    {review.rating}
-                                </span>
-                                <div className="flex gap-0.5">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
-                                    ))}
+                            <div>
+                                {/* Rating & Star row */}
+                                <div className="flex items-center justify-between gap-2 mb-4">
+                                    <div className="flex items-center gap-2.5">
+                                        <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-sky-50 text-brand-primary font-bold text-sm border border-sky-100">
+                                            ★ {review.rating.toFixed(1)}
+                                        </span>
+                                        <div className="flex gap-0.5">
+                                            {[...Array(5)].map((_, i) => (
+                                                <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                                        Verified Stay
+                                    </span>
                                 </div>
+
+                                {/* Review Text */}
+                                <p className="text-slate-600 text-sm leading-relaxed mb-6 relative z-10 font-light italic">
+                                    "{review.text}"
+                                </p>
                             </div>
 
-                            {/* Review Text */}
-                            <p className="text-slate-600 text-sm leading-relaxed mb-6 relative z-10">
-                                "{review.text}"
-                            </p>
-
                             {/* Reviewer Info */}
-                            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                                <div>
-                                    <p className="font-semibold text-brand-dark">{review.name}</p>
-                                    <p className="text-xs text-slate-400">{review.country}</p>
+                            <div className="flex items-center justify-between border-t border-slate-100 pt-4 mt-auto">
+                                <div className="flex items-center gap-2.5">
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-primary to-sky-400 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                                        {review.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold text-brand-dark text-sm">{review.name}</p>
+                                        <p className="text-xs text-slate-400">{review.country}</p>
+                                    </div>
                                 </div>
-                                <span className="text-xs text-slate-400">{review.date}</span>
+                                <span className="text-xs text-slate-400 font-medium">{review.date}</span>
                             </div>
                         </motion.div>
                     ))}
