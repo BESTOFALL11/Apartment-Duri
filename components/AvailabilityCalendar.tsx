@@ -1,347 +1,617 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Calendar, RefreshCw } from 'lucide-react';
-
-// Types
-interface Booking {
-    id: string;
-    startDate: string;
-    endDate: string;
-    source: 'booking.com' | 'manual';
-}
-
-interface CalendarDay {
-    date: Date;
-    isCurrentMonth: boolean;
-    isToday: boolean;
-    isBooked: boolean;
-    isPast: boolean;
-}
-
-// Helper functions
-const getDaysInMonth = (year: number, month: number): number => {
-    return new Date(year, month + 1, 0).getDate();
-};
-
-const getFirstDayOfMonth = (year: number, month: number): number => {
-    return new Date(year, month, 1).getDay();
-};
-
-const formatDate = (date: Date): string => {
-    return date.toISOString().split('T')[0];
-};
-
-const isDateInRange = (date: Date, startDate: string, endDate: string): boolean => {
-    const d = formatDate(date);
-    return d >= startDate && d <= endDate;
-};
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Calendar as CalendarIcon,
+  RefreshCw,
+  AlertCircle,
+  ExternalLink,
+  Info,
+} from 'lucide-react';
+import { BookingRange, SelectedDateRange } from '../types';
+import { BOOKING_COM_URL, asset } from '../constants';
 
 const MONTH_NAMES = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-// iCal parser for Booking.com
-const parseICalData = (icalData: string): Booking[] => {
-    const bookings: Booking[] = [];
-    const events = icalData.split('BEGIN:VEVENT');
+// Local-calendar date helpers — ZERO UTC shift bugs for UTC+1/UTC+2/UTC+3 European guests
+export const toYMD = (year: number, monthIndex: number, day: number): string =>
+  `${String(year).padStart(4, '0')}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
-    events.forEach((event, index) => {
-        if (index === 0) return; // Skip header
+export const dateToYMD = (date: Date): string =>
+  toYMD(date.getFullYear(), date.getMonth(), date.getDate());
 
-        const startMatch = event.match(/DTSTART(?:;VALUE=DATE)?:(\d{8})/);
-        const endMatch = event.match(/DTEND(?:;VALUE=DATE)?:(\d{8})/);
-
-        if (startMatch && endMatch) {
-            const startDate = `${startMatch[1].slice(0, 4)}-${startMatch[1].slice(4, 6)}-${startMatch[1].slice(6, 8)}`;
-            // iCal end dates are exclusive, so subtract one day
-            const endDateRaw = new Date(
-                parseInt(endMatch[1].slice(0, 4)),
-                parseInt(endMatch[1].slice(4, 6)) - 1,
-                parseInt(endMatch[1].slice(6, 8)) - 1
-            );
-            const endDate = formatDate(endDateRaw);
-
-            bookings.push({
-                id: `ical-${index}`,
-                startDate,
-                endDate,
-                source: 'booking.com'
-            });
-        }
-    });
-
-    return bookings;
+export const parseYMD = (ymd: string): Date => {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return new Date(y, m - 1, d);
 };
 
-const AvailabilityCalendar: React.FC = () => {
-    const [currentDate, setCurrentDate] = useState(new Date());
-    const [bookings, setBookings] = useState<Booking[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [lastSync, setLastSync] = useState<Date | null>(null);
-    const [syncing, setSyncing] = useState(false);
+export const diffDays = (startYMD: string, endYMD: string): number => {
+  const [sy, sm, sd] = startYMD.split('-').map(Number);
+  const [ey, em, ed] = endYMD.split('-').map(Number);
+  const utcStart = Date.UTC(sy, sm - 1, sd);
+  const utcEnd = Date.UTC(ey, em - 1, ed);
+  return Math.round((utcEnd - utcStart) / 86400000);
+};
 
-    const currentYear = currentDate.getFullYear();
-    const currentMonth = currentDate.getMonth();
-    const today = new Date();
+export const formatDisplayDate = (ymd: string): string => {
+  const d = parseYMD(ymd);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
 
-    // Fetch bookings from Booking.com iCal
-    const fetchBookings = async () => {
-        setSyncing(true);
+const getDaysInMonth = (year: number, monthIndex: number): number =>
+  new Date(year, monthIndex + 1, 0).getDate();
+
+// Monday-first grid offset (0 = Mon ... 6 = Sun) — standard across Europe/Greece
+const getMondayFirstOffset = (year: number, monthIndex: number): number => {
+  const jsDay = new Date(year, monthIndex, 1).getDay();
+  return (jsDay + 6) % 7;
+};
+
+interface AvailabilityPayload {
+  status: 'ok' | 'unconfigured' | 'error';
+  syncedAt: string | null;
+  source?: string;
+  bookings: BookingRange[];
+}
+
+interface FirestoreDoc {
+  name?: string;
+  fields?: {
+    startDate?: { stringValue?: string };
+    endDate?: { stringValue?: string };
+    source?: { stringValue?: string };
+  };
+}
+
+interface AvailabilityCalendarProps {
+  selectedRange: SelectedDateRange;
+  onSelectRange: (range: SelectedDateRange) => void;
+}
+
+const FIRESTORE_BOOKINGS_URL =
+  'https://firestore.googleapis.com/v1/projects/apartment-duri/databases/(default)/documents/bookings?pageSize=200';
+
+const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
+  selectedRange,
+  onSelectRange,
+}) => {
+  const todayYMD = useMemo(() => dateToYMD(new Date()), []);
+  const todayDate = useMemo(() => parseYMD(todayYMD), [todayYMD]);
+
+  const [viewYear, setViewYear] = useState(todayDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState(todayDate.getMonth());
+  const [bookings, setBookings] = useState<BookingRange[]>([]);
+  const [syncStatus, setSyncStatus] = useState<'loading' | 'ok' | 'error' | 'unconfigured'>('loading');
+  const [syncedAt, setSyncedAt] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [selectionHint, setSelectionHint] = useState<string | null>(null);
+
+  const fetchAvailability = useCallback(async () => {
+    setSyncing(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const apiEndpoint = import.meta.env.VITE_CALENDAR_API_URL?.trim();
+      const primaryUrl = apiEndpoint
+        ? `${apiEndpoint}${apiEndpoint.includes('?') ? '&' : '?'}t=${Date.now()}`
+        : `${asset('data/availability.json')}?t=${Date.now()}`;
+
+      const res = await fetch(primaryUrl, {
+        signal: controller.signal,
+        cache: 'no-store',
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload: AvailabilityPayload = await res.json();
+
+      let mergedBookings: BookingRange[] = Array.isArray(payload.bookings) ? payload.bookings : [];
+
+      // Optional zero-SDK Firestore merge (opt-in via VITE_ENABLE_FIRESTORE_BOOKINGS=true
+      // once public-read Firestore rules are enabled for the 'bookings' collection)
+      if (import.meta.env.VITE_ENABLE_FIRESTORE_BOOKINGS === 'true') {
         try {
-            // Add cache buster to ensure proxies treat it as a new URL
-            const timestamp = new Date().getTime();
-            const ICAL_URL = `https://ical.booking.com/v1/export?t=ca8fbb03-b908-40b9-bcf9-37121756164d&cb=${timestamp}`;
+          const fsCtrl = new AbortController();
+          const fsTimeout = setTimeout(() => fsCtrl.abort(), 3500);
+          const fsRes = await fetch(FIRESTORE_BOOKINGS_URL, { signal: fsCtrl.signal });
+          clearTimeout(fsTimeout);
 
-            // Try multiple CORS proxies in order of reliability
-            const proxies = [
-                `https://api.codetabs.com/v1/proxy/?quest=${ICAL_URL}`,
-                `https://corsproxy.io/?${encodeURIComponent(ICAL_URL)}`,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(ICAL_URL)}`,
-                `https://cors-anywhere.herokuapp.com/${ICAL_URL}`
-            ];
+          if (fsRes.ok) {
+            const fsData = await fsRes.json();
+            const docs: FirestoreDoc[] = Array.isArray(fsData?.documents) ? fsData.documents : [];
+            const manualBookings: BookingRange[] = docs.reduce<BookingRange[]>((acc, doc, idx) => {
+              const startDate = doc.fields?.startDate?.stringValue;
+              const endDate = doc.fields?.endDate?.stringValue;
+              if (startDate && endDate) {
+                acc.push({
+                  id: doc.name?.split('/').pop() || `manual-${idx}`,
+                  startDate,
+                  endDate,
+                  kind: 'manual',
+                  source: 'manual',
+                });
+              }
+              return acc;
+            }, []);
 
-            let icalData = '';
-
-            for (const proxyUrl of proxies) {
-                try {
-                    const response = await fetch(proxyUrl);
-                    if (response.ok) {
-                        icalData = await response.text();
-                        if (icalData.includes('VCALENDAR')) {
-                            break; // Valid iCal data received
-                        }
-                    }
-                } catch (e) {
-                    console.log('Proxy failed, trying next...');
-                    continue;
-                }
+            if (manualBookings.length > 0) {
+              mergedBookings = [...mergedBookings, ...manualBookings];
             }
-
-            if (icalData && icalData.includes('VCALENDAR')) {
-                const parsedBookings = parseICalData(icalData);
-                setBookings(parsedBookings);
-                setLastSync(new Date());
-            }
-            setLoading(false);
-        } catch (error) {
-            console.error('Failed to fetch bookings:', error);
-            setLoading(false);
+          }
+        } catch {
+          // Gracefully skip if Firestore is unreachable
         }
-        setSyncing(false);
-    };
+      }
 
-    useEffect(() => {
-        // Initial fetch
-        fetchBookings();
+      setBookings(mergedBookings);
+      setSyncedAt(payload.syncedAt || null);
+      setSyncStatus(payload.status === 'ok' ? 'ok' : payload.status || 'error');
+    } catch {
+      setBookings([]);
+      setSyncStatus('error');
+    } finally {
+      clearTimeout(timeout);
+      setSyncing(false);
+    }
+  }, []);
 
-        // Refresh every 30 minutes
-        const interval = setInterval(fetchBookings, 30 * 60 * 1000);
+  useEffect(() => {
+    fetchAvailability();
+    const interval = setInterval(fetchAvailability, 15 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchAvailability]);
 
-        return () => {
-            clearInterval(interval);
-        };
-    }, []);
-
-    // Generate calendar days
-    const generateCalendarDays = (): CalendarDay[] => {
-        const days: CalendarDay[] = [];
-        const daysInMonth = getDaysInMonth(currentYear, currentMonth);
-        const firstDay = getFirstDayOfMonth(currentYear, currentMonth);
-        const daysInPrevMonth = getDaysInMonth(currentYear, currentMonth - 1);
-
-        // Previous month days
-        for (let i = firstDay - 1; i >= 0; i--) {
-            const date = new Date(currentYear, currentMonth - 1, daysInPrevMonth - i);
-            days.push({
-                date,
-                isCurrentMonth: false,
-                isToday: false,
-                isBooked: bookings.some(b => isDateInRange(date, b.startDate, b.endDate)),
-                isPast: date < new Date(today.getFullYear(), today.getMonth(), today.getDate())
-            });
+  const getNightStatus = useCallback(
+    (ymd: string): 'available' | 'booked' | 'closed' => {
+      for (const b of bookings) {
+        if (ymd >= b.startDate && ymd <= b.endDate) {
+          return b.kind === 'closed' ? 'closed' : 'booked';
         }
+      }
+      return 'available';
+    },
+    [bookings]
+  );
 
-        // Current month days
-        for (let i = 1; i <= daysInMonth; i++) {
-            const date = new Date(currentYear, currentMonth, i);
-            const isToday = date.toDateString() === today.toDateString();
-            days.push({
-                date,
-                isCurrentMonth: true,
-                isToday,
-                isBooked: bookings.some(b => isDateInRange(date, b.startDate, b.endDate)),
-                isPast: date < new Date(today.getFullYear(), today.getMonth(), today.getDate())
-            });
-        }
+  // Check if any occupied night sits inside [checkIn, checkOut - 1 day]
+  const hasBlockedNightInRange = useCallback(
+    (checkIn: string, checkOut: string): boolean => {
+      const nights = diffDays(checkIn, checkOut);
+      if (nights <= 0) return true;
+      const start = parseYMD(checkIn);
+      for (let i = 0; i < nights; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        if (getNightStatus(dateToYMD(d)) !== 'available') return true;
+      }
+      return false;
+    },
+    [getNightStatus]
+  );
 
-        // Next month days (fill to complete 6 rows)
-        const remainingDays = 42 - days.length;
-        for (let i = 1; i <= remainingDays; i++) {
-            const date = new Date(currentYear, currentMonth + 1, i);
-            days.push({
-                date,
-                isCurrentMonth: false,
-                isToday: false,
-                isBooked: bookings.some(b => isDateInRange(date, b.startDate, b.endDate)),
-                isPast: false
-            });
-        }
+  const handleDayClick = (ymd: string, isPast: boolean, status: 'available' | 'booked' | 'closed') => {
+    if (syncStatus !== 'ok' || isPast) return;
 
-        return days;
-    };
+    const { checkIn, checkOut } = selectedRange;
 
-    const goToPrevMonth = () => {
-        setCurrentDate(new Date(currentYear, currentMonth - 1, 1));
-    };
+    // Starting a new selection
+    if (!checkIn || (checkIn && checkOut)) {
+      if (status !== 'available') {
+        setSelectionHint('That date is unavailable. Choose an available check-in date.');
+        return;
+      }
+      setSelectionHint('Now select your check-out date.');
+      onSelectRange({ checkIn: ymd, checkOut: null, nights: 0 });
+      return;
+    }
 
-    const goToNextMonth = () => {
-        setCurrentDate(new Date(currentYear, currentMonth + 1, 1));
-    };
+    // Clicked same or earlier date -> restart check-in
+    if (ymd <= checkIn) {
+      if (status !== 'available') {
+        setSelectionHint('Please choose an available check-in date.');
+        return;
+      }
+      setSelectionHint('Check-in updated. Now select your check-out date.');
+      onSelectRange({ checkIn: ymd, checkOut: null, nights: 0 });
+      return;
+    }
 
-    const goToToday = () => {
-        setCurrentDate(new Date());
-    };
+    // Check-out can fall on a date whose NIGHT is booked (morning checkout changeover!),
+    // as long as all nights strictly before checkOut are available.
+    if (hasBlockedNightInRange(checkIn, ymd)) {
+      setSelectionHint('Selected range crosses unavailable dates. Please choose open consecutive dates.');
+      return;
+    }
 
-    const days = generateCalendarDays();
+    const nights = diffDays(checkIn, ymd);
+    setSelectionHint(null);
+    onSelectRange({ checkIn, checkOut: ymd, nights });
+  };
 
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full"
-        >
-            {/* Calendar Container */}
-            <div
-                className="rounded-3xl overflow-hidden border border-white/40 shadow-xl"
-                style={{
-                    background: 'rgba(255, 255, 255, 0.7)',
-                    backdropFilter: 'blur(24px) saturate(180%)',
-                    WebkitBackdropFilter: 'blur(24px) saturate(180%)'
-                }}
-            >
-                {/* Header */}
-                <div className="px-6 py-5 border-b border-slate-100/50">
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-primary to-sky-400 flex items-center justify-center text-white shadow-md">
-                                <Calendar size={20} />
-                            </div>
-                            <div>
-                                <h3 className="text-lg font-bold text-brand-dark">Availability</h3>
-                                <p className="text-xs text-slate-500">Check open dates</p>
-                            </div>
-                        </div>
+  // Next upcoming Halkidiki summer season quick-jump pills (May–Sep)
+  const summerSeasonYear = todayDate.getMonth() >= 9 ? todayDate.getFullYear() + 1 : todayDate.getFullYear();
+  const quickMonths = [4, 5, 6, 7, 8]; // May..Sep (0-indexed)
 
-                        <button
-                            onClick={fetchBookings}
-                            disabled={syncing}
-                            className={`p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 transition-all ${syncing ? 'animate-spin' : ''}`}
-                            title="Refresh availability"
-                        >
-                            <RefreshCw size={18} />
-                        </button>
-                    </div>
+  const goPrevMonth = () => {
+    if (viewMonth === 0) {
+      setViewYear((y) => y - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
 
-                    {/* Month Navigation */}
-                    <div className="flex items-center justify-between">
-                        <button
-                            onClick={goToPrevMonth}
-                            className="p-2 rounded-xl hover:bg-slate-100 text-slate-600 transition-colors"
-                        >
-                            <ChevronLeft size={20} />
-                        </button>
+  const goNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewYear((y) => y + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
 
-                        <button
-                            onClick={goToToday}
-                            className="text-lg font-semibold text-brand-dark hover:text-brand-primary transition-colors"
-                        >
-                            {MONTH_NAMES[currentMonth]} {currentYear}
-                        </button>
+  const goToday = () => {
+    setViewYear(todayDate.getFullYear());
+    setViewMonth(todayDate.getMonth());
+  };
 
-                        <button
-                            onClick={goToNextMonth}
-                            className="p-2 rounded-xl hover:bg-slate-100 text-slate-600 transition-colors"
-                        >
-                            <ChevronRight size={20} />
-                        </button>
-                    </div>
-                </div>
+  const calendarCells = useMemo(() => {
+    const daysInMonth = getDaysInMonth(viewYear, viewMonth);
+    const offset = getMondayFirstOffset(viewYear, viewMonth);
+    const prevMonthYear = viewMonth === 0 ? viewYear - 1 : viewYear;
+    const prevMonthIdx = viewMonth === 0 ? 11 : viewMonth - 1;
+    const daysInPrev = getDaysInMonth(prevMonthYear, prevMonthIdx);
 
-                {/* Calendar Grid */}
-                <div className="p-4 md:p-6">
-                    {/* Day Headers */}
-                    <div className="grid grid-cols-7 gap-1 mb-2">
-                        {DAY_NAMES.map(day => (
-                            <div
-                                key={day}
-                                className="text-center text-xs font-semibold text-slate-400 uppercase tracking-wide py-2"
-                            >
-                                {day.slice(0, 1)}
-                                <span className="hidden sm:inline">{day.slice(1)}</span>
-                            </div>
-                        ))}
-                    </div>
+    const cells: {
+      ymd: string;
+      dayNum: number;
+      inCurrentMonth: boolean;
+      isToday: boolean;
+      isPast: boolean;
+      status: 'available' | 'booked' | 'closed';
+    }[] = [];
 
-                    {/* Date Grid */}
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={`${currentMonth}-${currentYear}`}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.2 }}
-                            className="grid grid-cols-7 gap-1"
-                        >
-                            {days.map((day, index) => (
-                                <div
-                                    key={index}
-                                    className={`
-                    relative aspect-square flex items-center justify-center rounded-xl text-sm font-medium transition-all
-                    ${!day.isCurrentMonth ? 'text-slate-300' : ''}
-                    ${day.isCurrentMonth && !day.isBooked && !day.isPast ? 'text-slate-700 hover:bg-emerald-50' : ''}
-                    ${day.isPast && day.isCurrentMonth ? 'text-slate-400' : ''}
-                    ${day.isToday ? 'ring-2 ring-brand-primary ring-offset-2' : ''}
-                    ${day.isBooked && day.isCurrentMonth ? 'bg-rose-100 text-rose-600' : ''}
-                    ${day.isBooked && !day.isCurrentMonth ? 'bg-rose-50 text-rose-300' : ''}
-                    ${!day.isBooked && day.isCurrentMonth && !day.isPast ? 'bg-emerald-50/50' : ''}
-                  `}
-                                >
-                                    {day.date.getDate()}
-                                    {day.isBooked && day.isCurrentMonth && (
-                                        <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-rose-400" />
-                                    )}
-                                </div>
-                            ))}
-                        </motion.div>
-                    </AnimatePresence>
+    for (let i = offset - 1; i >= 0; i--) {
+      const dayNum = daysInPrev - i;
+      const ymd = toYMD(prevMonthYear, prevMonthIdx, dayNum);
+      cells.push({
+        ymd,
+        dayNum,
+        inCurrentMonth: false,
+        isToday: ymd === todayYMD,
+        isPast: ymd < todayYMD,
+        status: getNightStatus(ymd),
+      });
+    }
 
-                    {/* Legend */}
-                    <div className="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-slate-100/50">
-                        <div className="flex items-center gap-2">
-                            <span className="w-3 h-3 rounded-full bg-emerald-100 border border-emerald-200" />
-                            <span className="text-xs text-slate-500">Available</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="w-3 h-3 rounded-full bg-rose-100 border border-rose-200" />
-                            <span className="text-xs text-slate-500">Booked</span>
-                        </div>
-                    </div>
+    for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+      const ymd = toYMD(viewYear, viewMonth, dayNum);
+      cells.push({
+        ymd,
+        dayNum,
+        inCurrentMonth: true,
+        isToday: ymd === todayYMD,
+        isPast: ymd < todayYMD,
+        status: getNightStatus(ymd),
+      });
+    }
 
-                    {/* Last Sync */}
-                    {lastSync && (
-                        <p className="text-center text-[10px] text-slate-400 mt-3">
-                            Synced with Booking.com • {lastSync.toLocaleTimeString()}
-                        </p>
-                    )}
-                </div>
+    const nextMonthYear = viewMonth === 11 ? viewYear + 1 : viewYear;
+    const nextMonthIdx = viewMonth === 11 ? 0 : viewMonth + 1;
+    // Dynamic 5- or 6-row grid — avoids empty trailing weeks on 5-row months
+    const totalCells = Math.ceil(cells.length / 7) * 7;
+    const remaining = totalCells - cells.length;
+    for (let dayNum = 1; dayNum <= remaining; dayNum++) {
+      const ymd = toYMD(nextMonthYear, nextMonthIdx, dayNum);
+      cells.push({
+        ymd,
+        dayNum,
+        inCurrentMonth: false,
+        isToday: ymd === todayYMD,
+        isPast: ymd < todayYMD,
+        status: getNightStatus(ymd),
+      });
+    }
+
+    return cells;
+  }, [viewYear, viewMonth, todayYMD, getNightStatus]);
+
+  const currentMonthAllUnavailable = useMemo(() => {
+    if (syncStatus !== 'ok') return false;
+    const futureDays = calendarCells.filter((c) => c.inCurrentMonth && !c.isPast);
+    return futureDays.length > 0 && futureDays.every((c) => c.status !== 'available');
+  }, [calendarCells, syncStatus]);
+
+  const isStale = useMemo(() => {
+    if (!syncedAt) return false;
+    const ageHours = (Date.now() - new Date(syncedAt).getTime()) / 3600000;
+    return ageHours > 24;
+  }, [syncedAt]);
+
+  const formattedSyncTime = useMemo(() => {
+    if (!syncedAt) return null;
+    try {
+      return new Date(syncedAt).toLocaleString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return null;
+    }
+  }, [syncedAt]);
+
+  return (
+    <div className="bg-white border border-sand-line rounded-3xl shadow-editorial overflow-hidden">
+      {/* Calendar Header */}
+      <div className="px-5 sm:px-7 py-5 border-b border-sand-line/80 bg-sand/40">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-aegean text-white flex items-center justify-center shrink-0">
+              <CalendarIcon size={19} aria-hidden="true" />
             </div>
-        </motion.div>
-    );
+            <div>
+              <h3 className="font-bold text-ink text-base sm:text-lg leading-tight">
+                Live Availability
+              </h3>
+              <p className="text-xs text-muted">
+                Click check-in &amp; check-out dates to pre-fill your inquiry
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={fetchAvailability}
+            disabled={syncing}
+            aria-label="Refresh Booking.com availability"
+            title="Refresh availability"
+            className="p-2.5 rounded-xl bg-white border border-sand-line text-muted hover:text-aegean hover:border-aegean/40 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw size={16} className={syncing ? 'animate-spin' : ''} />
+          </button>
+        </div>
+
+        {/* Month Navigation */}
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={goPrevMonth}
+            aria-label="Previous month"
+            className="p-2 rounded-xl hover:bg-sand-soft text-ink/80 hover:text-aegean transition-colors cursor-pointer"
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <button
+            type="button"
+            onClick={goToday}
+            aria-label="Return to current month"
+            className="font-serif text-2xl font-semibold text-ink hover:text-aegean transition-colors cursor-pointer"
+          >
+            {MONTH_NAMES[viewMonth]} {viewYear}
+          </button>
+
+          <button
+            type="button"
+            onClick={goNextMonth}
+            aria-label="Next month"
+            className="p-2 rounded-xl hover:bg-sand-soft text-ink/80 hover:text-aegean transition-colors cursor-pointer"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+
+        {/* Quick-Jump Summer Season Pills — single neat row even on 360px phones */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 mt-3.5">
+          <span className="text-[11px] font-medium text-muted">
+            Summer {summerSeasonYear}:
+          </span>
+          <div className="flex items-center justify-center gap-1.5">
+            {quickMonths.map((monthIdx) => {
+              const active = viewYear === summerSeasonYear && viewMonth === monthIdx;
+              return (
+                <button
+                  key={monthIdx}
+                  type="button"
+                  onClick={() => {
+                    setViewYear(summerSeasonYear);
+                    setViewMonth(monthIdx);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-aegean text-white'
+                      : 'bg-white border border-sand-line text-muted hover:text-aegean hover:border-aegean/40'
+                  }`}
+                >
+                  {SHORT_MONTHS[monthIdx]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Calendar Body */}
+      <div className="p-5 sm:p-7">
+        {/* Error / Unconfigured Alert — Never fakes green availability */}
+        {(syncStatus === 'error' || syncStatus === 'unconfigured') && (
+          <div
+            role="alert"
+            className="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-xs sm:text-sm flex items-start gap-3"
+          >
+            <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">Live Booking.com sync is temporarily unavailable.</p>
+              <p className="text-amber-900/80 mt-0.5">
+                Dates below cannot be verified right now. Please check live availability on{' '}
+                <a
+                  href={BOOKING_COM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold inline-flex items-center gap-1"
+                >
+                  Booking.com <ExternalLink size={12} />
+                </a>{' '}
+                or message us directly on WhatsApp.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Day Headers (Mon–Sun) */}
+        <div className="grid grid-cols-7 gap-1.5 mb-2">
+          {DAY_NAMES.map((day) => (
+            <div
+              key={day}
+              className="text-center text-[11px] font-semibold text-muted uppercase tracking-wider py-1.5"
+            >
+              {day}
+            </div>
+          ))}
+        </div>
+
+        {/* Loading Skeleton */}
+        {syncStatus === 'loading' ? (
+          <div className="grid grid-cols-7 gap-1.5" aria-busy="true" aria-label="Loading availability">
+            {Array.from({ length: 35 }).map((_, i) => (
+              <div
+                key={i}
+                className="aspect-square rounded-xl bg-sand-soft animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-7 gap-1.5" role="grid" aria-label={`${MONTH_NAMES[viewMonth]} ${viewYear}`}>
+            {calendarCells.map((cell) => {
+              const isCheckIn = selectedRange.checkIn === cell.ymd;
+              const isCheckOut = selectedRange.checkOut === cell.ymd;
+              const isInRange =
+                Boolean(selectedRange.checkIn && selectedRange.checkOut) &&
+                cell.ymd > selectedRange.checkIn! &&
+                cell.ymd < selectedRange.checkOut!;
+
+              const canCheckOutHere =
+                Boolean(selectedRange.checkIn && !selectedRange.checkOut) &&
+                cell.ymd > selectedRange.checkIn! &&
+                !hasBlockedNightInRange(selectedRange.checkIn!, cell.ymd);
+
+              const isUnavailable = syncStatus === 'ok' && cell.status !== 'available';
+              const isClickable =
+                syncStatus === 'ok' &&
+                !cell.isPast &&
+                (cell.status === 'available' || canCheckOutHere);
+
+              let cellClasses = 'text-muted/40';
+
+              if (isCheckIn || isCheckOut) {
+                cellClasses = 'bg-aegean text-white font-bold shadow-sm';
+              } else if (isInRange) {
+                cellClasses = 'bg-aegean-mist text-aegean font-semibold';
+              } else if (syncStatus !== 'ok') {
+                cellClasses = cell.inCurrentMonth
+                  ? 'bg-sand/70 text-muted'
+                  : 'text-muted/35';
+              } else if (cell.isPast) {
+                cellClasses = cell.inCurrentMonth
+                  ? 'text-muted/40 bg-sand/40'
+                  : 'text-muted/25';
+              } else if (isUnavailable) {
+                cellClasses = cell.inCurrentMonth
+                  ? 'bg-coral/12 text-coral line-through decoration-coral/50'
+                  : 'bg-coral/5 text-coral/40';
+              } else {
+                cellClasses = cell.inCurrentMonth
+                  ? 'bg-olive/10 text-ink font-medium hover:bg-aegean hover:text-white'
+                  : 'text-muted/55 hover:bg-aegean-mist hover:text-aegean';
+              }
+
+              return (
+                <button
+                  key={cell.ymd}
+                  type="button"
+                  disabled={!isClickable}
+                  onClick={() => handleDayClick(cell.ymd, cell.isPast, cell.status)}
+                  aria-label={`${formatDisplayDate(cell.ymd)}: ${
+                    syncStatus !== 'ok'
+                      ? 'Unverified'
+                      : cell.isPast
+                      ? 'Past date'
+                      : isUnavailable
+                      ? cell.status === 'closed'
+                        ? 'Closed / Unavailable'
+                        : 'Booked'
+                      : 'Available'
+                  }`}
+                  aria-pressed={isCheckIn || isCheckOut || isInRange}
+                  className={`relative aspect-square rounded-xl text-xs sm:text-sm flex items-center justify-center transition-colors tabular-nums ${cellClasses} ${
+                    isClickable ? 'cursor-pointer' : 'cursor-default'
+                  } ${cell.isToday && !isCheckIn && !isCheckOut ? 'ring-2 ring-aegean ring-offset-1' : ''}`}
+                >
+                  {cell.dayNum}
+                  {isUnavailable && cell.inCurrentMonth && !cell.isPast && !isCheckOut && (
+                    <span
+                      className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-coral/70"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Helpful Hint / Off-Season Callout */}
+        {selectionHint && (
+          <p className="mt-4 text-xs text-aegean bg-aegean-mist/80 border border-aegean/15 rounded-xl px-3.5 py-2.5 text-center font-medium">
+            {selectionHint}
+          </p>
+        )}
+
+        {currentMonthAllUnavailable && (
+          <div className="mt-4 p-3.5 rounded-2xl bg-sand border border-sand-line text-xs text-muted flex items-start gap-2.5">
+            <Info size={15} className="text-aegean shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="leading-relaxed">
+              Dates in {MONTH_NAMES[viewMonth]} {viewYear} are currently closed on Booking.com.
+              Planning ahead or looking for off-season dates? Message us directly — we often open
+              dates upon request.
+            </p>
+          </div>
+        )}
+
+        {/* Legend & Sync Status Footer */}
+        <div className="mt-5 pt-4 border-t border-sand-line/80 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-olive/20 border border-olive/35" />
+              Available
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-coral/20 border border-coral/35" />
+              Booked / Closed
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-aegean" />
+              Selected
+            </span>
+          </div>
+
+          {syncStatus === 'ok' && formattedSyncTime && (
+            <span className={`text-[11px] ${isStale ? 'text-amber-700 font-medium' : 'text-muted'}`}>
+              Synced with Booking.com · {formattedSyncTime}
+              {isStale ? ' (confirm via WhatsApp)' : ''}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default AvailabilityCalendar;

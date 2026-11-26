@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "syncedAt": "2026-11-26T11:16:57.770Z",
+  "source": "booking.com",
+  "bookings": [
+    {
+      "id": "8617fd6d66f7b819964abc781cdae4f4@booking.com",
+      "startDate": "2026-11-26",
+      "endDate": "2028-05-25",
+      "checkoutDate": "2028-05-26",
+      "kind": "closed",
+      "source": "booking.com"
+    }
+  ]
+}

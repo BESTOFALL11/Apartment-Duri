@@ -1,131 +1,267 @@
-import React from 'react';
-import { SOCIAL_LINKS, PHONE_NUMBER, EMAIL_ADDRESS } from '../constants';
-import { Phone, Mail, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
-import AvailabilityCalendar from './AvailabilityCalendar';
+import React, { useState, useMemo } from 'react';
+import { m } from 'framer-motion';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  MessageCircle,
+  ExternalLink,
+  CalendarRange,
+  Check,
+  Copy,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import {
+  PHONE_NUMBER,
+  PHONE_DIGITS,
+  EMAIL_ADDRESS,
+  BOOKING_COM_URL,
+  GOOGLE_MAPS_URL,
+} from '../constants';
+import { SelectedDateRange } from '../types';
+import AvailabilityCalendar, { formatDisplayDate } from './AvailabilityCalendar';
 
 const Booking: React.FC = () => {
-  return (
-    <section id="book" className="py-16 md:py-32 relative z-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  const [selectedRange, setSelectedRange] = useState<SelectedDateRange>({
+    checkIn: null,
+    checkOut: null,
+    nights: 0,
+  });
+  const [copied, setCopied] = useState(false);
 
+  const inquiryMessage = useMemo(() => {
+    if (selectedRange.checkIn && selectedRange.checkOut && selectedRange.nights > 0) {
+      return `Hello! I'd like to ask about availability and direct rates for Apartment Duri in Pefkochori from ${formatDisplayDate(
+        selectedRange.checkIn
+      )} to ${formatDisplayDate(selectedRange.checkOut)} (${selectedRange.nights} night${
+        selectedRange.nights === 1 ? '' : 's'
+      }).`;
+    }
+    return `Hello! I'd like to inquire about availability and direct rates for Apartment Duri in Pefkochori, Halkidiki.`;
+  }, [selectedRange]);
+
+  const whatsappHref = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(inquiryMessage)}`;
+  const viberHref = `viber://chat?number=%2B${PHONE_DIGITS}`;
+  const mailtoHref = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
+    selectedRange.checkIn && selectedRange.checkOut
+      ? `Apartment Duri Inquiry (${selectedRange.checkIn} to ${selectedRange.checkOut})`
+      : 'Apartment Duri Availability Inquiry'
+  )}&body=${encodeURIComponent(inquiryMessage)}`;
+
+  const handleCopyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(inquiryMessage);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard API fallback ignored if unavailable
+    }
+  };
+
+  return (
+    <section id="book" className="py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-12 md:mb-16"
         >
-          <span className="text-brand-primary font-bold tracking-widest text-xs uppercase mb-3 block">Plan Your Stay</span>
-          <h2 className="text-4xl md:text-6xl font-serif text-brand-dark">
-            Book Your Escape
+          <span className="text-aegean font-semibold tracking-[0.22em] text-xs uppercase block mb-3">
+            Plan Your Stay
+          </span>
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-ink tracking-tight mb-4">
+            Availability &amp; Direct Booking
           </h2>
-        </motion.div>
+          <p className="text-muted text-base sm:text-lg">
+            Check live dates synced from Booking.com, then message us directly for the best rate
+            with zero platform commissions.
+          </p>
+        </m.div>
 
-        {/* Calendar Section */}
-        <div className="mb-12 md:mb-16 max-w-md mx-auto">
-          <AvailabilityCalendar />
-        </div>
+        {/* Side-by-Side Layout: Calendar Left (7 cols) + Direct Inquiry Right (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <AvailabilityCalendar
+              selectedRange={selectedRange}
+              onSelectRange={setSelectedRange}
+            />
+          </m.div>
 
-        {/* Contact Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="glass-card rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-soft relative"
-        >
-          {/* Animated decorative gradient */}
-          <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[radial-gradient(circle,rgba(2,132,199,0.03)_0%,transparent_50%)] animate-spin-slow pointer-events-none"></div>
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-5"
+          >
+            <div className="bg-white border border-sand-line rounded-3xl p-6 sm:p-8 shadow-editorial">
+              {/* Direct Booking Benefit Pill */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-aegean-mist text-aegean text-xs font-semibold mb-4">
+                <Sparkles size={13} aria-hidden="true" />
+                Best Direct Rate · No Booking Fees
+              </div>
 
-          <div className="flex flex-col md:flex-row relative z-10">
-
-            {/* Left Side: Call to Action */}
-            <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center relative">
-              <span className="text-brand-primary font-bold tracking-widest text-sm uppercase mb-4">
-                Get in Touch
-              </span>
-              <h3 className="text-3xl md:text-4xl font-serif text-brand-dark mb-6">
-                Reserve Your Sanctuary
+              <h3 className="font-serif text-3xl font-semibold text-ink tracking-tight mb-2">
+                Reserve Directly
               </h3>
-              <p className="text-slate-600 mb-8 text-base font-light leading-relaxed">
-                Contact us directly for the best rates and personalized service.
+              <p className="text-sm text-muted leading-relaxed mb-6">
+                Reach the hosts directly on WhatsApp, Viber, or email for fast personal replies and
+                direct seasonal pricing.
               </p>
 
+              {/* Selected Stay Summary */}
+              <div className="rounded-2xl bg-sand border border-sand-line p-4 mb-6">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-aegean flex items-center gap-1.5">
+                    <CalendarRange size={14} aria-hidden="true" />
+                    Your Inquiry Dates
+                  </span>
+                  {selectedRange.checkIn && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedRange({ checkIn: null, checkOut: null, nights: 0 })
+                      }
+                      aria-label="Clear selected dates"
+                      className="text-xs text-muted hover:text-ink inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <X size={13} /> Clear
+                    </button>
+                  )}
+                </div>
+
+                {selectedRange.checkIn && selectedRange.checkOut ? (
+                  <div>
+                    <p className="text-sm font-bold text-ink">
+                      {formatDisplayDate(selectedRange.checkIn)} &rarr;{' '}
+                      {formatDisplayDate(selectedRange.checkOut)}
+                    </p>
+                    <p className="text-xs text-olive font-semibold mt-0.5">
+                      {selectedRange.nights} night{selectedRange.nights === 1 ? '' : 's'} selected ·
+                      Message pre-filled below
+                    </p>
+                  </div>
+                ) : selectedRange.checkIn ? (
+                  <p className="text-xs text-ink/80">
+                    Check-in: <strong>{formatDisplayDate(selectedRange.checkIn)}</strong> — select
+                    a check-out date on the calendar.
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted">
+                    Select open dates on the calendar to pre-fill your message, or reach out
+                    anytime to ask about upcoming availability.
+                  </p>
+                )}
+              </div>
+
+              {/* Action Buttons (all guaranteed visible via viewport once) */}
               <div className="space-y-3">
-                {SOCIAL_LINKS.map((link, idx) => (
-                  <motion.a
-                    key={link.name}
-                    href={link.href}
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 w-full px-5 py-3.5 rounded-2xl bg-[#1F8A5B] hover:bg-[#19744C] text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
+                >
+                  <MessageCircle size={19} aria-hidden="true" />
+                  Chat on WhatsApp
+                </a>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={viberHref}
+                    className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-[#6B48B8] hover:bg-[#5A3BA0] text-white font-semibold text-sm shadow-sm transition-colors"
+                  >
+                    <Phone size={17} aria-hidden="true" />
+                    Chat on Viber
+                  </a>
+
+                  <a
+                    href={mailtoHref}
+                    className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-aegean hover:bg-aegean-bright text-white font-semibold text-sm shadow-sm transition-colors"
+                  >
+                    <Mail size={17} aria-hidden="true" />
+                    Send Email
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-aegean transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={14} className="text-olive" />
+                        Copied inquiry text
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={14} />
+                        Copy inquiry for Viber
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={BOOKING_COM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.1 + 0.3 }}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`flex items-center justify-center w-full px-5 py-4 rounded-2xl text-white font-bold shadow-md transition-all border border-white/20 ${link.color} hover:opacity-90 hover:shadow-lg relative overflow-hidden`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-aegean hover:underline"
                   >
-                    <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity"></div>
-                    <link.icon className="mr-3" size={20} />
-                    Chat on {link.name}
-                  </motion.a>
-                ))}
+                    Or view on Booking.com
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-            </div>
 
-            {/* Right Side: Contact Details */}
-            <div className="md:w-1/2 bg-slate-50/80 p-8 md:p-16 flex flex-col justify-center relative border-t md:border-t-0 md:border-l border-slate-100 backdrop-blur-sm">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-sky-200/20 rounded-full filter blur-[80px] -mr-20 -mt-20 animate-pulse"></div>
-
-              <h3 className="text-xl font-serif font-bold text-brand-dark mb-8 relative z-10">Contact Details</h3>
-
-              <div className="space-y-6 relative z-10">
+              {/* Direct Contact Info */}
+              <div className="mt-7 pt-6 border-t border-sand-line space-y-3.5 text-sm">
                 <a
                   href={`tel:${PHONE_NUMBER.replace(/\s+/g, '')}`}
-                  className="flex items-center group transition-transform active:scale-95"
+                  className="flex items-center gap-3 text-ink hover:text-aegean transition-colors"
                 >
-                  <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center mr-4 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all shadow-sm border border-slate-100 group-hover:shadow-md">
-                    <Phone size={18} />
-                  </div>
-                  <div>
-                    <p className="text-slate-500 text-xs uppercase tracking-widest mb-0.5">Phone</p>
-                    <p className="text-base text-brand-text font-medium group-hover:text-brand-primary transition-colors">{PHONE_NUMBER}</p>
-                  </div>
+                  <span className="h-9 w-9 rounded-full bg-sand flex items-center justify-center text-aegean shrink-0 border border-sand-line">
+                    <Phone size={15} aria-hidden="true" />
+                  </span>
+                  <span className="font-medium">{PHONE_NUMBER}</span>
                 </a>
 
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
-                  className="flex items-center group transition-transform active:scale-95"
+                  className="flex items-center gap-3 text-ink hover:text-aegean transition-colors"
                 >
-                  <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center mr-4 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all shadow-sm border border-slate-100 group-hover:shadow-md">
-                    <Mail size={18} />
-                  </div>
-                  <div>
-                    <p className="text-slate-500 text-xs uppercase tracking-widest mb-0.5">Email</p>
-                    <p className="text-base text-brand-text font-medium group-hover:text-brand-primary transition-colors">{EMAIL_ADDRESS}</p>
-                  </div>
+                  <span className="h-9 w-9 rounded-full bg-sand flex items-center justify-center text-aegean shrink-0 border border-sand-line">
+                    <Mail size={15} aria-hidden="true" />
+                  </span>
+                  <span className="font-medium break-all">{EMAIL_ADDRESS}</span>
                 </a>
 
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Apartment+Duri+Halkidiki"
+                  href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center group transition-transform active:scale-95"
+                  className="flex items-center gap-3 text-ink hover:text-aegean transition-colors"
                 >
-                  <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center mr-4 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all shadow-sm border border-slate-100 group-hover:shadow-md">
-                    <MapPin size={18} />
-                  </div>
-                  <div>
-                    <p className="text-slate-500 text-xs uppercase tracking-widest mb-0.5">Address</p>
-                    <p className="text-base text-brand-text font-medium group-hover:text-brand-primary transition-colors">Pefkochori, Halkidiki, Greece</p>
-                  </div>
+                  <span className="h-9 w-9 rounded-full bg-sand flex items-center justify-center text-aegean shrink-0 border border-sand-line">
+                    <MapPin size={15} aria-hidden="true" />
+                  </span>
+                  <span className="font-medium">Pefkochori, Kassandra, Halkidiki, Greece</span>
                 </a>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </m.div>
+        </div>
       </div>
     </section>
   );

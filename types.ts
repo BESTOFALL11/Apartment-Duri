@@ -1,10 +1,18 @@
-import { LucideIcon } from "lucide-react";
+import { LucideIcon } from 'lucide-react';
+
+export interface RoomImage {
+  src: string;
+  smSrc: string;
+  alt: string;
+  portrait?: boolean;
+}
 
 export interface Room {
   id: string;
+  tag: string;
   title: string;
   description: string;
-  images: string[]; // Array of URLs for the gallery
+  images: RoomImage[];
   features: string[];
 }
 
@@ -14,9 +22,25 @@ export interface Amenity {
   description: string;
 }
 
-export interface SocialLink {
+export interface Review {
   name: string;
-  icon: LucideIcon;
-  href: string;
-  color: string;
+  country: string;
+  rating: number;
+  text: string;
+  date: string;
+}
+
+export interface BookingRange {
+  id: string;
+  startDate: string; // YYYY-MM-DD (inclusive first night)
+  endDate: string; // YYYY-MM-DD (inclusive last occupied night)
+  checkoutDate?: string; // YYYY-MM-DD (morning checkout day)
+  kind: 'booked' | 'closed' | 'manual';
+  source: 'booking.com' | 'manual';
+}
+
+export interface SelectedDateRange {
+  checkIn: string | null; // YYYY-MM-DD
+  checkOut: string | null; // YYYY-MM-DD
+  nights: number;
 }

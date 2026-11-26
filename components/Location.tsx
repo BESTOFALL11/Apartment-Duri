@@ -1,109 +1,194 @@
-import React, { useRef } from 'react';
-import { MapPin, ExternalLink } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { createPortal } from 'react-dom';
+import { m, AnimatePresence } from 'framer-motion';
+import {
+  Waves,
+  ShoppingBag,
+  UtensilsCrossed,
+  Plane,
+  Maximize2,
+  X,
+} from 'lucide-react';
+import { asset } from '../constants';
+
+const PefkochoriMap = lazy(() => import('./PefkochoriMap'));
+
+const DISTANCES = [
+  { icon: Waves, distance: '100 m', place: 'Pefkochori Beach', detail: '1 min walk' },
+  { icon: ShoppingBag, distance: '50 m', place: 'Discount Markt', detail: 'Same main road' },
+  { icon: UtensilsCrossed, distance: '2 min', place: 'Tavernas & Cafes', detail: 'Village promenade' },
+  { icon: Plane, distance: '~75 min', place: 'Thessaloniki (SKG)', detail: 'Easy highway drive' },
+];
 
 const Location: React.FC = () => {
-  const mapUrl = "https://www.google.com/maps/search/?api=1&query=Apartment+Duri+Halkidiki";
-  const containerRef = useRef(null);
+  const [showEntrancePhoto, setShowEntrancePhoto] = useState(false);
+
+  useEffect(() => {
+    if (!showEntrancePhoto) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowEntrancePhoto(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showEntrancePhoto]);
 
   return (
-    <section id="location" ref={containerRef} className="py-32 md:py-48 relative z-10 overflow-hidden">
+    <section
+      id="location"
+      className="py-16 md:py-24 bg-sand-soft/70 border-y border-sand-line/80"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center">
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-12 md:mb-16"
+        >
+          <span className="text-aegean font-semibold tracking-[0.22em] text-xs uppercase block mb-3">
+            The Neighborhood
+          </span>
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-ink tracking-tight mb-4">
+            In the Heart of Pefkochori
+          </h2>
+          <p className="text-muted text-base sm:text-lg">
+            Park once and walk everywhere — sandy beaches, supermarkets, bakeries, and beachfront
+            tavernas are all right outside your door.
+          </p>
+        </m.div>
 
-          {/* Map Preview - Overlapping layout on large screens */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Interactive High-Res Satellite + Street Map (lazy-loaded) */}
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:w-7/12 w-full relative z-0"
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 flex flex-col"
           >
-            <div className="relative rounded-[3rem] overflow-hidden aspect-square md:aspect-video lg:aspect-[4/3] shadow-soft border border-white/60 group">
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
-                style={{ backgroundImage: 'url("images/Location.jpeg")' }}
-              >
-                <div className="absolute inset-0 bg-slate-100/10 group-hover:bg-slate-100/0 transition-colors" />
-              </div>
+            <Suspense
+              fallback={
+                <div className="rounded-3xl border border-sand-line bg-sand animate-pulse min-h-[420px] sm:min-h-[450px] flex-1" />
+              }
+            >
+              <PefkochoriMap />
+            </Suspense>
+          </m.div>
 
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
-                  <div className="relative inline-flex rounded-full h-16 w-16 bg-white items-center justify-center text-brand-primary shadow-xl">
-                    <MapPin size={32} fill="currentColor" />
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute inset-0 z-10"
-                aria-label="Open Map"
-              ></a>
-            </div>
-          </motion.div>
-
-          {/* Text Content - Negative margin to overlap on desktop */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+          {/* Distances & Easy Arrival Card */}
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:w-6/12 w-full lg:-ml-20 relative z-10 mt-10 lg:mt-0"
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-5 flex flex-col gap-5"
           >
-            <div className="glass-card p-8 md:p-16 rounded-[2.5rem] shadow-lg">
-              <span className="text-brand-primary font-bold tracking-widest text-xs uppercase mb-4 block">
-                The Neighborhood
-              </span>
-              <h2 className="text-4xl md:text-5xl font-serif text-brand-text mb-6">
-                In the Heart of Halkidiki
-              </h2>
-              <p className="text-slate-600 text-lg leading-relaxed mb-8 font-light">
-                Apartment Duri is perfectly situated to offer you the best of the Aegean.
-                Just steps away from the crystal-clear waters and a short walk to local tavernas,
-                cafes, and shops.
-              </p>
-
-              <ul className="space-y-3.5 mb-10">
-                {[
-                  "Direct beach access within 100m walking distance",
-                  "Close to traditional Greek tavernas & cafes",
-                  "Supermarket just 50m away for easy groceries",
-                  "Quiet residential setting with easy street parking"
-                ].map((item, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                    className="flex items-center text-slate-700 font-medium text-sm md:text-base group/item"
+            {/* Walking Distances Grid */}
+            <div className="bg-white border border-sand-line rounded-3xl p-6 sm:p-7 shadow-card">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-5">
+                Steps From Everything
+              </h3>
+              <div className="grid grid-cols-2 gap-3.5">
+                {DISTANCES.map((item) => (
+                  <div
+                    key={item.place}
+                    className="p-4 rounded-2xl bg-sand border border-sand-line/80"
                   >
-                    <span className="h-2.5 w-2.5 rounded-full bg-brand-primary mr-3.5 shadow-glow-sm flex-shrink-0 group-hover/item:scale-125 transition-transform"></span>
-                    <span>{item}</span>
-                  </motion.li>
+                    <item.icon size={18} className="text-aegean mb-2" aria-hidden="true" />
+                    <p className="text-lg font-bold text-ink leading-tight">{item.distance}</p>
+                    <p className="text-xs font-semibold text-ink/85 mt-0.5">{item.place}</p>
+                    <p className="text-[11px] text-muted mt-0.5">{item.detail}</p>
+                  </div>
                 ))}
-              </ul>
-
-              <motion.a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center px-8 py-4 bg-brand-dark text-white rounded-full font-bold text-base md:text-lg transition-all hover:bg-brand-primary shadow-lg hover:shadow-glow group cursor-pointer"
-              >
-                <MapPin className="mr-2.5 text-sky-400 group-hover:text-white transition-colors" size={20} />
-                <span>Open in Google Maps</span>
-                <ExternalLink className="ml-2.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" size={16} />
-              </motion.a>
+              </div>
             </div>
-          </motion.div>
 
+            {/* Easy Arrival / Exterior Building Guide */}
+            <div className="bg-white border border-sand-line rounded-3xl p-5 shadow-card flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setShowEntrancePhoto(true)}
+                aria-label="Inspect exterior entrance photo of Apartment Duri"
+                className="relative w-24 h-24 sm:w-28 sm:h-24 rounded-2xl overflow-hidden shrink-0 group cursor-pointer border border-sand-line"
+              >
+                <img
+                  src={asset('images/Outside1-sm.webp')}
+                  alt="Apartment Duri building exterior and private marble staircase"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <span className="absolute bottom-1.5 right-1.5 p-1 rounded-full bg-ink/70 text-white">
+                  <Maximize2 size={12} aria-hidden="true" />
+                </span>
+              </button>
+
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-aegean mb-1">
+                  Easy Arrival
+                </p>
+                <h4 className="font-bold text-ink text-sm sm:text-base mb-1">
+                  Private 1st-Floor Entrance
+                </h4>
+                <p className="text-xs text-muted leading-relaxed">
+                  Directly accessible via the white exterior marble staircase on Pefkochori’s main
+                  road, with free street parking out front.
+                </p>
+              </div>
+            </div>
+          </m.div>
         </div>
       </div>
+
+      {/* Top-Level Portal Modal for Exterior Photo */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showEntrancePhoto && (
+              <m.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Apartment Duri exterior building photo"
+                className="fixed inset-0 z-[120] bg-ink/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+                onClick={() => setShowEntrancePhoto(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowEntrancePhoto(false)}
+                  aria-label="Close exterior photo"
+                  className="absolute top-5 right-5 z-30 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer transition-colors"
+                >
+                  <X size={24} />
+                </button>
+                <div
+                  className="max-w-4xl w-full flex flex-col items-center"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <img
+                    src={asset('images/Outside1.webp')}
+                    alt="Apartment Duri first-floor balcony and private marble staircase entrance"
+                    className="max-h-[76vh] w-auto rounded-2xl shadow-2xl object-contain"
+                  />
+                  <p className="text-white/85 text-xs sm:text-sm text-center mt-4 max-w-xl">
+                    Apartment Duri is located on the first floor — take the white marble staircase on the left.
+                  </p>
+                </div>
+              </m.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 };

@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Sync Booking.com iCal availability automatically every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,7 +31,13 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
+      - name: Sync Booking.com calendar
+        env:
+          BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
+        run: npm run sync:calendar
       - name: Build
+        env:
+          VITE_CALENDAR_API_URL: ${{ vars.VITE_CALENDAR_API_URL }}
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,201 +1,188 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { APP_NAME } from '../constants';
+import WeatherBadge from './Weather';
 
-const navItems = [
-  { id: 'showcase', label: 'Showcase' },
-  { id: 'amenities', label: 'Amenities' },
-  { id: 'reviews', label: 'Reviews' },
-  { id: 'location', label: 'Location' },
+const NAV_ITEMS = [
+  { label: 'Spaces', id: 'showcase' },
+  { label: 'Amenities', id: 'amenities' },
+  { label: 'Reviews', id: 'reviews' },
+  { label: 'Location', id: 'location' },
 ];
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      // Determine active section
-      const sections = ['showcase', 'amenities', 'reviews', 'location', 'book'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   const scrollToSection = (id: string) => {
     setIsOpen(false);
-    setTimeout(() => {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
-  const navClasses = `fixed w-full z-50 transition-all duration-500 ${
-    scrolled
-      ? 'glass-nav py-3.5 shadow-md shadow-slate-900/5'
-      : 'bg-white/75 backdrop-blur-md py-5 border-b border-white/40'
-  }`;
+  const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setIsOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const overHero = !scrolled && !isOpen;
 
   return (
-    <>
-      {/* Top Scroll Progress Indicator */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-500 via-brand-primary to-teal-400 origin-left z-[70]"
-        style={{ scaleX }}
-      />
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        overHero
+          ? 'bg-gradient-to-b from-ink/55 to-transparent py-4 md:py-5'
+          : 'bg-sand/92 backdrop-blur-md border-b border-sand-line/90 py-3 shadow-sm'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          {/* Brand — never wraps on narrow mobile screens */}
+          <a
+            href="#top"
+            onClick={scrollToTop}
+            className={`font-serif text-xl sm:text-2xl md:text-[1.7rem] font-semibold tracking-tight whitespace-nowrap shrink-0 transition-colors ${
+              overHero ? 'text-white' : 'text-ink'
+            }`}
+          >
+            {APP_NAME}
+          </a>
 
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={navClasses}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            {/* Logo */}
-            <div className="flex-shrink-0 flex items-center">
+          {/* Desktop Nav */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-8">
+            {NAV_ITEMS.map((item) => (
               <a
-                href="#"
+                key={item.id}
+                href={`#${item.id}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  scrollToSection(item.id);
                 }}
-                className="group flex items-center gap-2 cursor-pointer"
+                className={`text-sm font-medium tracking-wide transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:transition-all after:duration-200 ${
+                  overHero
+                    ? 'text-white/90 hover:text-white after:bg-white'
+                    : 'text-ink/80 hover:text-aegean after:bg-aegean'
+                }`}
               >
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-primary to-sky-400 flex items-center justify-center text-white font-bold text-base shadow-sm group-hover:shadow-glow-sm transition-all duration-300">
-                  D
-                </div>
-                <span className="text-xl md:text-2xl font-serif font-bold tracking-tight text-brand-dark group-hover:text-brand-primary transition-colors">
-                  {APP_NAME}
-                </span>
+                {item.label}
               </a>
-            </div>
+            ))}
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1 items-center bg-slate-100/60 p-1.5 rounded-full border border-slate-200/50 backdrop-blur-sm">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`relative px-4 py-1.5 text-xs font-bold tracking-wider uppercase rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'text-white'
-                        : 'text-slate-600 hover:text-brand-primary'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeNavPill"
-                        className="absolute inset-0 bg-brand-primary rounded-full shadow-sm"
-                        transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <div className="h-4 w-px bg-current opacity-20" aria-hidden="true" />
 
-            {/* Book Now Button */}
-            <div className="hidden md:block">
-              <motion.button
-                onClick={() => scrollToSection('book')}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="relative group px-6 py-2.5 rounded-full font-bold text-sm tracking-wide text-white overflow-hidden bg-gradient-to-r from-brand-primary to-sky-500 shadow-md shadow-brand-primary/20 hover:shadow-glow transition-all duration-300 cursor-pointer"
-              >
-                <span className="relative z-10 flex items-center gap-1.5">
-                  Book Now
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-                </span>
-                <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </motion.button>
-            </div>
+            <WeatherBadge overHero={overHero} />
 
-            {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-xl text-slate-800 hover:bg-slate-100/80 transition-colors cursor-pointer"
-                aria-label="Toggle menu"
-              >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
+            <a
+              href="#book"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('book');
+              }}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                overHero
+                  ? 'bg-white text-ink hover:bg-sand-soft shadow-md'
+                  : 'bg-aegean text-white hover:bg-aegean-bright shadow-sm'
+              }`}
+            >
+              Book Direct
+            </a>
+          </nav>
+
+          {/* Mobile Right Controls */}
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
+            <WeatherBadge overHero={overHero} compact />
+
+            <a
+              href="#book"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('book');
+              }}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors ${
+                overHero
+                  ? 'bg-white text-ink'
+                  : 'bg-aegean text-white'
+              }`}
+            >
+              Book
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((v) => !v)}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              className={`inline-flex items-center justify-center p-1.5 rounded-xl transition-colors cursor-pointer ${
+                overHero
+                  ? 'text-white hover:bg-white/15'
+                  : 'text-ink hover:bg-sand-soft'
+              }`}
+            >
+              {isOpen ? <X size={21} /> : <Menu size={21} />}
+            </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Dropdown */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="md:hidden border-t border-slate-100 overflow-hidden bg-white/95 backdrop-blur-xl shadow-xl"
-            >
-              <div className="px-4 py-4 space-y-1.5">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className={`block w-full text-left px-4 py-3 text-sm font-bold rounded-xl transition-all ${
-                        isActive
-                          ? 'bg-brand-primary/10 text-brand-primary font-extrabold'
-                          : 'text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <m.nav
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden overflow-hidden bg-sand border-t border-sand-line shadow-xl"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className="block w-full text-left px-4 py-3 text-base font-medium text-ink hover:bg-sand-soft hover:text-aegean rounded-xl transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => scrollToSection('book')}
-                  className="w-full text-center px-5 py-3 mt-2 bg-gradient-to-r from-brand-primary to-sky-500 text-white font-bold text-sm rounded-xl shadow-md cursor-pointer hover:opacity-95 transition-all"
+                  className="block w-full text-center px-5 py-3.5 bg-aegean text-white font-semibold rounded-xl hover:bg-aegean-bright transition-colors cursor-pointer"
                 >
-                  Book Your Stay
+                  Check Availability &amp; Book Direct
                 </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-    </>
+            </div>
+          </m.nav>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

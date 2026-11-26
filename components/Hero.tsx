@@ -1,140 +1,114 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import React from 'react';
+import { m } from 'framer-motion';
+import { ChevronDown, Star, CalendarCheck } from 'lucide-react';
+import { AVERAGE_RATING, asset } from '../constants';
 
 const Hero: React.FC = () => {
-  const ref = useRef(null);
-  const { scrollY } = useScroll();
-  // Reduced parallax intensity for better performance
-  const y = useTransform(scrollY, [0, 500], [0, 100]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const textY = useTransform(scrollY, [0, 300], [0, 50]);
-
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
-    },
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <div ref={ref} className="relative h-screen w-full overflow-hidden flex items-center justify-center">
-      {/* Background Image Layer */}
-      <motion.div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: 'url("images/Pefkochori_Panorama.jpg")',
-          y
-        }}
-      >
-        {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70" />
-      </motion.div>
+    <section
+      id="top"
+      className="relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-ink"
+    >
+      {/* Optimized LCP Hero Image */}
+      <picture className="absolute inset-0 w-full h-full">
+        <source
+          type="image/webp"
+          srcSet={`${asset('images/hero-1024.webp')} 1024w, ${asset('images/hero-1920.webp')} 1920w`}
+          sizes="100vw"
+        />
+        <img
+          src={asset('images/hero-1920.webp')}
+          alt="Aerial panorama of Pefkochori coastline, pier, and beaches in Halkidiki, Greece"
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-center scale-[1.01]"
+        />
+      </picture>
 
-      <motion.div
-        style={{ y: textY, opacity }}
-        className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-5xl w-full text-center pt-24 md:pt-28"
-      >
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+      {/* Editorial Multi-Stop Gradient Scrim + Radial Readability Vignette */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/50 to-ink/80"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(19,34,48,0.45)_0%,transparent_72%)]"
+        aria-hidden="true"
+      />
+
+      {/* Hero Content */}
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-28 pb-16">
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
         >
-          <motion.div variants={itemVariants}>
-            <span
-              className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-xs sm:text-sm font-bold tracking-[0.2em] mb-6 sm:mb-8 uppercase text-white shadow-lg relative overflow-hidden"
-              style={{ textShadow: '0 2px 4px rgba(0,0,0,0.4)' }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              Pefkochori, Halkidiki, Greece
-            </span>
-          </motion.div>
+          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ink/35 backdrop-blur-sm border border-white/25 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-white/95 mb-6">
+            Pefkochori · Halkidiki, Greece
+          </p>
 
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-[0.95] tracking-tight"
-            style={{
-              textShadow: '0 4px 24px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4)'
-            }}
-          >
-            Apartment <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-200 to-teal-200 font-extrabold">Duri</span>
-          </motion.h1>
+          <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-semibold text-white tracking-tight leading-[0.98] mb-6 drop-shadow-md">
+            Apartment <em className="italic font-medium text-sky-200">Duri</em>
+          </h1>
 
-          <motion.p
-            variants={itemVariants}
-            className="max-w-2xl mx-auto text-white/95 text-lg sm:text-xl md:text-2xl font-medium mb-10 md:mb-12 leading-relaxed"
-            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
-          >
-            Your beachfront sanctuary with panoramic sea views, soundproof comfort, and modern luxury in the heart of Halkidiki.
-          </motion.p>
+          <p className="max-w-2xl mx-auto text-base sm:text-xl text-white/95 font-normal leading-relaxed mb-9 drop-shadow-sm">
+            A bright, soundproof coastal retreat just 100 meters from Pefkochori Beach — modern
+            interiors, shaded private terrace, and genuine Greek hospitality.
+          </p>
 
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center">
-            <motion.a
+          {/* Primary & Secondary CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-9">
+            <a
               href="#book"
               onClick={(e) => scrollToSection(e, 'book')}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-full sm:w-auto px-9 py-4 bg-white text-slate-900 rounded-full font-bold text-base md:text-lg transition-all hover:bg-sky-400 hover:text-white shadow-xl hover:shadow-glow cursor-pointer relative overflow-hidden group"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-ink font-semibold text-base hover:bg-sand-soft transition-all shadow-xl hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                Book Your Stay
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </span>
-            </motion.a>
-            <motion.a
-              href="#showcase"
-              onClick={(e) => scrollToSection(e, 'showcase')}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-full sm:w-auto px-9 py-4 bg-white/15 backdrop-blur-md border border-white/40 text-white rounded-full font-bold text-base md:text-lg transition-all hover:bg-white hover:text-slate-900 shadow-xl cursor-pointer"
-            >
-              Explore Spaces
-            </motion.a>
-          </motion.div>
-
-          {/* Scroll Down Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: [0, 8, 0] }}
-            transition={{ duration: 2.2, repeat: Infinity, delay: 1.5, ease: "easeInOut" }}
-            className="mt-14 md:mt-16 flex justify-center"
-          >
+              <CalendarCheck size={18} className="text-aegean" />
+              Check Availability
+            </a>
             <a
               href="#showcase"
               onClick={(e) => scrollToSection(e, 'showcase')}
-              aria-label="Scroll down to spaces"
-              className="group cursor-pointer p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white transition-all hover:scale-110 shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-ink/35 backdrop-blur-sm border border-white/45 text-white font-semibold text-base hover:bg-white/25 transition-all"
             >
-              <ChevronDown size={28} />
+              Explore Apartment
             </a>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </div>
+          </div>
+
+          {/* Booking.com Trust Pill — crisp single-row layout on both mobile and desktop */}
+          <a
+            href="#reviews"
+            onClick={(e) => scrollToSection(e, 'reviews')}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink/55 backdrop-blur-md border border-white/20 text-xs sm:text-sm text-white/95 hover:bg-ink/75 transition-colors whitespace-nowrap"
+          >
+            <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-aegean text-white font-bold text-xs tabular-nums">
+              {AVERAGE_RATING}
+            </span>
+            <span className="font-medium">Exceptional on Booking.com</span>
+            <span className="hidden sm:inline text-white/45" aria-hidden="true">·</span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-amber-300">
+              <Star size={13} className="fill-amber-300" aria-hidden="true" />
+              Verified Guests
+            </span>
+          </a>
+        </m.div>
+      </div>
+
+      {/* Subtle Scroll Cue */}
+      <a
+        href="#highlights"
+        onClick={(e) => scrollToSection(e, 'highlights')}
+        aria-label="Scroll to apartment highlights"
+        className="hidden sm:flex absolute bottom-7 left-1/2 -translate-x-1/2 z-10 p-2 text-white/75 hover:text-white transition-colors"
+      >
+        <ChevronDown size={28} />
+      </a>
+    </section>
   );
 };
 

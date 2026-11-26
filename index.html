@@ -4,135 +4,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apartment Duri | Sea View Living</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Preload critical hero image -->
-  <link rel="preload" href="images/Pefkochori_Panorama.jpg" as="image">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Montserrat', 'sans-serif'],
-            serif: ['Montserrat', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              dark: '#1E293B',    // Slate 800 - Stronger dark for contrast
-              text: '#334155',    // Slate 700 - Body text
-              primary: '#0284C7', // Sky 600 - Slightly deeper/richer blue
-              accent: '#D97706',  // Amber 600 - Richer gold
-              secondary: '#14B8A6', // Teal 500
-              light: '#F1F5F9',   // Slate 100 - Visible off-white
-              surface: '#FFFFFF', // Pure white
-            },
-          },
-          boxShadow: {
-            'glow-sm': '0 4px 20px rgba(2, 132, 199, 0.1)',
-            'glow': '0 10px 40px rgba(2, 132, 199, 0.15)',
-            'soft': '0 20px 40px -10px rgba(0,0,0,0.08)',
-            'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-          },
-          animation: {
-            'spin-slow': 'spin 12s linear infinite',
-            'scroll': 'scroll 20s linear infinite',
-            'blob': 'blob 15s infinite',
-            'float': 'float 6s ease-in-out infinite',
-          },
-          keyframes: {
-            scroll: {
-              '0%': { transform: 'translateX(0)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-              '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
-          }
-        }
-      }
+  <title>Apartment Duri | Modern Coastal Retreat in Pefkochori, Halkidiki</title>
+  <meta name="description"
+    content="Stay at Apartment Duri in Pefkochori, Halkidiki — a modern, soundproof apartment just 100m from the beach and 50m from the supermarket. Rated 9.7/10 on Booking.com. Book direct for the best rates." />
+  <meta name="theme-color" content="#0B4F6C" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / Social Previews (WhatsApp, Viber, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Apartment Duri — Pefkochori, Halkidiki" />
+  <meta property="og:description"
+    content="Bright, soundproof coastal apartment just 100m from Pefkochori Beach. Private balcony, full kitchen, free parking & 9.7/10 guest rating." />
+  <meta property="og:image" content="images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apartment Duri — Pefkochori, Halkidiki" />
+  <meta name="twitter:description"
+    content="Modern soundproof holiday apartment 100m from Pefkochori Beach. Book directly with the hosts." />
+  <meta name="twitter:image" content="images/og-image.jpg" />
+
+  <!-- Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Preload critical LCP hero image -->
+  <link rel="preload" as="image" type="image/webp"
+    imagesrcset="images/hero-1024.webp 1024w, images/hero-1920.webp 1920w"
+    imagesizes="100vw" />
+
+  <!-- Structured Data (VacationRental) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "Apartment Duri",
+      "description": "Modern, soundproof holiday apartment just 100m from Pefkochori Beach in Halkidiki, Greece. Features a private balcony, full kitchen with oven & espresso machine, washing machine, 2 flat-screen TVs, and free nearby parking.",
+      "telephone": "+306997100234",
+      "email": "duriceka3@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pefkochori",
+        "addressRegion": "Halkidiki",
+        "addressCountry": "GR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 39.99062,
+        "longitude": 23.60732
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "9.7",
+        "bestRating": "10",
+        "ratingCount": "6"
+      },
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Air Conditioning", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Soundproof Rooms", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Private Balcony", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Washing Machine", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Free Parking Nearby", "value": true }
+      ]
     }
   </script>
-  <style>
-    html {
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      scroll-behavior: smooth;
-      background-color: #F1F5F9;
-      /* Fallback Slate 100 */
-      /* Richer, multi-stop gradient for nuance */
-      background-image: linear-gradient(135deg, #F0F9FF 0%, #F1F5F9 40%, #F5F5F4 100%);
-      color: #334155;
-      overflow-x: hidden;
-    }
-
-    /* Refined Glass Utilities */
-    .glass {
-      background: rgba(255, 255, 255, 0.4);
-      /* More transparent */
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
-    }
-
-    /* Solid/Frosted Card feel */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
-    }
-
-    .glass-heavy {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-    }
-
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.6);
-      /* Slate 200 border */
-    }
-
-    /* Subtle Grain for Texture */
-    .bg-noise {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0.15;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    .text-glow {
-      text-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
-    }
-  </style>
 </head>
 
 <body>
-  <div id="root" class="relative z-10"></div>
+  <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
 
