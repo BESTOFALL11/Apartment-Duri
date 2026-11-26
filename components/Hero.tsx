@@ -2,12 +2,12 @@ import React from 'react';
 import { m } from 'framer-motion';
 import { ChevronDown, Star, CalendarCheck } from 'lucide-react';
 import { AVERAGE_RATING, asset } from '../constants';
+import { scrollToSection as smoothScrollTo } from '../utils/scroll';
 
 const Hero: React.FC = () => {
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    smoothScrollTo(id);
   };
 
   return (

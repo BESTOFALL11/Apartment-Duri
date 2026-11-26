@@ -4,6 +4,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { ROOMS } from '../constants';
 import { Room, RoomImage } from '../types';
 import { ChevronLeft, ChevronRight, Maximize2, X, Compass } from 'lucide-react';
+import { scrollToSection } from '../utils/scroll';
 
 interface LightboxState {
   title: string;
@@ -53,8 +54,7 @@ const Showcase: React.FC = () => {
 
   const scrollToRoom = (id: string) => {
     setActiveRoomId(id);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(id);
   };
 
   return (
@@ -374,7 +374,7 @@ interface RoomSectionProps {
 const RoomSection: React.FC<RoomSectionProps> = ({ room, index, onFullscreen }) => {
   const isEven = index % 2 === 0;
   const [currentIndex, setCurrentIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % room.images.length);
@@ -385,15 +385,19 @@ const RoomSection: React.FC<RoomSectionProps> = ({ room, index, onFullscreen }) 
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
 
   const onTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const delta = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (delta < -45) handleNext();
-    else if (delta > 45) handlePrev();
+    if (!touchStart.current) return;
+    const dx = e.changedTouches[0].clientX - touchStart.current.x;
+    const dy = e.changedTouches[0].clientY - touchStart.current.y;
+    touchStart.current = null;
+    // Only trigger swipe when gesture is clearly horizontal (avoids accidental swipes during vertical scroll)
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
   };
 
   const currentPhoto = room.images[currentIndex];

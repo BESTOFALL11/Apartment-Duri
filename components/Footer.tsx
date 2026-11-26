@@ -8,11 +8,12 @@ import {
   GOOGLE_MAPS_URL,
 } from '../constants';
 
+import { scrollToSection } from '../utils/scroll';
+
 const Footer: React.FC = () => {
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(id);
   };
 
   return (

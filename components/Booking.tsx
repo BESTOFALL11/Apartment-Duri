@@ -51,11 +51,23 @@ const Booking: React.FC = () => {
 
   const handleCopyMessage = async () => {
     try {
-      await navigator.clipboard.writeText(inquiryMessage);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(inquiryMessage);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = inquiryMessage;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard API fallback ignored if unavailable
+      // Ignore if clipboard blocked
     }
   };
 
