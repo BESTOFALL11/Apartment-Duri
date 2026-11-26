@@ -19,10 +19,6 @@ export const PHONE_NUMBER = '+30 699 710 0234';
 export const PHONE_DIGITS = '306997100234';
 export const EMAIL_ADDRESS = 'duriceka3@gmail.com';
 export const BOOKING_COM_URL = 'https://www.booking.com/hotel/gr/apartment-duri.html';
-export const APARTMENT_COORDS = { lat: 39.99062, lng: 23.60732 };
-export const BEACH_COORDS = { lat: 39.99245, lng: 23.60745 };
-export const SUPERMARKET_COORDS = { lat: 39.99043, lng: 23.60815 };
-
 export const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Apartment+Duri+Pefkochori+Halkidiki';
 

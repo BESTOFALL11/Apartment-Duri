@@ -9,6 +9,7 @@ import Reviews from './components/Reviews';
 import Location from './components/Location';
 import Booking from './components/Booking';
 import Footer from './components/Footer';
+import Weather from './components/Weather';
 
 const loadMotionFeatures = () =>
   import('./motionFeatures').then((mod) => mod.default);
@@ -38,6 +39,7 @@ const App: React.FC = () => {
           </main>
 
           <Footer />
+          <Weather />
         </div>
       </LazyMotion>
     </MotionConfig>

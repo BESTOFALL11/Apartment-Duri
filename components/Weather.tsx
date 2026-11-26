@@ -28,67 +28,6 @@ interface WeatherData {
   isDay: boolean;
 }
 
-// Module-level shared store so desktop & mobile navbar badges make ONE single network request
-let cachedWeather: WeatherData | null = null;
-let inflightRequest: Promise<WeatherData | null> | null = null;
-let lastFetchedAt = 0;
-const listeners = new Set<(data: WeatherData | null) => void>();
-
-const fetchSharedWeather = async (force = false): Promise<WeatherData | null> => {
-  const now = Date.now();
-  if (!force && cachedWeather && now - lastFetchedAt < 30 * 60 * 1000) {
-    return cachedWeather;
-  }
-  if (inflightRequest) return inflightRequest;
-
-  inflightRequest = (async () => {
-    try {
-      const res = await fetch(WEATHER_URL);
-      if (!res.ok) return cachedWeather;
-      const data = await res.json();
-      if (!data?.current) return cachedWeather;
-
-      cachedWeather = {
-        temperature: Math.round(data.current.temperature_2m),
-        apparentTemp: Math.round(data.current.apparent_temperature),
-        humidity: Math.round(data.current.relative_humidity_2m),
-        windSpeed: Math.round(data.current.wind_speed_10m),
-        weatherCode: data.current.weather_code,
-        isDay: data.current.is_day === 1,
-      };
-      lastFetchedAt = Date.now();
-      listeners.forEach((fn) => fn(cachedWeather));
-      return cachedWeather;
-    } catch {
-      return cachedWeather;
-    } finally {
-      inflightRequest = null;
-    }
-  })();
-
-  return inflightRequest;
-};
-
-const usePefkochoriWeather = (): WeatherData | null => {
-  const [weather, setWeather] = useState<WeatherData | null>(cachedWeather);
-
-  useEffect(() => {
-    listeners.add(setWeather);
-    fetchSharedWeather();
-
-    const interval = setInterval(() => {
-      fetchSharedWeather(true);
-    }, 30 * 60 * 1000);
-
-    return () => {
-      listeners.delete(setWeather);
-      clearInterval(interval);
-    };
-  }, []);
-
-  return weather;
-};
-
 const getWeatherInfo = (
   code: number,
   isDay: boolean
@@ -125,14 +64,40 @@ const getWeatherInfo = (
   return { icon: Sun, description: 'Clear', gradient: 'from-aegean to-sky-600' };
 };
 
-interface WeatherBadgeProps {
-  overHero?: boolean;
-  compact?: boolean;
-}
-
-const WeatherBadge: React.FC<WeatherBadgeProps> = ({ overHero = false, compact = false }) => {
-  const weather = usePefkochoriWeather();
+const Weather: React.FC = () => {
+  const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchWeather = async () => {
+      try {
+        const res = await fetch(WEATHER_URL, { signal: controller.signal });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data?.current) return;
+
+        setWeather({
+          temperature: Math.round(data.current.temperature_2m),
+          apparentTemp: Math.round(data.current.apparent_temperature),
+          humidity: Math.round(data.current.relative_humidity_2m),
+          windSpeed: Math.round(data.current.wind_speed_10m),
+          weatherCode: data.current.weather_code,
+          isDay: data.current.is_day === 1,
+        });
+      } catch {
+        // Silently degrade if offline
+      }
+    };
+
+    fetchWeather();
+    const interval = setInterval(fetchWeather, 30 * 60 * 1000);
+    return () => {
+      controller.abort();
+      clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -150,29 +115,41 @@ const WeatherBadge: React.FC<WeatherBadgeProps> = ({ overHero = false, compact =
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsExpanded(true)}
-        aria-label={`Live weather in ${LOCATION_NAME}: ${weather.temperature}°C, ${weatherInfo.description}. View details`}
-        className={`inline-flex items-center gap-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-          compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
-        } ${
-          overHero
-            ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-sm'
-            : 'bg-sand-soft hover:bg-aegean-mist text-ink border border-sand-line'
-        }`}
+      {/* Floating Weather Window — Bottom Left */}
+      <m.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.45, ease: 'easeOut' }}
+        className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40"
       >
-        <WeatherIcon
-          size={compact ? 13 : 14}
-          className={overHero ? 'text-amber-300' : 'text-terracotta'}
-          aria-hidden="true"
-        />
-        <span className="font-semibold tabular-nums">{weather.temperature}°C</span>
-        {!compact && (
-          <span className={overHero ? 'text-white/80' : 'text-muted'}>{LOCATION_NAME}</span>
-        )}
-      </button>
+        <button
+          type="button"
+          onClick={() => setIsExpanded(true)}
+          aria-label={`Live weather in ${LOCATION_NAME}: ${weather.temperature}°C, ${weatherInfo.description}. View weather details`}
+          className="group flex items-center gap-2.5 sm:gap-3 pl-2.5 pr-3.5 sm:pl-3 sm:pr-4 py-2 sm:py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-sand-line shadow-editorial hover:shadow-xl hover:border-aegean/35 active:scale-95 transition-all cursor-pointer"
+        >
+          <div
+            className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br ${weatherInfo.gradient} flex items-center justify-center text-white shadow-sm shrink-0`}
+          >
+            <WeatherIcon size={18} strokeWidth={2} aria-hidden="true" />
+          </div>
 
+          <div className="text-left leading-tight">
+            <div className="flex items-baseline gap-0.5">
+              <span className="text-lg sm:text-xl font-bold text-ink tabular-nums">
+                {weather.temperature}
+              </span>
+              <span className="text-xs font-medium text-muted">°C</span>
+            </div>
+            <div className="flex items-center gap-1 text-[11px] font-medium text-muted">
+              <MapPin size={10} className="text-aegean shrink-0" aria-hidden="true" />
+              <span>{LOCATION_NAME}</span>
+            </div>
+          </div>
+        </button>
+      </m.div>
+
+      {/* Expanded Weather Modal */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -258,4 +235,4 @@ const WeatherBadge: React.FC<WeatherBadgeProps> = ({ overHero = false, compact =
   );
 };
 
-export default WeatherBadge;
+export default Weather;

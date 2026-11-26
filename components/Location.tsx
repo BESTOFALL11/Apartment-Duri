@@ -1,17 +1,19 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { m, AnimatePresence } from 'framer-motion';
 import {
+  MapPin,
+  ExternalLink,
   Waves,
   ShoppingBag,
   UtensilsCrossed,
   Plane,
   Maximize2,
   X,
+  Layers,
+  Map as MapIcon,
 } from 'lucide-react';
-import { asset } from '../constants';
-
-const PefkochoriMap = lazy(() => import('./PefkochoriMap'));
+import { GOOGLE_MAPS_URL, asset } from '../constants';
 
 const DISTANCES = [
   { icon: Waves, distance: '100 m', place: 'Pefkochori Beach', detail: '1 min walk' },
@@ -20,8 +22,14 @@ const DISTANCES = [
   { icon: Plane, distance: '~75 min', place: 'Thessaloniki (SKG)', detail: 'Easy highway drive' },
 ];
 
+type GoogleMapType = 'k' | 'm'; // k = Satellite with labels, m = Standard Google Street Map
+
+const getGoogleEmbedUrl = (mapType: GoogleMapType) =>
+  `https://maps.google.com/maps?q=Apartment+Duri,+Pefkochori,+Halkidiki,+Greece&hl=en&t=${mapType}&z=17&ie=UTF8&iwloc=B&output=embed`;
+
 const Location: React.FC = () => {
   const [showEntrancePhoto, setShowEntrancePhoto] = useState(false);
+  const [mapType, setMapType] = useState<GoogleMapType>('k');
 
   useEffect(() => {
     if (!showEntrancePhoto) return;
@@ -65,7 +73,7 @@ const Location: React.FC = () => {
         </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive High-Res Satellite + Street Map (lazy-loaded) */}
+          {/* Official Interactive Google Maps Card */}
           <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -73,13 +81,67 @@ const Location: React.FC = () => {
             transition={{ duration: 0.45 }}
             className="lg:col-span-7 flex flex-col"
           >
-            <Suspense
-              fallback={
-                <div className="rounded-3xl border border-sand-line bg-sand animate-pulse min-h-[420px] sm:min-h-[450px] flex-1" />
-              }
-            >
-              <PefkochoriMap />
-            </Suspense>
+            <div className="flex flex-col flex-1 rounded-3xl overflow-hidden border border-sand-line shadow-editorial bg-white">
+              {/* Clean Top Bar: Satellite / Street Map Switcher + Direct Google Maps Link */}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-sand/70 border-b border-sand-line/80">
+                <div
+                  role="group"
+                  aria-label="Google Maps view style"
+                  className="inline-flex items-center p-1 rounded-full bg-white border border-sand-line shadow-xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMapType('k')}
+                    aria-pressed={mapType === 'k'}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      mapType === 'k'
+                        ? 'bg-aegean text-white shadow-xs'
+                        : 'text-ink/75 hover:text-aegean'
+                    }`}
+                  >
+                    <Layers size={13} aria-hidden="true" />
+                    Satellite
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapType('m')}
+                    aria-pressed={mapType === 'm'}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      mapType === 'm'
+                        ? 'bg-aegean text-white shadow-xs'
+                        : 'text-ink/75 hover:text-aegean'
+                    }`}
+                  >
+                    <MapIcon size={13} aria-hidden="true" />
+                    Map
+                  </button>
+                </div>
+
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-aegean text-ink hover:text-white text-xs font-semibold border border-sand-line transition-colors"
+                >
+                  <MapPin size={13} aria-hidden="true" />
+                  Open in Google Maps
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
+
+              {/* Real Google Maps Interactive Iframe (full place data, labels, unlimited zoom) */}
+              <div className="relative flex-1 min-h-[380px] sm:min-h-[430px] bg-sand">
+                <iframe
+                  key={mapType}
+                  title="Apartment Duri on Google Maps in Pefkochori, Halkidiki"
+                  src={getGoogleEmbedUrl(mapType)}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="w-full h-full min-h-[380px] sm:min-h-[430px] border-0"
+                />
+              </div>
+            </div>
           </m.div>
 
           {/* Distances & Easy Arrival Card */}

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { APP_NAME } from '../constants';
-import WeatherBadge from './Weather';
 
 const NAV_ITEMS = [
   { label: 'Spaces', id: 'showcase' },
@@ -59,12 +58,12 @@ const Navbar: React.FC = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
-          {/* Brand — never wraps on narrow mobile screens */}
+        <div className="flex items-center justify-between gap-3">
+          {/* Brand */}
           <a
             href="#top"
             onClick={scrollToTop}
-            className={`font-serif text-xl sm:text-2xl md:text-[1.7rem] font-semibold tracking-tight whitespace-nowrap shrink-0 transition-colors ${
+            className={`font-serif text-2xl md:text-[1.75rem] font-semibold tracking-tight whitespace-nowrap shrink-0 transition-colors ${
               overHero ? 'text-white' : 'text-ink'
             }`}
           >
@@ -72,7 +71,7 @@ const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Nav */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-8">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -91,17 +90,13 @@ const Navbar: React.FC = () => {
               </a>
             ))}
 
-            <div className="h-4 w-px bg-current opacity-20" aria-hidden="true" />
-
-            <WeatherBadge overHero={overHero} />
-
             <a
               href="#book"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('book');
               }}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 overHero
                   ? 'bg-white text-ink hover:bg-sand-soft shadow-md'
                   : 'bg-aegean text-white hover:bg-aegean-bright shadow-sm'
@@ -111,23 +106,21 @@ const Navbar: React.FC = () => {
             </a>
           </nav>
 
-          {/* Mobile Right Controls */}
-          <div className="flex md:hidden items-center gap-1.5 shrink-0">
-            <WeatherBadge overHero={overHero} compact />
-
+          {/* Mobile Right Controls — spacious, thumb-friendly Book button & larger Menu icon */}
+          <div className="flex md:hidden items-center gap-2.5 shrink-0">
             <a
               href="#book"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('book');
               }}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center justify-center min-h-[42px] px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors shadow-sm ${
                 overHero
-                  ? 'bg-white text-ink'
-                  : 'bg-aegean text-white'
+                  ? 'bg-white text-ink active:bg-sand-soft'
+                  : 'bg-aegean text-white active:bg-aegean-bright'
               }`}
             >
-              Book
+              Book Now
             </a>
 
             <button
@@ -135,13 +128,13 @@ const Navbar: React.FC = () => {
               onClick={() => setIsOpen((v) => !v)}
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
-              className={`inline-flex items-center justify-center p-1.5 rounded-xl transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-xl transition-colors cursor-pointer ${
                 overHero
-                  ? 'text-white hover:bg-white/15'
-                  : 'text-ink hover:bg-sand-soft'
+                  ? 'text-white hover:bg-white/15 active:bg-white/25'
+                  : 'text-ink hover:bg-sand-soft active:bg-sand-line/50'
               }`}
             >
-              {isOpen ? <X size={21} /> : <Menu size={21} />}
+              {isOpen ? <X size={26} strokeWidth={2.2} /> : <Menu size={26} strokeWidth={2.2} />}
             </button>
           </div>
         </div>
@@ -164,7 +157,7 @@ const Navbar: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-4 py-3 text-base font-medium text-ink hover:bg-sand-soft hover:text-aegean rounded-xl transition-colors cursor-pointer"
+                  className="block w-full text-left px-4 py-3.5 text-base font-medium text-ink hover:bg-sand-soft hover:text-aegean rounded-xl transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>
