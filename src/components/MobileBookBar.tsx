@@ -5,12 +5,10 @@ import { scrollToSection } from '../utils';
 import { useInquiry } from './Booking';
 
 /**
- * A slim bar pinned to the bottom of phones: always one tap from the calendar or WhatsApp.
- * Hidden over the hero (which has its own buttons) and while the booking section is on screen.
+ * Whether the phone booking bar is showing: hidden over the hero (which has its own buttons)
+ * and while the booking section is on screen. The floating weather badge uses it to stay clear.
  */
-const MobileBookBar: React.FC = () => {
-  const { t } = useI18n();
-  const inquiry = useInquiry();
+export const useMobileBarVisible = (): boolean => {
   const [heroVisible, setHeroVisible] = useState(true);
   const [bookVisible, setBookVisible] = useState(false);
 
@@ -29,7 +27,14 @@ const MobileBookBar: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  const show = !heroVisible && !bookVisible;
+  return !heroVisible && !bookVisible;
+};
+
+/** A slim bar pinned to the bottom of phones: always one tap from the calendar or WhatsApp. */
+const MobileBookBar: React.FC = () => {
+  const { t } = useI18n();
+  const inquiry = useInquiry();
+  const show = useMobileBarVisible();
 
   return (
     <div

@@ -10,6 +10,7 @@ import Location from './components/Location';
 import Booking from './components/Booking';
 import Footer from './components/Footer';
 import MobileBookBar from './components/MobileBookBar';
+import FloatingWeather from './components/FloatingWeather';
 
 const App: React.FC = () => {
   const { t } = useI18n();
@@ -37,6 +38,7 @@ const App: React.FC = () => {
 
       <Footer />
       <MobileBookBar />
+      <FloatingWeather />
     </div>
   );
 };

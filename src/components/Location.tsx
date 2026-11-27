@@ -1,29 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  Cloud,
-  CloudDrizzle,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSnow,
-  CloudSun,
   Expand,
   Layers,
   Map as MapIcon,
-  Moon,
   Plane,
   ShoppingBasket,
-  Sun,
   UtensilsCrossed,
   Waves,
   X,
-  type LucideIcon,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import type { Dictionary } from '../i18n/en';
-import { COORDS, ENTRANCE_PHOTO, GOOGLE_MAPS_URL } from '../data';
-import { useInView } from '../utils';
+import { ENTRANCE_PHOTO, GOOGLE_MAPS_URL } from '../data';
 import { Reveal, SectionHeading } from './ui';
 import Modal from './Modal';
 
@@ -33,93 +21,6 @@ const DISTANCES = [
   { key: 'tavernas', icon: UtensilsCrossed },
   { key: 'airport', icon: Plane },
 ] as const;
-
-/* ── Live weather: air from Open-Meteo, sea temperature from their marine API ── */
-
-interface WeatherNow {
-  air: number;
-  sea: number | null;
-  wind: number;
-  code: number;
-  isDay: boolean;
-}
-
-type Condition = keyof Dictionary['weather']['conditions'];
-
-const describe = (code: number, isDay: boolean): { key: Condition; icon: LucideIcon } => {
-  if (code === 0) return { key: 'clear', icon: isDay ? Sun : Moon };
-  if (code <= 2) return { key: 'mainlyClear', icon: isDay ? CloudSun : Moon };
-  if (code === 3) return { key: 'cloudy', icon: Cloud };
-  if (code <= 48) return { key: 'fog', icon: CloudFog };
-  if (code <= 57) return { key: 'drizzle', icon: CloudDrizzle };
-  if (code <= 67) return { key: 'rain', icon: CloudRain };
-  if (code <= 77 || code === 85 || code === 86) return { key: 'snow', icon: CloudSnow };
-  if (code <= 82) return { key: 'showers', icon: CloudRain };
-  return { key: 'storm', icon: CloudLightning };
-};
-
-const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${COORDS.lat}&longitude=${COORDS.lon}&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=Europe%2FAthens`;
-const SEA_URL = `https://marine-api.open-meteo.com/v1/marine?latitude=${COORDS.lat}&longitude=${COORDS.lon}&current=sea_surface_temperature`;
-
-const LocalWeather: React.FC = () => {
-  const { t, locale } = useI18n();
-  const [ref, visible] = useInView<HTMLDivElement>({ rootMargin: '200px' });
-  const [weather, setWeather] = useState<WeatherNow | null>(null);
-
-  useEffect(() => {
-    if (!visible) return;
-    const controller = new AbortController();
-    const getJson = (url: string) =>
-      fetch(url, { signal: controller.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-
-    Promise.all([getJson(WEATHER_URL), getJson(SEA_URL)]).then(([air, sea]) => {
-      if (!air?.current) return;
-      const seaTemp = sea?.current?.sea_surface_temperature;
-      setWeather({
-        air: Math.round(air.current.temperature_2m),
-        sea: typeof seaTemp === 'number' ? Math.round(seaTemp) : null,
-        wind: Math.round(air.current.wind_speed_10m),
-        code: air.current.weather_code,
-        isDay: air.current.is_day === 1,
-      });
-    });
-    return () => controller.abort();
-  }, [visible]);
-
-  const condition = weather ? describe(weather.code, weather.isDay) : null;
-  const Icon = condition?.icon ?? Sun;
-  const deg = (n: number) => `${n.toLocaleString(locale)}°C`;
-
-  return (
-    <div ref={ref} className="rounded-3xl border border-sand-line bg-white p-6 sm:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-semibold text-ink">{t.weather.title}</h3>
-          <p className="mt-0.5 text-sm text-muted">
-            {condition ? t.weather.conditions[condition.key] : '…'}
-          </p>
-        </div>
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-terracotta-soft text-terracotta">
-          <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
-        </span>
-      </div>
-
-      <dl className="mt-5 grid grid-cols-3 divide-x divide-sand-line rounded-2xl bg-sand text-center">
-        {[
-          { label: t.weather.air, value: weather ? deg(weather.air) : '–' },
-          { label: t.weather.sea, value: weather?.sea != null ? deg(weather.sea) : '–' },
-          { label: t.weather.wind, value: weather ? `${weather.wind} km/h` : '–' },
-        ].map((stat) => (
-          <div key={stat.label} className="px-2 py-3.5">
-            <dt className="text-xs font-medium text-muted">{stat.label}</dt>
-            <dd className="mt-0.5 font-bold text-ink tabular-nums">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 text-xs text-muted">{t.weather.source}</p>
-    </div>
-  );
-};
 
 /* ── Section ── */
 
@@ -203,7 +104,7 @@ const Location: React.FC = () => {
             </div>
           </Reveal>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="grid gap-6 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
             <Reveal delay={60}>
               <ul className="divide-y divide-sand-line rounded-3xl border border-sand-line bg-white px-6 sm:px-7">
                 {DISTANCES.map(({ key, icon: Icon }) => {
@@ -246,10 +147,6 @@ const Location: React.FC = () => {
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.location.arrivalText}</p>
                 </div>
               </div>
-            </Reveal>
-
-            <Reveal delay={180}>
-              <LocalWeather />
             </Reveal>
           </div>
         </div>
