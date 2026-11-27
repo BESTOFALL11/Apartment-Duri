@@ -24,15 +24,18 @@ const Hero: React.FC = () => {
           src={HERO_IMAGE.large}
           alt={t.hero.imageAlt}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_58%] brightness-[0.88] contrast-[1.05]"
         />
       </picture>
 
-      {/* Light touch: darken only the top (for the menu) and the bottom (for the text). The sea stays blue. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/60 to-transparent sm:h-40 sm:from-ink/45" />
+      {/* Rich cinematic dark veil for premium editorial contrast across sky, rooftops, and sea */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 via-55% to-ink/5 sm:from-ink/85 sm:via-ink/30 sm:via-45% sm:to-transparent sm:to-75%"
+        className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink/85"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_75%,rgba(14,25,35,0.52)_0%,transparent_68%)]"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-24 pt-36 sm:px-6 sm:pb-28 lg:px-8 animate-rise">
