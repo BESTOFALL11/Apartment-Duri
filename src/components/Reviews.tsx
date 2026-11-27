@@ -29,17 +29,22 @@ const Reviews: React.FC = () => {
   const reviews = useMemo(() => [...REVIEWS].sort((a, b) => b.date.localeCompare(a.date)), []);
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="py-20 md:py-28">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-white py-16 md:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading id="reviews-title" eyebrow={t.reviews.eyebrow} title={t.reviews.title} />
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id="reviews-title"
+            chapter="03"
+            eyebrow={t.reviews.eyebrow}
+            title={t.reviews.title}
+          />
 
           <Reveal delay={80}>
             <a
               href={BOOKING_COM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 rounded-2xl border border-sand-line bg-white py-3 pl-3 pr-5 shadow-soft transition-colors hover:border-aegean/40"
+              className="group inline-flex items-center gap-4 rounded-2xl border border-sand-line bg-sand py-3 pl-3 pr-5 shadow-soft transition-colors hover:border-aegean/40"
             >
               <span className="grid h-14 w-14 place-items-center rounded-xl bg-aegean font-serif text-2xl font-semibold text-white tabular-nums">
                 {BOOKING_SCORE.toLocaleString(locale, { minimumFractionDigits: 1 })}
@@ -60,7 +65,7 @@ const Reviews: React.FC = () => {
         <div className="mt-12 gap-6 md:columns-2 lg:columns-3">
           {reviews.map((review, i) => (
             <Reveal key={`${review.name}-${review.date}`} delay={(i % 3) * 70} className="mb-6 break-inside-avoid">
-              <figure className="rounded-3xl border border-sand-line bg-white p-6 sm:p-7">
+              <figure className="rounded-3xl border border-sand-line bg-sand p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-aegean-mist px-2 text-sm font-bold text-aegean tabular-nums">
                     {formatters.score(review.rating)}

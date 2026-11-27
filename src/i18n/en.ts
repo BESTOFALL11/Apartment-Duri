@@ -15,7 +15,7 @@ export const en = {
   hero: {
     place: 'Pefkochori · Halkidiki, Greece',
     title: 'A minute from the sea',
-    lead: 'A bright, quiet apartment for up to four people, 100 metres from Pefkochori beach. Our family looks after it, and you book directly with us.',
+    lead: 'Bright, quiet apartment for up to four, 100 m from Pefkochori beach — looked after by our family, booked direct.',
     primary: 'Check dates',
     secondary: 'See the apartment',
     rating: 'guest rating on Booking.com',
@@ -31,30 +31,30 @@ export const en = {
   apartment: {
     eyebrow: 'The apartment',
     title: 'Bright, clean and nearly new',
-    lead: 'A first-floor apartment with its own entrance: an open living room and kitchen, a quiet bedroom, a bathroom and a long shaded balcony. Guests often tell us it feels almost brand new, and we work hard to keep it that way.',
+    lead: 'First-floor apartment with a private entrance, open living room and kitchen, soundproof bedroom, bathroom, and long shaded balcony.',
     showAll: (n: number) => `Show all ${n} photos`,
     includedTitle: "What's in the apartment",
   },
   rooms: {
     living: {
       title: 'Living room',
-      text: 'Cool and full of light, with a big L-shaped sofa that turns into a bed for two, a TV with satellite channels and a door straight out to the balcony.',
+      text: 'Bright lounge with an L-shaped sofa bed for two, a Smart TV, and doors out to the balcony.',
     },
     balcony: {
       title: 'Balcony',
-      text: "Long, tiled and shaded by an awning, with a table for four and insect screens on the doors. It looks onto Pefkochori's main road, with the supermarket just across the street.",
+      text: "Long shaded terrace with a dining table for four, insect screens, and the supermarket right across the street.",
     },
     kitchen: {
       title: 'Kitchen',
-      text: 'A proper kitchen, not a kitchenette: oven, ceramic hob, fridge-freezer, capsule coffee machine, kettle and a dining bar with four stools.',
+      text: 'Full kitchen with oven, ceramic hob, fridge-freezer, capsule coffee machine, kettle, and 4-seat bar.',
     },
     bedroom: {
       title: 'Bedroom',
-      text: 'A comfortable double bed, soundproof windows and a second TV built into the wardrobe. The street noise stays outside.',
+      text: 'Comfortable double bed, built-in wardrobe, and soundproof windows that keep street noise outside.',
     },
     bath: {
       title: 'Bathroom',
-      text: 'Bright and simple, with a rain shower, a window, a hairdryer, fresh towels and toiletries.',
+      text: 'Bright bathroom with rain shower, window, hairdryer, fresh towels, and toiletries.',
     },
   },
   photos: {
@@ -72,7 +72,7 @@ export const en = {
     kitchen3: 'Dining bar with four stools',
     bedroom1: 'Bedroom with a double bed',
     bedroom2: 'Bedroom window and bedside table',
-    bedroom3: 'Wardrobe with the second TV',
+    bedroom3: 'Built-in bedroom wardrobe',
     bath1: 'Bathroom',
     bath2: 'Rain shower and window',
     bath3: 'Bathroom mirror',
@@ -85,7 +85,7 @@ export const en = {
     coffee: 'Coffee machine',
     washer: 'Washing machine',
     iron: 'Iron',
-    tv: 'Two TVs',
+    tv: 'Smart TV',
     hairdryer: 'Hairdryer',
     linen: 'Towels and bed linen',
     soundproof: 'Soundproof windows',
@@ -96,8 +96,8 @@ export const en = {
     eyebrow: 'Your hosts',
     title: 'A family place, looked after by a family',
     body: [
-      'Apartment Duri belongs to our family, and we take care of it ourselves. We clean it, we answer our phone, and we are always happy to tell you where to swim and where to eat.',
-      'When you book directly, you talk to us from the first message to the last day of your holiday.',
+      'We own, clean, and look after Apartment Duri ourselves — and we are always happy to share our favorite beaches and tavernas.',
+      'Book direct and you talk straight to us from your first message to check-out.',
     ],
     quote: 'The hosts are a lovely family. They made us feel safe and at home.',
     quoteBy: 'Kalina, Bulgaria',
@@ -113,7 +113,7 @@ export const en = {
   location: {
     eyebrow: 'Location',
     title: 'Park the car and walk everywhere',
-    lead: 'The apartment is on the main road through Pefkochori. The beach is 100 metres away, the supermarket is across the street, and the seafront tavernas and cafés are a short walk.',
+    lead: 'Right on Pefkochori’s main road — 100 m to the beach, 50 m to the supermarket, and a 2-minute walk to tavernas.',
     openMaps: 'Open in Google Maps',
     mapTitle: 'Map showing Apartment Duri in Pefkochori',
     mapStyleLabel: 'Map view',
@@ -126,7 +126,7 @@ export const en = {
       airport: { value: '~75 min', label: 'Thessaloniki Airport', detail: 'by car' },
     },
     arrivalTitle: 'Finding us',
-    arrivalText: 'Look for the blue CLIMA CLIMA sign on the main road. The white marble staircase on the left of the building goes straight up to your own entrance on the first floor, and there is free parking right outside.',
+    arrivalText: 'Look for the blue CLIMA CLIMA sign. Take the white marble stairs on the left to your 1st-floor entrance — free parking is right out front.',
     seeEntrance: 'See the entrance',
     entranceLabel: 'Photo of the building entrance',
   },
@@ -152,7 +152,7 @@ export const en = {
   book: {
     eyebrow: 'Book direct',
     title: 'Pick your dates, then message us',
-    lead: 'Choose your dates on the calendar and send us a message. There are no booking fees, and you deal with us from the first message to check-out.',
+    lead: 'Pick your dates and send us a message — zero platform fees, direct host rates.',
     stepsTitle: 'How booking direct works',
     steps: [
       'Choose your dates and send us a message on WhatsApp, Viber or email.',
@@ -217,6 +217,7 @@ export const en = {
   photosCount: (n: number) => (n === 1 ? '1 photo' : `${n} photos`),
   lightbox: {
     label: 'Photos of Apartment Duri',
+    allPhotos: 'All photos',
     close: 'Close',
     prev: 'Previous photo',
     next: 'Next photo',

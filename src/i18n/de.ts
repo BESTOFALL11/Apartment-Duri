@@ -16,7 +16,7 @@ export const de: Dictionary = {
   hero: {
     place: 'Pefkochori · Chalkidiki, Griechenland',
     title: 'Eine Minute zum Meer',
-    lead: 'Eine helle, ruhige Ferienwohnung für bis zu vier Personen, 100 Meter vom Strand in Pefkochori. Unsere Familie kümmert sich selbst um sie, und Sie buchen direkt bei uns.',
+    lead: 'Helle, ruhige Ferienwohnung für bis zu 4 Gäste, 100 m vom Strand — familiengeführt und direkt buchbar.',
     primary: 'Termine prüfen',
     secondary: 'Wohnung ansehen',
     rating: 'Gästebewertung auf Booking.com',
@@ -32,26 +32,26 @@ export const de: Dictionary = {
   apartment: {
     eyebrow: 'Die Wohnung',
     title: 'Hell, sauber und fast neu',
-    lead: 'Eine Wohnung im ersten Stock mit eigenem Eingang: offenes Wohnzimmer mit Küche, ein ruhiges Schlafzimmer, ein Bad und ein langer, schattiger Balkon. Gäste sagen uns oft, dass sie sich fast wie neu anfühlt, und wir tun viel dafür, dass das so bleibt.',
+    lead: 'Wohnung im 1. Stock mit eigenem Eingang: offener Wohn- und Küchenbereich, ruhiges Schlafzimmer, Bad und langer, schattiger Balkon.',
     showAll: (n: number) => `Alle ${n} Fotos ansehen`,
     includedTitle: 'Das finden Sie in der Wohnung',
   },
   rooms: {
     living: {
       title: 'Wohnzimmer',
-      text: 'Kühl und hell, mit einem großen Ecksofa, das sich in ein Bett für zwei verwandeln lässt, einem Fernseher mit Satellitenprogrammen und einer Tür direkt auf den Balkon.',
+      text: 'Helles Wohnzimmer mit großem Schlafsofa für zwei, Smart-TV und direktem Zugang zum Balkon.',
     },
     balcony: {
       title: 'Balkon',
-      text: 'Lang, gefliest und mit Markise beschattet, mit einem Tisch für vier und Insektenschutz an den Türen. Er blickt auf die Hauptstraße von Pefkochori, der Supermarkt liegt direkt gegenüber.',
+      text: 'Langer, beschatteter Balkon mit Tisch für vier, Insektenschutz und Supermarkt direkt gegenüber.',
     },
     kitchen: {
       title: 'Küche',
-      text: 'Eine richtige Küche, keine Kochnische: Backofen, Ceranfeld, Kühlschrank mit Gefrierfach, Kapselkaffeemaschine, Wasserkocher und eine Essbar mit vier Hockern.',
+      text: 'Voll ausgestattete Küche mit Backofen, Ceranfeld, Kühl-Gefrierkombi, Kaffeemaschine, Wasserkocher und 4er-Essbar.',
     },
     bedroom: {
       title: 'Schlafzimmer',
-      text: 'Ein bequemes Doppelbett, schallisolierte Fenster und ein zweiter Fernseher im Kleiderschrank. Der Straßenlärm bleibt draußen.',
+      text: 'Bequemes Doppelbett, Einbauschrank und schallisolierte Fenster — der Straßenlärm bleibt draußen.',
     },
     bath: {
       title: 'Bad',
@@ -73,7 +73,7 @@ export const de: Dictionary = {
     kitchen3: 'Essbar mit vier Hockern',
     bedroom1: 'Schlafzimmer mit Doppelbett',
     bedroom2: 'Schlafzimmerfenster und Nachttisch',
-    bedroom3: 'Kleiderschrank mit zweitem Fernseher',
+    bedroom3: 'Einbauschrank im Schlafzimmer',
     bath1: 'Badezimmer',
     bath2: 'Regendusche und Fenster',
     bath3: 'Spiegel im Bad',
@@ -86,7 +86,7 @@ export const de: Dictionary = {
     coffee: 'Kaffeemaschine',
     washer: 'Waschmaschine',
     iron: 'Bügeleisen',
-    tv: 'Zwei Fernseher',
+    tv: 'Smart-TV',
     hairdryer: 'Föhn',
     linen: 'Handtücher und Bettwäsche',
     soundproof: 'Schallisolierte Fenster',
@@ -97,8 +97,8 @@ export const de: Dictionary = {
     eyebrow: 'Ihre Gastgeber',
     title: 'Ein Familienort, von einer Familie betreut',
     body: [
-      'Apartment Duri gehört unserer Familie, und wir kümmern uns selbst darum. Wir putzen, wir gehen ans Telefon, und wir sagen Ihnen gern, wo man gut baden und gut essen kann.',
-      'Wenn Sie direkt buchen, sprechen Sie von der ersten Nachricht bis zum letzten Urlaubstag mit uns.',
+      'Wir pflegen die Wohnung selbst und teilen gern unsere liebsten Strände und Tavernen vor Ort.',
+      'Bei Direktbuchung sprechen Sie von der ersten Nachricht bis zur Abreise direkt mit uns.',
     ],
     quote: 'Die Gastgeber sind eine liebe Familie. Bei ihnen haben wir uns sicher und wie zu Hause gefühlt.',
     quoteBy: 'Kalina, Bulgarien',
@@ -114,7 +114,7 @@ export const de: Dictionary = {
   location: {
     eyebrow: 'Lage',
     title: 'Auto abstellen, alles zu Fuß erreichen',
-    lead: 'Die Wohnung liegt an der Hauptstraße von Pefkochori. Der Strand ist 100 Meter entfernt, der Supermarkt liegt gegenüber, und die Tavernen und Cafés an der Strandpromenade sind nur ein paar Minuten zu Fuß.',
+    lead: 'An der Hauptstraße von Pefkochori — 100 m zum Strand, 50 m zum Supermarkt und 2 Min. zu den Tavernen.',
     openMaps: 'In Google Maps öffnen',
     mapTitle: 'Karte mit Apartment Duri in Pefkochori',
     mapStyleLabel: 'Kartenansicht',
@@ -127,7 +127,7 @@ export const de: Dictionary = {
       airport: { value: '~75 Min.', label: 'Flughafen Thessaloniki', detail: 'mit dem Auto' },
     },
     arrivalTitle: 'So finden Sie uns',
-    arrivalText: 'Halten Sie an der Hauptstraße Ausschau nach dem blauen Schild CLIMA CLIMA. Die weiße Marmortreppe links am Haus führt direkt zu Ihrem eigenen Eingang im ersten Stock, und kostenlose Parkplätze gibt es gleich vor der Tür.',
+    arrivalText: 'Achten Sie auf das blaue CLIMA-CLIMA-Schild. Die weiße Marmortreppe links führt zum 1. Stock — kostenloses Parken direkt davor.',
     seeEntrance: 'Eingang ansehen',
     entranceLabel: 'Foto vom Hauseingang',
   },
@@ -153,7 +153,7 @@ export const de: Dictionary = {
   book: {
     eyebrow: 'Direkt buchen',
     title: 'Termine wählen, Nachricht schicken',
-    lead: 'Wählen Sie Ihre Termine im Kalender und schicken Sie uns eine Nachricht. Es gibt keine Buchungsgebühren, und von der ersten Nachricht bis zur Abreise haben Sie es direkt mit uns zu tun.',
+    lead: 'Termine wählen und direkt schreiben — ohne Plattformgebühren.',
     stepsTitle: 'So funktioniert die Direktbuchung',
     steps: [
       'Wählen Sie Ihre Termine und schreiben Sie uns per WhatsApp, Viber oder E-Mail.',
@@ -218,6 +218,7 @@ export const de: Dictionary = {
   photosCount: (n: number) => (n === 1 ? '1 Foto' : `${n} Fotos`),
   lightbox: {
     label: 'Fotos der Wohnung',
+    allPhotos: 'Alle Fotos',
     close: 'Schließen',
     prev: 'Vorheriges Foto',
     next: 'Nächstes Foto',

@@ -3,18 +3,17 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { LANGS, pathForLang } from '../i18n/languages';
 import { BOOKING_COM_URL, EMAIL_ADDRESS, GOOGLE_MAPS_URL, PHONE_DIGITS, PHONE_NUMBER } from '../data';
-import { Wave } from './ui';
 
 const Footer: React.FC = () => {
   const { t, lang, setLang } = useI18n();
 
   return (
-    <footer className="bg-ink pb-28 text-white/75 md:pb-0">
+    <footer className="bg-ink pb-28 text-white/75 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-serif text-3xl font-medium text-white">Apartment Duri</p>
-            <Wave className="mt-3 text-sun" />
+            <div aria-hidden="true" className="mt-3.5 h-px w-10 bg-sun/80" />
             <p className="mt-4 max-w-sm leading-relaxed">{t.footer.tagline}</p>
           </div>
 

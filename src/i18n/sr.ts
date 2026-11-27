@@ -18,7 +18,7 @@ export const sr: Dictionary = {
   hero: {
     place: 'Pefkohori · Halkidiki, Grčka',
     title: 'Minut od mora',
-    lead: 'Svetao, tih apartman za do četiri osobe, 100 metara od plaže u Pefkohoriju. O njemu brine naša porodica, a rezervišete direktno kod nas.',
+    lead: 'Svetao, tih apartman za do 4 osobe, 100 m od plaže u Pefkohoriju — porodična briga i direktna rezervacija.',
     primary: 'Proveri datume',
     secondary: 'Pogledaj apartman',
     rating: 'ocena gostiju na Booking.com',
@@ -34,26 +34,26 @@ export const sr: Dictionary = {
   apartment: {
     eyebrow: 'Apartman',
     title: 'Svetao, čist i skoro nov',
-    lead: 'Apartman na prvom spratu sa sopstvenim ulazom: otvoren dnevni boravak sa kuhinjom, mirna spavaća soba, kupatilo i dugačka natkrivena terasa. Gosti nam često kažu da deluje kao potpuno nov, i trudimo se da tako i ostane.',
+    lead: 'Apartman na 1. spratu sa posebnim ulazom: dnevna soba sa kuhinjom, zvučno izolovana spavaća soba, kupatilo i dugačka natkrivena terasa.',
     showAll: (n: number) => `Pogledaj sve fotografije (${n})`,
     includedTitle: 'Šta ima u apartmanu',
   },
   rooms: {
     living: {
       title: 'Dnevna soba',
-      text: 'Prijatno sveža i puna svetla, sa velikom ugaonom garniturom koja se razvlači u ležaj za dvoje, TV-om sa satelitskim kanalima i vratima koja vode pravo na terasu.',
+      text: 'Svetla dnevna soba sa ugaonom garniturom na razvlačenje za dvoje, Smart TV-om i izlazom na terasu.',
     },
     balcony: {
       title: 'Terasa',
-      text: 'Dugačka, popločana i zaštićena tendom, sa stolom za četvoro i komarnicima na vratima. Gleda na glavnu ulicu u Pefkohoriju, a supermarket je odmah preko puta.',
+      text: 'Dugačka terasa sa tendom, stolom za četvoro, komarnicima i supermarketom odmah preko puta.',
     },
     kitchen: {
       title: 'Kuhinja',
-      text: 'Prava kuhinja, a ne čajna kuhinja: rerna, keramička ploča, frižider sa zamrzivačem, aparat za kafu na kapsule, kuvalo za vodu i šank sa četiri barske stolice.',
+      text: 'Opremljena kuhinja sa rernom, pločom, frižiderom sa zamrzivačem, aparatom za kafu, kuvalom i šankom za četvoro.',
     },
     bedroom: {
       title: 'Spavaća soba',
-      text: 'Udoban bračni krevet, zvučno izolovani prozori i drugi televizor ugrađen u orman. Buka sa ulice ostaje napolju.',
+      text: 'Udoban bračni krevet, ugradni orman i zvučno izolovani prozori koji zadržavaju buku napolju.',
     },
     bath: {
       title: 'Kupatilo',
@@ -75,7 +75,7 @@ export const sr: Dictionary = {
     kitchen3: 'Šank sa četiri stolice',
     bedroom1: 'Spavaća soba sa bračnim krevetom',
     bedroom2: 'Prozor spavaće sobe i noćni stočić',
-    bedroom3: 'Orman sa drugim televizorom',
+    bedroom3: 'Ugradni orman u spavaćoj sobi',
     bath1: 'Kupatilo',
     bath2: 'Tuš i prozor',
     bath3: 'Ogledalo u kupatilu',
@@ -88,7 +88,7 @@ export const sr: Dictionary = {
     coffee: 'Aparat za kafu',
     washer: 'Mašina za veš',
     iron: 'Pegla',
-    tv: 'Dva televizora',
+    tv: 'Smart TV',
     hairdryer: 'Fen za kosu',
     linen: 'Peškiri i posteljina',
     soundproof: 'Zvučno izolovani prozori',
@@ -99,8 +99,8 @@ export const sr: Dictionary = {
     eyebrow: 'Vaši domaćini',
     title: 'Porodično mesto o kom brine porodica',
     body: [
-      'Apartment Duri pripada našoj porodici i o njemu brinemo sami. Mi ga čistimo, mi se javljamo na telefon i uvek vam rado kažemo gde da se kupate i gde da jedete.',
-      'Kada rezervišete direktno, od prve poruke do poslednjeg dana odmora razgovarate sa nama.',
+      'Sami brinemo o apartmanu i održavamo ga besprekorno — uvek smo tu da preporučimo plaže i taverne.',
+      'Direktnom rezervacijom dogovarate se direktno sa nama od prve poruke do odjave.',
     ],
     quote: 'Domaćini su divna porodica. Uz njih smo se osećali sigurno i kao kod kuće.',
     quoteBy: 'Kalina, Bugarska',
@@ -116,7 +116,7 @@ export const sr: Dictionary = {
   location: {
     eyebrow: 'Lokacija',
     title: 'Parkirajte auto i sve obiđite peške',
-    lead: 'Apartman je na glavnoj ulici kroz Pefkohori. Plaža je na 100 metara, supermarket je preko puta, a taverne i kafići na šetalištu su na nekoliko minuta hoda.',
+    lead: 'Na glavnoj ulici u Pefkohoriju — 100 m do plaže, 50 m do supermarketa i 2 minuta do taverni.',
     openMaps: 'Otvori u Google mapama',
     mapTitle: 'Mapa sa lokacijom Apartment Duri u Pefkohoriju',
     mapStyleLabel: 'Prikaz mape',
@@ -129,7 +129,7 @@ export const sr: Dictionary = {
       airport: { value: '~75 min', label: 'Aerodrom Solun', detail: 'kolima' },
     },
     arrivalTitle: 'Kako da nas pronađete',
-    arrivalText: 'Potražite plavi natpis CLIMA CLIMA na glavnoj ulici. Bele mermerne stepenice sa leve strane zgrade vode pravo do vašeg posebnog ulaza na prvom spratu, a besplatan parking je odmah ispred.',
+    arrivalText: 'Potražite plavi znak CLIMA CLIMA. Bele mermerne stepenice levo vode do vašeg ulaza na 1. spratu — besplatan parking je odmah ispred.',
     seeEntrance: 'Pogledaj ulaz',
     entranceLabel: 'Fotografija ulaza u zgradu',
   },
@@ -155,7 +155,7 @@ export const sr: Dictionary = {
   book: {
     eyebrow: 'Direktna rezervacija',
     title: 'Izaberite datume i pišite nam',
-    lead: 'Izaberite datume u kalendaru i pošaljite nam poruku. Nema provizije za rezervaciju, a od prve poruke do odjave dogovarate se direktno sa nama.',
+    lead: 'Izaberite datume i pišite nam — bez provizije i direktno kod domaćina.',
     stepsTitle: 'Kako funkcioniše direktna rezervacija',
     steps: [
       'Izaberite datume i pošaljite nam poruku preko WhatsApp-a, Vibera ili mejla.',
@@ -223,6 +223,7 @@ export const sr: Dictionary = {
   },
   lightbox: {
     label: 'Fotografije apartmana',
+    allPhotos: 'Sve fotografije',
     close: 'Zatvori',
     prev: 'Prethodna fotografija',
     next: 'Sledeća fotografija',

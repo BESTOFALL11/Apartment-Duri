@@ -18,7 +18,7 @@ export const ro: Dictionary = {
   hero: {
     place: 'Pefkochori · Halkidiki, Grecia',
     title: 'La un minut de mare',
-    lead: 'Un apartament luminos și liniștit pentru până la patru persoane, la 100 de metri de plaja din Pefkochori. Familia noastră are grijă de el, iar rezervarea o faceți direct cu noi.',
+    lead: 'Apartament luminos și liniștit pentru până la 4 persoane, la 100 m de plajă — îngrijit de familia noastră, rezervat direct.',
     primary: 'Verifică datele',
     secondary: 'Vezi apartamentul',
     rating: 'nota oaspeților pe Booking.com',
@@ -34,26 +34,26 @@ export const ro: Dictionary = {
   apartment: {
     eyebrow: 'Apartamentul',
     title: 'Luminos, curat și aproape nou',
-    lead: 'Un apartament la etajul întâi, cu intrare separată: living deschis cu bucătărie, un dormitor liniștit, o baie și o terasă lungă, umbrită. Oaspeții ne spun des că pare aproape nou, iar noi muncim ca să rămână așa.',
+    lead: 'Apartament la etajul 1 cu intrare separată: living cu bucătărie, dormitor fonoizolat, baie și terasă lungă umbrită.',
     showAll: (n: number) => `Vezi toate fotografiile (${n})`,
     includedTitle: 'Ce găsiți în apartament',
   },
   rooms: {
     living: {
       title: 'Living',
-      text: 'Răcoros și plin de lumină, cu o canapea mare de colț care se transformă în pat pentru două persoane, televizor cu canale prin satelit și ușă direct spre terasă.',
+      text: 'Living luminos cu canapea de colț extensibilă pentru două persoane, Smart TV și ieșire directă pe terasă.',
     },
     balcony: {
       title: 'Terasă',
-      text: 'Lungă, cu gresie și copertină pentru umbră, cu o masă pentru patru și plase împotriva insectelor la uși. Dă spre strada principală din Pefkochori, iar supermarketul este chiar vizavi.',
+      text: 'Terasă lungă cu copertină, masă pentru patru, plase de insecte și supermarketul chiar vizavi.',
     },
     kitchen: {
       title: 'Bucătărie',
-      text: 'O bucătărie adevărată, nu o chicinetă: cuptor, plită vitroceramică, frigider cu congelator, espressor cu capsule, fierbător și un bar cu patru scaune.',
+      text: 'Bucătărie completă cu cuptor, plită vitroceramică, frigider cu congelator, espressor, fierbător și bar pentru patru.',
     },
     bedroom: {
       title: 'Dormitor',
-      text: 'Un pat dublu confortabil, ferestre fonoizolante și un al doilea televizor încastrat în dulap. Zgomotul străzii rămâne afară.',
+      text: 'Pat dublu confortabil, dulap încastrat și ferestre fonoizolante care țin zgomotul afară.',
     },
     bath: {
       title: 'Baie',
@@ -75,7 +75,7 @@ export const ro: Dictionary = {
     kitchen3: 'Barul cu patru scaune',
     bedroom1: 'Dormitor cu pat dublu',
     bedroom2: 'Fereastra dormitorului și noptiera',
-    bedroom3: 'Dulapul cu al doilea televizor',
+    bedroom3: 'Dulap încastrat în dormitor',
     bath1: 'Baia',
     bath2: 'Duș și fereastră',
     bath3: 'Oglinda din baie',
@@ -88,7 +88,7 @@ export const ro: Dictionary = {
     coffee: 'Espressor',
     washer: 'Mașină de spălat',
     iron: 'Fier de călcat',
-    tv: 'Două televizoare',
+    tv: 'Smart TV',
     hairdryer: 'Uscător de păr',
     linen: 'Prosoape și lenjerie de pat',
     soundproof: 'Ferestre fonoizolante',
@@ -99,8 +99,8 @@ export const ro: Dictionary = {
     eyebrow: 'Gazdele dumneavoastră',
     title: 'Un loc de familie, îngrijit de o familie',
     body: [
-      'Apartment Duri aparține familiei noastre și avem grijă de el chiar noi. Noi facem curat, noi răspundem la telefon și vă spunem cu drag unde să înotați și unde să mâncați.',
-      'Când rezervați direct, vorbiți cu noi de la primul mesaj până în ultima zi de vacanță.',
+      'Avem grijă singuri de apartament și vă recomandăm cu drag plajele și tavernele noastre preferate.',
+      'Când rezervați direct, vorbiți direct cu noi de la primul mesaj până la plecare.',
     ],
     quote: 'Gazdele sunt o familie minunată. Ne-au făcut să ne simțim în siguranță și ca acasă.',
     quoteBy: 'Kalina, Bulgaria',
@@ -116,7 +116,7 @@ export const ro: Dictionary = {
   location: {
     eyebrow: 'Locație',
     title: 'Lăsați mașina și mergeți peste tot pe jos',
-    lead: 'Apartamentul este pe strada principală din Pefkochori. Plaja este la 100 de metri, supermarketul e vizavi, iar tavernele și cafenelele de pe faleză sunt la câteva minute de mers.',
+    lead: 'Pe strada principală din Pefkochori — 100 m până la plajă, 50 m până la supermarket și 2 minute până la taverne.',
     openMaps: 'Deschide în Google Maps',
     mapTitle: 'Hartă cu Apartment Duri în Pefkochori',
     mapStyleLabel: 'Vizualizare hartă',
@@ -129,7 +129,7 @@ export const ro: Dictionary = {
       airport: { value: '~75 min', label: 'Aeroportul din Salonic', detail: 'cu mașina' },
     },
     arrivalTitle: 'Cum ne găsiți',
-    arrivalText: 'Căutați firma albastră CLIMA CLIMA de pe strada principală. Scara albă de marmură din stânga clădirii urcă direct la intrarea dumneavoastră separată de la etajul întâi, iar parcarea gratuită este chiar în față.',
+    arrivalText: 'Căutați firma albastră CLIMA CLIMA. Scara albă de marmură din stânga urcă la etajul 1 — parcare gratuită chiar în față.',
     seeEntrance: 'Vezi intrarea',
     entranceLabel: 'Fotografie cu intrarea în clădire',
   },
@@ -155,7 +155,7 @@ export const ro: Dictionary = {
   book: {
     eyebrow: 'Rezervare directă',
     title: 'Alegeți datele și scrieți-ne',
-    lead: 'Alegeți datele în calendar și trimiteți-ne un mesaj. Nu există taxe de rezervare, iar de la primul mesaj până la plecare vorbiți direct cu noi.',
+    lead: 'Alegeți datele și scrieți-ne — fără comisioane, direct cu gazdele.',
     stepsTitle: 'Cum funcționează rezervarea directă',
     steps: [
       'Alegeți datele și scrieți-ne pe WhatsApp, Viber sau e-mail.',
@@ -230,6 +230,7 @@ export const ro: Dictionary = {
   },
   lightbox: {
     label: 'Fotografii cu apartamentul',
+    allPhotos: 'Toate fotografiile',
     close: 'Închide',
     prev: 'Fotografia anterioară',
     next: 'Fotografia următoare',

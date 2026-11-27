@@ -6,6 +6,7 @@ interface ModalProps {
   onClose: () => void;
   label: string;
   className?: string;
+  backdropClassName?: string;
   children: React.ReactNode;
 }
 
@@ -15,7 +16,14 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * One accessible dialog for the whole site: moves focus inside, keeps Tab inside,
  * closes on Escape, locks page scroll and gives focus back when it closes.
  */
-const Modal: React.FC<ModalProps> = ({ open, onClose, label, className = '', children }) => {
+const Modal: React.FC<ModalProps> = ({
+  open,
+  onClose,
+  label,
+  className = '',
+  backdropClassName = 'bg-ink',
+  children,
+}) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -64,7 +72,7 @@ const Modal: React.FC<ModalProps> = ({ open, onClose, label, className = '', chi
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-[120] animate-fade-in">
-      <div className="absolute inset-0 bg-ink" aria-hidden="true" />
+      <div className={`absolute inset-0 ${backdropClassName}`} aria-hidden="true" />
       <div
         ref={panelRef}
         tabIndex={-1}

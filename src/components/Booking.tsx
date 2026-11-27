@@ -47,9 +47,15 @@ const Booking: React.FC = () => {
   };
 
   return (
-    <section id="book" aria-labelledby="book-title" className="py-20 md:py-28">
+    <section id="book" aria-labelledby="book-title" className="bg-sand py-16 md:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="book-title" eyebrow={t.book.eyebrow} title={t.book.title} lead={t.book.lead} />
+        <SectionHeading
+          id="book-title"
+          chapter="05"
+          eyebrow={t.book.eyebrow}
+          title={t.book.title}
+          lead={t.book.lead}
+        />
 
         {/* How it works */}
         <Reveal delay={60}>

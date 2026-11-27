@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, Images } from 'lucide-react';
+import { Images } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import { AMENITIES, MOSAIC, PHOTOS, ROOM_ORDER, type PhotoId } from '../data';
+import { AMENITIES, MOSAIC, PHOTOS, type PhotoId, type RoomId } from '../data';
 import { Reveal, SectionHeading } from './ui';
 import Lightbox from './Lightbox';
 
@@ -9,19 +9,20 @@ const indexOf = (id: PhotoId) => PHOTOS.findIndex((p) => p.id === id);
 
 const Apartment: React.FC = () => {
   const { t } = useI18n();
-  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [galleryRoom, setGalleryRoom] = useState<RoomId | null>(null);
 
   return (
-    <section id="apartment" aria-labelledby="apartment-title" className="py-20 md:py-28">
+    <section id="apartment" aria-labelledby="apartment-title" className="bg-sand py-16 md:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="apartment-title"
+          chapter="01"
           eyebrow={t.apartment.eyebrow}
           title={t.apartment.title}
           lead={t.apartment.lead}
         />
 
-        {/* Photo grid: one big, four small. Tap any to open the full gallery. */}
+        {/* Photo grid: one big, four small — one per space. Tap any to open the room-by-room gallery. */}
         <Reveal className="relative mt-10 md:mt-14">
           <div className="grid grid-cols-2 gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:h-[36rem] md:grid-cols-4 md:grid-rows-2">
             {MOSAIC.map((id, i) => {
@@ -31,8 +32,8 @@ const Apartment: React.FC = () => {
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setLightbox(indexOf(id))}
-                  className={`group relative overflow-hidden bg-sand-soft cursor-zoom-in ${
+                  onClick={() => setGalleryRoom(photo.room)}
+                  className={`group relative overflow-hidden bg-sand-soft text-left cursor-zoom-in ${
                     big ? 'col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto' : 'aspect-[4/3] md:aspect-auto'
                   }`}
                 >
@@ -45,6 +46,12 @@ const Apartment: React.FC = () => {
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-ink/50 px-2.5 py-1 text-[0.72rem] font-medium tracking-wide text-white/95 backdrop-blur-sm sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-xs"
+                  >
+                    {t.rooms[photo.room].title}
+                  </span>
                 </button>
               );
             })}
@@ -52,7 +59,7 @@ const Apartment: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setLightbox(0)}
+            onClick={() => setGalleryRoom('living')}
             className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm font-semibold text-ink shadow-soft backdrop-blur transition-colors hover:bg-white sm:bottom-5 sm:right-5 cursor-pointer"
           >
             <Images size={17} aria-hidden="true" />
@@ -60,66 +67,25 @@ const Apartment: React.FC = () => {
           </button>
         </Reveal>
 
-        <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-10 lg:gap-16">
-          {/* Rooms */}
-          <ul className="space-y-9 md:col-span-7">
-            {ROOM_ORDER.map((room, i) => {
-              const roomPhotos = PHOTOS.filter((p) => p.room === room);
-              const first = roomPhotos[0];
-              const openRoom = () => setLightbox(indexOf(first.id));
-              return (
-                <li key={room}>
-                  <Reveal delay={i * 60} className="flex gap-5 sm:gap-6">
-                    <button
-                      type="button"
-                      onClick={openRoom}
-                      className="group h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-sand-soft sm:h-28 sm:w-28 cursor-zoom-in"
-                    >
-                      <img
-                        src={first.smSrc}
-                        alt={t.photos[first.id]}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </button>
-                    <div className="min-w-0">
-                      <h3 className="font-serif text-2xl font-medium text-ink">{t.rooms[room].title}</h3>
-                      <p className="mt-1.5 leading-relaxed text-muted">{t.rooms[room].text}</p>
-                      <button
-                        type="button"
-                        onClick={openRoom}
-                        aria-label={`${t.rooms[room].title}: ${t.photosCount(roomPhotos.length)}`}
-                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-aegean transition-colors hover:text-aegean-bright cursor-pointer"
-                      >
-                        {t.photosCount(roomPhotos.length)}
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </Reveal>
+        {/* What's in the apartment — balanced 2/3/4-column grid below the photos */}
+        <Reveal className="mt-10 md:mt-12">
+          <div className="rounded-[1.75rem] border border-sand-line/70 bg-sand-soft p-6 sm:p-8 lg:p-10">
+            <h3 className="font-serif text-2xl font-medium text-ink sm:text-[1.65rem]">
+              {t.apartment.includedTitle}
+            </h3>
+            <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+              {AMENITIES.map(({ id, icon: Icon }) => (
+                <li key={id} className="flex items-center gap-2.5 text-[0.94rem] text-ink sm:gap-3 sm:text-[0.97rem]">
+                  <Icon size={18} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-aegean" />
+                  <span>{t.amenities[id]}</span>
                 </li>
-              );
-            })}
-          </ul>
-
-          {/* What's included */}
-          <Reveal className="md:col-span-5">
-            <div className="rounded-[1.75rem] bg-sand-soft p-7 sm:p-9 md:sticky md:top-28 md:p-7 lg:p-9">
-              <h3 className="font-serif text-2xl font-medium text-ink">{t.apartment.includedTitle}</h3>
-              <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-                {AMENITIES.map(({ id, icon: Icon }) => (
-                  <li key={id} className="flex items-center gap-3 text-[0.97rem] text-ink">
-                    <Icon size={19} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-aegean" />
-                    {t.amenities[id]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
 
-      <Lightbox index={lightbox} onChange={setLightbox} onClose={() => setLightbox(null)} />
+      <Lightbox initialRoom={galleryRoom} onClose={() => setGalleryRoom(null)} />
     </section>
   );
 };
