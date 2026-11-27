@@ -3,51 +3,33 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apartment Duri | Modern Coastal Retreat in Pefkochori, Halkidiki</title>
-  <meta name="description"
-    content="Stay at Apartment Duri in Pefkochori, Halkidiki — a modern, soundproof apartment just 100m from the beach and 50m from the supermarket. Rated 9.7/10 on Booking.com. Book direct for the best rates." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B4F6C" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
-  <!-- Open Graph / Social Previews (WhatsApp, Viber, Facebook) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Apartment Duri — Pefkochori, Halkidiki" />
-  <meta property="og:description"
-    content="Bright, soundproof coastal apartment just 100m from Pefkochori Beach. Private balcony, full kitchen, free parking & 9.7/10 guest rating." />
-  <meta property="og:image" content="images/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Apartment Duri — Pefkochori, Halkidiki" />
-  <meta name="twitter:description"
-    content="Modern soundproof holiday apartment 100m from Pefkochori Beach. Book directly with the hosts." />
-  <meta name="twitter:image" content="images/og-image.jpg" />
-
-  <!-- Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-
-  <!-- Preload critical LCP hero image -->
+  <!-- head:start · rewritten for every language by scripts/build-locales.mjs -->
+  <title>Apartment Duri · Holiday apartment 100 m from the beach in Pefkochori, Halkidiki</title>
+  <meta name="description"
+    content="A bright, quiet one-bedroom apartment 100 m from Pefkochori beach in Halkidiki. Sleeps 4, shaded balcony, full kitchen, free parking. Book directly with the family who runs it." />
+  <!-- head:end -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" as="image" type="image/webp"
-    imagesrcset="images/hero-1024.webp 1024w, images/hero-1920.webp 1920w"
-    imagesizes="100vw" />
+    imagesrcset="/images/hero-1024.webp 1024w, /images/hero-1920.webp 1920w" imagesizes="100vw"
+    fetchpriority="high" />
 
-  <!-- Structured Data (VacationRental) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "LodgingBusiness",
       "name": "Apartment Duri",
-      "description": "Modern, soundproof holiday apartment just 100m from Pefkochori Beach in Halkidiki, Greece. Features a private balcony, full kitchen with oven & espresso machine, washing machine, 2 flat-screen TVs, and free nearby parking.",
+      "url": "https://bestofall11.github.io/Apartment-Duri/",
+      "image": "https://bestofall11.github.io/Apartment-Duri/images/og-image.jpg",
+      "description": "A bright, quiet one-bedroom holiday apartment 100 m from Pefkochori beach in Halkidiki, Greece. Sleeps 4, with a shaded balcony, full kitchen, washing machine and free parking outside.",
       "telephone": "+306997100234",
       "email": "duriceka3@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Pefkochori",
+        "postalCode": "630 85",
         "addressRegion": "Halkidiki",
         "addressCountry": "GR"
       },
@@ -56,19 +38,13 @@
         "latitude": 39.99062,
         "longitude": 23.60732
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "9.7",
-        "bestRating": "10",
-        "ratingCount": "6"
-      },
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Air Conditioning", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Soundproof Rooms", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Private Balcony", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Washing Machine", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Free Parking Nearby", "value": true }
+        { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Full kitchen", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Washing machine", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Balcony", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true }
       ]
     }
   </script>
@@ -76,7 +52,7 @@
 
 <body>
   <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 
 </html>

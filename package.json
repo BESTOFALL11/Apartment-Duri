@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-locales.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "sync:calendar": "node scripts/sync-calendar.mjs",
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.23.26",
+    "@fontsource-variable/literata": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
     "lucide-react": "^0.562.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
@@ -20,6 +21,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.0.0",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.2.2",

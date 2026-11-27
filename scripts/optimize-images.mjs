@@ -9,6 +9,7 @@ const GALLERY_IMAGES = [
   'Living_Room1.jpg',
   'Living_Room2.jpg',
   'Living_Room3.jpg',
+  'Living_Room4.jpg',
   'Living_Room5.jpg',
   'Balcony1.jpg',
   'Balcony2.jpg',
@@ -74,6 +75,12 @@ async function run() {
       .webp({ quality: 78, effort: 5 })
       .toFile(path.join(OUTPUT_DIR, `${baseName}-sm.webp`));
   }
+
+  // 3. iPhone / iPad home-screen icon from the SVG favicon
+  await sharp(path.resolve('public/favicon.svg'), { density: 300 })
+    .resize(180, 180)
+    .png()
+    .toFile(path.resolve('public/apple-touch-icon.png'));
 
   const files = await fs.readdir(OUTPUT_DIR);
   let totalBytes = 0;

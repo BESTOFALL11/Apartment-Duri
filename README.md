@@ -1,29 +1,30 @@
 # Apartment Duri — Pefkochori, Halkidiki
 
-Modern direct-booking website for **Apartment Duri** in Pefkochori, Halkidiki, Greece.
+Modern multilingual direct-booking website for **Apartment Duri** in Pefkochori, Halkidiki, Greece.
 
 ## Stack
-- **React 19 + TypeScript + Vite 6**
-- **Tailwind CSS v4** (compiled at build time via `@tailwindcss/vite`)
-- **Framer Motion (`LazyMotion`) + Lucide Icons**
-- **Optimized WebP responsive images** via `sharp`
+- **React 19 + TypeScript (strict) + Vite 6**
+- **Tailwind CSS v4** (compiled via `@tailwindcss/vite`)
+- **Self-hosted variable fonts** (`Literata` + `Manrope`, GDPR-friendly, Latin/Greek/Cyrillic)
+- **Zero animation library overhead** (pure CSS reveals + `IntersectionObserver`)
+- **6 languages** (`English`, `Ελληνικά`, `Srpski`, `Български`, `Română`, `Deutsch`) with per-locale HTML pages, `hreflang`, `sitemap.xml`, and translated WhatsApp/Viber link previews
+- **Optimized responsive WebP photos** via `sharp`
 
-## Local Development
+## Easy Owner Settings
+- `src/data.ts` — Booking.com score, optional host names & photo (`HOST_NAMES`, `HOST_PHOTO`), optional nightly euro prices (`RATES`), phone/email, photos, and reviews.
+- `src/i18n/en.ts` (and `el.ts`, `sr.ts`, `bg.ts`, `ro.ts`, `de.ts`) — All UI copy. `npm run typecheck` checks every language file against `en.ts`.
+- `src/i18n/meta.json` — Page titles, descriptions, and social share previews per language.
+
+## Local Development & Scripts
 ```bash
 npm install
 npm run dev
 ```
 
-## Build & Scripts
-- `npm run typecheck` — Run TypeScript type checking
-- `npm run build` — Build production bundle into `dist/`
-- `npm run optimize:images` — Re-generate optimized WebP & Open Graph assets from `assets/originals/`
+- `npm run typecheck` — Strict TypeScript check across all components & all 6 languages
+- `npm run build` — Build production bundle + all 6 locale pages & `sitemap.xml` into `dist/`
 - `npm run sync:calendar` — Fetch Booking.com iCal into `public/data/availability.json` (requires `BOOKING_ICAL_URL`)
+- `npm run optimize:images` — Re-generate optimized WebP photos, Open Graph image & `apple-touch-icon.png` from `assets/originals/`
 
-## Automatic Booking.com Calendar Sync (Zero CORS Proxies)
-The GitHub Actions workflow (`.github/workflows/deploy.yml`) automatically runs `npm run sync:calendar` on every push and every **30 minutes** via cron, keeping the Booking.com iCal token private on the server:
-
-1. Open your GitHub repository → **Settings → Secrets and variables → Actions → Secrets**.
-2. Add a new repository secret named `BOOKING_ICAL_URL` with your Booking.com export URL (`https://ical.booking.com/v1/export?t=...`).
-3. *(Optional)* For sub-minute edge caching, deploy `workers/calendar-worker.js` to Cloudflare Workers (free tier) and set repository variable `VITE_CALENDAR_API_URL` to your Worker URL.
-4. *(Optional)* To also show manual direct bookings added in `/admin.html`, enable Cloud Firestore in the `apartment-duri` Firebase project with public read / authenticated write rules on `bookings`, and set `VITE_ENABLE_FIRESTORE_BOOKINGS=true`.
+## Automatic Booking.com Calendar Sync
+`.github/workflows/deploy.yml` runs `npm run sync:calendar` on every push and every **30 minutes** via cron using the `BOOKING_ICAL_URL` GitHub Actions repository secret, keeping the iCal link private and eliminating browser CORS proxies.

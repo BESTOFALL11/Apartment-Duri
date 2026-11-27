@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Sunny, whitewashed, Aegean blue — with a little terracotta warmth. */
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Literata Variable", Georgia, "Times New Roman", serif;
+
+  --color-sand: #FBF8F3;
+  --color-sand-soft: #F4EEE4;
+  --color-sand-line: #E8DFD2;
+
+  --color-ink: #16222C;
+  --color-muted: #5A6670;
+
+  --color-aegean: #0B4F6C;
+  --color-aegean-deep: #083B51;
+  --color-aegean-bright: #0F6A8B;
+  --color-aegean-mist: #E6F1F5;
+
+  --color-terracotta: #A3502A;
+  --color-terracotta-soft: #F6E7DC;
+  --color-sun: #F2C38F;
+  --color-olive: #3D6B4F;
+
+  --color-whatsapp: #1B7A50;
+  --color-whatsapp-dark: #166643;
+  --color-viber: #6B48B8;
+  --color-viber-dark: #5A3BA0;
+
+  --shadow-soft: 0 1px 2px rgba(22, 34, 44, 0.04), 0 10px 30px -14px rgba(22, 34, 44, 0.14);
+  --shadow-lift: 0 30px 70px -30px rgba(22, 34, 44, 0.35);
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    scrollbar-gutter: stable;
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, blockquote {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-aegean);
+    color: #fff;
+  }
+
+  /* A white + blue double ring reads on light and dark backgrounds alike. */
+  :focus-visible {
+    outline: 3px solid var(--color-aegean-bright);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+}
+
+/* Scroll reveal: gentle, once, and switched off for people who prefer less motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

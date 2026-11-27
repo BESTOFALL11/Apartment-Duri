@@ -1,0 +1,54 @@
+{
+  "siteUrl": "https://bestofall11.github.io/Apartment-Duri/",
+  "preview": false,
+  "languages": {
+    "en": {
+      "htmlLang": "en",
+      "ogLocale": "en_GB",
+      "title": "Apartment Duri · Holiday apartment 100 m from the beach in Pefkochori, Halkidiki",
+      "description": "A bright, quiet one-bedroom apartment 100 m from Pefkochori beach in Halkidiki. Sleeps 4, shaded balcony, full kitchen, free parking. Book directly with the family who runs it.",
+      "ogTitle": "Apartment Duri · Pefkochori, Halkidiki",
+      "ogDescription": "A bright, quiet apartment a minute's walk from the beach. Book directly with us."
+    },
+    "el": {
+      "htmlLang": "el",
+      "ogLocale": "el_GR",
+      "title": "Apartment Duri · Διαμέρισμα 100 μ. από την παραλία στο Πευκοχώρι Χαλκιδικής",
+      "description": "Φωτεινό, ήσυχο διαμέρισμα με ένα υπνοδωμάτιο, 100 μ. από την παραλία στο Πευκοχώρι Χαλκιδικής. Έως 4 άτομα, σκιερό μπαλκόνι, πλήρης κουζίνα, δωρεάν στάθμευση. Κλείστε απευθείας με την οικογένεια που το φροντίζει.",
+      "ogTitle": "Apartment Duri · Πευκοχώρι, Χαλκιδική",
+      "ogDescription": "Φωτεινό, ήσυχο διαμέρισμα ένα λεπτό από την παραλία. Κλείστε απευθείας με εμάς."
+    },
+    "sr": {
+      "htmlLang": "sr-Latn",
+      "ogLocale": "sr_RS",
+      "title": "Apartment Duri · Apartman 100 m od plaže u Pefkohoriju, Halkidiki",
+      "description": "Svetao, tih apartman sa jednom spavaćom sobom, 100 m od plaže u Pefkohoriju na Halkidikiju. Do 4 osobe, natkrivena terasa, opremljena kuhinja, besplatan parking. Rezervišite direktno kod porodice domaćina.",
+      "ogTitle": "Apartment Duri · Pefkohori, Halkidiki",
+      "ogDescription": "Svetao, tih apartman na minut hoda od plaže. Rezervišite direktno kod nas."
+    },
+    "bg": {
+      "htmlLang": "bg",
+      "ogLocale": "bg_BG",
+      "title": "Apartment Duri · Апартамент на 100 м от плажа в Пефкохори, Халкидики",
+      "description": "Светъл и тих апартамент с една спалня на 100 м от плажа в Пефкохори, Халкидики. За до 4 души, сенчеста тераса, оборудвана кухня, безплатен паркинг. Резервирайте директно при семейството домакин.",
+      "ogTitle": "Apartment Duri · Пефкохори, Халкидики",
+      "ogDescription": "Светъл и тих апартамент на минута пеша от плажа. Резервирайте директно при нас."
+    },
+    "ro": {
+      "htmlLang": "ro",
+      "ogLocale": "ro_RO",
+      "title": "Apartment Duri · Apartament la 100 m de plajă în Pefkochori, Halkidiki",
+      "description": "Apartament luminos și liniștit, cu un dormitor, la 100 m de plaja din Pefkochori, Halkidiki. Până la 4 persoane, terasă umbrită, bucătărie complet utilată, parcare gratuită. Rezervați direct cu familia gazdă.",
+      "ogTitle": "Apartment Duri · Pefkochori, Halkidiki",
+      "ogDescription": "Apartament luminos și liniștit, la un minut de plajă. Rezervați direct cu noi."
+    },
+    "de": {
+      "htmlLang": "de",
+      "ogLocale": "de_DE",
+      "title": "Apartment Duri · Ferienwohnung 100 m vom Strand in Pefkochori, Chalkidiki",
+      "description": "Helle, ruhige Ferienwohnung mit Schlafzimmer, 100 m vom Strand in Pefkochori, Chalkidiki. Für bis zu 4 Personen, schattiger Balkon, voll ausgestattete Küche, kostenloses Parken. Direkt bei der Gastgeberfamilie buchen.",
+      "ogTitle": "Apartment Duri · Pefkochori, Chalkidiki",
+      "ogDescription": "Helle, ruhige Ferienwohnung eine Minute vom Strand. Direkt bei uns buchen."
+    }
+  }
+}

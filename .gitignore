@@ -8,6 +8,7 @@ coverage
 .env.local
 .env.*.local
 
-# OS & editor artifacts
+# Local IDE / editor configs
+.claude/
 .DS_Store
 Thumbs.db
