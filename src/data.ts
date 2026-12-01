@@ -154,6 +154,8 @@ export interface Review {
   text: string;
   /** YYYY-MM */
   date: string;
+  /** Already quoted in the hosts section (hosts.quote), so it is left out of the review grid. */
+  featured?: boolean;
 }
 
 export const REVIEWS: Review[] = [
@@ -184,6 +186,7 @@ export const REVIEWS: Review[] = [
     rating: 9,
     text: 'Superb studio apartment. Super close to the beach and a supermarket. It has a big balcony to chill at for a lazy evening. A kitchen with everything you need, iron, hair dryer and a washing machine. The hosts are a lovely family — they made us feel safe and at home. Fully recommend!',
     date: '2024-08',
+    featured: true,
   },
   {
     name: 'Ilic',

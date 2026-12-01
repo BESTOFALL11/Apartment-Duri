@@ -60,13 +60,17 @@ const Booking: React.FC = () => {
         {/* How it works */}
         <Reveal delay={60}>
           <h3 className="sr-only">{t.book.stepsTitle}</h3>
-          <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
+          {/* Phones: one compact card with three rows. Larger screens: three cards side by side. */}
+          <ol className="mt-10 divide-y divide-sand-line rounded-2xl border border-sand-line bg-white/60 md:mt-12 md:grid md:grid-cols-3 md:gap-6 md:divide-y-0 md:rounded-none md:border-0 md:bg-transparent">
             {t.book.steps.map((step, i) => (
-              <li key={step} className="flex gap-4 rounded-2xl border border-sand-line bg-white/60 p-5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-terracotta-soft font-serif text-lg font-semibold text-terracotta">
+              <li
+                key={step}
+                className="flex items-center gap-4 px-5 py-4 md:items-start md:rounded-2xl md:border md:border-sand-line md:bg-white/60 md:p-5"
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-terracotta-soft font-serif text-base font-semibold text-terracotta md:h-9 md:w-9 md:text-lg">
                   {i + 1}
                 </span>
-                <p className="leading-relaxed text-ink/85">{step}</p>
+                <p className="text-[0.95rem] leading-snug text-ink/85 md:text-base md:leading-relaxed">{step}</p>
               </li>
             ))}
           </ol>

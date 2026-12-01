@@ -15,7 +15,6 @@ import {
 import { useI18n } from '../i18n/I18nProvider';
 import type { Dictionary } from '../i18n/en';
 import { COORDS } from '../data';
-import { useMobileBarVisible } from './MobileBookBar';
 
 /* Live weather: air from Open-Meteo, sea surface temperature from their marine API. */
 
@@ -44,13 +43,59 @@ const describe = (code: number, isDay: boolean): { key: Condition; icon: LucideI
 const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${COORDS.lat}&longitude=${COORDS.lon}&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=Europe%2FAthens`;
 const SEA_URL = `https://marine-api.open-meteo.com/v1/marine?latitude=${COORDS.lat}&longitude=${COORDS.lon}&current=sea_surface_temperature`;
 
+const WIDE_QUERY = '(min-width: 768px)';
+
 /**
- * Small weather badge pinned bottom-left on every screen: air and sea temperature at a glance,
- * tap for conditions and wind. On phones it sits above the booking bar whenever that bar shows.
+ * Whether the badge may show without covering anything important. It watches only the bottom
+ * strip of the screen, where the badge sits. Phones: only while the hero fills that strip (past
+ * the hero, the booking bar owns the bottom of the screen). Larger screens: everywhere except
+ * the booking section and footer, so the calendar and contact details are never covered.
+ */
+const useBadgeVisible = (): boolean => {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE_QUERY).matches);
+  const [zone, setZone] = useState({ hero: true, book: false, footer: false });
+
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE_QUERY);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const targets = {
+      hero: document.getElementById('top'),
+      book: document.getElementById('book'),
+      footer: document.querySelector('footer'),
+    };
+    const observer = new IntersectionObserver(
+      (entries) =>
+        setZone((prev) => {
+          const next = { ...prev };
+          for (const entry of entries) {
+            if (entry.target === targets.hero) next.hero = entry.isIntersecting;
+            if (entry.target === targets.book) next.book = entry.isIntersecting;
+            if (entry.target === targets.footer) next.footer = entry.isIntersecting;
+          }
+          return next;
+        }),
+      { rootMargin: '-85% 0px 0px 0px' }
+    );
+    for (const el of Object.values(targets)) if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return wide ? !zone.book && !zone.footer : zone.hero;
+};
+
+/**
+ * Small weather badge pinned bottom-left: air and sea temperature at a glance, tap for
+ * conditions and wind. It fades away wherever it would cover content (see useBadgeVisible).
  */
 const FloatingWeather: React.FC = () => {
   const { t, locale } = useI18n();
-  const barVisible = useMobileBarVisible();
+  const visible = useBadgeVisible();
   const [weather, setWeather] = useState<WeatherNow | null>(null);
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -87,6 +132,10 @@ const FloatingWeather: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!visible) setOpen(false);
+  }, [visible]);
+
+  useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
       if (!wrapperRef.current?.contains(e.target as Node)) setOpen(false);
@@ -115,10 +164,9 @@ const FloatingWeather: React.FC = () => {
   return (
     <div
       ref={wrapperRef}
-      className={`fixed left-4 z-30 animate-fade-in transition-[bottom] duration-300 sm:left-6 md:bottom-6 ${
-        barVisible
-          ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))]'
-          : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]'
+      inert={!visible}
+      className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 z-30 transition-[opacity,translate] duration-300 sm:left-6 md:bottom-6 ${
+        visible ? '' : 'pointer-events-none translate-y-2 opacity-0'
       }`}
     >
       {open && (
@@ -170,7 +218,7 @@ const FloatingWeather: React.FC = () => {
         aria-label={`${t.weather.title}: ${conditionText}, ${t.weather.air} ${deg(weather.air)}C${
           weather.sea != null ? `, ${t.weather.sea} ${deg(weather.sea)}C` : ''
         }`}
-        className="flex items-center gap-3 rounded-2xl border border-sand-line bg-white/95 py-2 pl-2 pr-4 shadow-soft backdrop-blur-md transition-shadow hover:shadow-lift cursor-pointer"
+        className="flex items-center gap-3 rounded-2xl border border-sand-line bg-white/95 py-2 pl-2 pr-4 shadow-soft backdrop-blur-md transition-shadow hover:shadow-lift animate-fade-in cursor-pointer"
       >
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-terracotta-soft text-terracotta">
           <Icon size={20} strokeWidth={1.8} aria-hidden="true" />

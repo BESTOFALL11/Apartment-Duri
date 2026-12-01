@@ -289,24 +289,29 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
           </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-muted">{t.calendar.summer(summerYear)}</span>
-          {[4, 5, 6, 7, 8].map((month) => {
-            const active = view.year === summerYear && view.month === month;
-            return (
-              <button
-                key={month}
-                type="button"
-                onClick={() => setView({ year: summerYear, month })}
-                aria-pressed={active}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  active ? 'bg-aegean text-white' : 'bg-sand text-ink/75 hover:bg-aegean-mist hover:text-aegean'
-                }`}
-              >
-                {capitalize(shortMonth.format(new Date(summerYear, month, 1)), locale).replace('.', '')}
-              </button>
-            );
-          })}
+        {/* On narrow cards (phones, tablets) the label gets its own line, so the five months stay together. */}
+        <div className="@container mt-3">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <span className="w-full text-center text-xs font-medium text-muted @md:mr-1 @md:w-auto">
+              {t.calendar.summer(summerYear)}
+            </span>
+            {[4, 5, 6, 7, 8].map((month) => {
+              const active = view.year === summerYear && view.month === month;
+              return (
+                <button
+                  key={month}
+                  type="button"
+                  onClick={() => setView({ year: summerYear, month })}
+                  aria-pressed={active}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    active ? 'bg-aegean text-white' : 'bg-sand text-ink/75 hover:bg-aegean-mist hover:text-aegean'
+                  }`}
+                >
+                  {capitalize(shortMonth.format(new Date(summerYear, month, 1)), locale).replace('.', '')}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

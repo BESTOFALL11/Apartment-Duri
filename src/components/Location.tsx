@@ -100,7 +100,7 @@ const Location: React.FC = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="h-[22rem] w-full flex-1 border-0 sm:h-[28rem] lg:min-h-[30rem]"
+                className="h-[22rem] w-full grow border-0 sm:h-[28rem] lg:min-h-[30rem]"
               />
             </div>
           </Reveal>

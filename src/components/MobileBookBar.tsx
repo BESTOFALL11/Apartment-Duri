@@ -6,7 +6,7 @@ import { useInquiry } from './Booking';
 
 /**
  * Whether the phone booking bar is showing: hidden over the hero (which has its own buttons)
- * and while the booking section is on screen. The floating weather badge uses it to stay clear.
+ * and while the booking section is on screen.
  */
 export const useMobileBarVisible = (): boolean => {
   const [heroVisible, setHeroVisible] = useState(true);
