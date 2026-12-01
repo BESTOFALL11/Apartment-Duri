@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import { ENTRANCE_PHOTO, GOOGLE_MAPS_URL } from '../data';
+import { COORDS, ENTRANCE_PHOTO, GOOGLE_MAPS_URL } from '../data';
 import { Reveal, SectionHeading } from './ui';
 import Modal from './Modal';
 
@@ -28,7 +28,9 @@ const Location: React.FC = () => {
   const { t, lang } = useI18n();
   const [showEntrance, setShowEntrance] = useState(false);
   const [mapType, setMapType] = useState<'k' | 'm'>('k');
-  const mapSrc = `https://maps.google.com/maps?q=Apartment+Duri,+Pefkochori,+Halkidiki,+Greece&hl=${lang}&t=${mapType}&z=17&ie=UTF8&iwloc=B&output=embed`;
+  // Pinning by coordinates (not by place name) keeps Google's "Open in Maps" card off the map;
+  // the toolbar above already links to the listing.
+  const mapSrc = `https://maps.google.com/maps?q=${COORDS.lat},${COORDS.lon}&hl=${lang}&t=${mapType}&z=17&ie=UTF8&output=embed`;
 
   return (
     <section
