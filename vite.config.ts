@@ -10,7 +10,7 @@ const BASE = '/Apartment-Duri/';
  * In local dev, rewrite those language paths to index.html so the SPA handles them seamlessly.
  */
 const languageRoutes = (): Plugin => {
-  const pattern = new RegExp(`^${BASE}(el|sr|bg|ro|de)/?(\\?.*)?$`);
+  const pattern = new RegExp(`^${BASE}(el|sr|bg|ro|de|sq)/?(\\?.*)?$`);
   const rewrite: Connect.NextHandleFunction = (req, _res, next) => {
     if (req.url && pattern.test(req.url)) req.url = `${BASE}index.html`;
     next();

@@ -8,6 +8,7 @@ export const LANGS = [
   { code: 'bg', name: 'Български', locale: 'bg-BG' },
   { code: 'ro', name: 'Română', locale: 'ro-RO' },
   { code: 'de', name: 'Deutsch', locale: 'de-DE' },
+  { code: 'sq', name: 'Shqip', locale: 'sq-AL' },
 ] as const;
 
 export type Lang = (typeof LANGS)[number]['code'];
@@ -62,6 +63,8 @@ const BROWSER_MAP: Record<string, Lang> = {
   ro: 'ro',
   mo: 'ro',
   de: 'de',
+  sq: 'sq',
+  al: 'sq',
 };
 
 export const langFromBrowser = (): Lang | null => {

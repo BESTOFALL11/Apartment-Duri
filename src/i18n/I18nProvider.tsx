@@ -5,6 +5,7 @@ import { sr } from './sr';
 import { bg } from './bg';
 import { ro } from './ro';
 import { de } from './de';
+import { sq } from './sq';
 import {
   DEFAULT_LANG,
   LANG_META,
@@ -16,7 +17,7 @@ import {
   type Lang,
 } from './languages';
 
-const DICTIONARIES: Record<Lang, Dictionary> = { en, el, sr, bg, ro, de };
+const DICTIONARIES: Record<Lang, Dictionary> = { en, el, sr, bg, ro, de, sq };
 const STORAGE_KEY = 'apartment-duri:lang';
 
 const readStored = (): Lang | null => {

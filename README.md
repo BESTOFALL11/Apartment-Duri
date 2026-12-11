@@ -7,12 +7,12 @@ Modern multilingual direct-booking website for **Apartment Duri** in Pefkochori,
 - **Tailwind CSS v4** (compiled via `@tailwindcss/vite`)
 - **Self-hosted variable fonts** (`Literata` + `Manrope`, GDPR-friendly, Latin/Greek/Cyrillic)
 - **Zero animation library overhead** (pure CSS reveals + `IntersectionObserver`)
-- **6 languages** (`English`, `Ελληνικά`, `Srpski`, `Български`, `Română`, `Deutsch`) with per-locale HTML pages, `hreflang`, `sitemap.xml`, and translated WhatsApp/Viber link previews
+- **7 languages** (`English`, `Ελληνικά`, `Srpski`, `Български`, `Română`, `Deutsch`, `Shqip`) with per-locale HTML pages, `hreflang`, `sitemap.xml`, and translated WhatsApp/Viber link previews
 - **Optimized responsive WebP photos** via `sharp`
 
 ## Easy Owner Settings
 - `src/data.ts` — Booking.com score, optional host names & photo (`HOST_NAMES`, `HOST_PHOTO`), optional nightly euro prices (`RATES`), phone/email, photos, and reviews.
-- `src/i18n/en.ts` (and `el.ts`, `sr.ts`, `bg.ts`, `ro.ts`, `de.ts`) — All UI copy. `npm run typecheck` checks every language file against `en.ts`.
+- `src/i18n/en.ts` (and `el.ts`, `sr.ts`, `bg.ts`, `ro.ts`, `de.ts`, `sq.ts`) — All UI copy. `npm run typecheck` checks every language file against `en.ts`.
 - `src/i18n/meta.json` — Page titles, descriptions, and social share previews per language.
 
 ## Local Development & Scripts
@@ -21,8 +21,8 @@ npm install
 npm run dev
 ```
 
-- `npm run typecheck` — Strict TypeScript check across all components & all 6 languages
-- `npm run build` — Build production bundle + all 6 locale pages & `sitemap.xml` into `dist/`
+- `npm run typecheck` — Strict TypeScript check across all components & all 7 languages
+- `npm run build` — Build production bundle + all 7 locale pages & `sitemap.xml` into `dist/`
 - `npm run sync:calendar` — Fetch Booking.com iCal into `public/data/availability.json` (requires `BOOKING_ICAL_URL`)
 - `npm run optimize:images` — Re-generate optimized WebP photos, Open Graph image & `apple-touch-icon.png` from `assets/originals/`
 
