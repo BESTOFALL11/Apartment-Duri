@@ -4,32 +4,38 @@ import { scrollToSection } from '../utils';
 
 /**
  * Whether the phone booking bar is showing: hidden over the hero (which has its own buttons)
- * and while the booking or contact section is on screen.
+ * and once the booking section enters view (staying hidden through Location and Footer below it).
  */
 const useMobileBarVisible = (): boolean => {
-  const [heroVisible, setHeroVisible] = useState(true);
-  const [bookVisible, setBookVisible] = useState(false);
-  const [contactVisible, setContactVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById('top');
     const book = document.getElementById('book');
-    const contact = document.querySelector('footer');
-    if (!hero || !book || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === hero) setHeroVisible(entry.isIntersecting);
-        if (entry.target === book) setBookVisible(entry.isIntersecting);
-        if (entry.target === contact) setContactVisible(entry.isIntersecting);
-      }
-    });
-    observer.observe(hero);
-    observer.observe(book);
-    if (contact) observer.observe(contact);
-    return () => observer.disconnect();
+    if (!hero || !book) return;
+
+    const update = () => {
+      const heroOffScreen = hero.getBoundingClientRect().bottom <= 0;
+      const beforeBook = book.getBoundingClientRect().top >= window.innerHeight;
+      setVisible(heroOffScreen && beforeBook);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    window.visualViewport?.addEventListener('resize', update);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(document.body);
+
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.visualViewport?.removeEventListener('resize', update);
+      ro?.disconnect();
+    };
   }, []);
 
-  return !heroVisible && !bookVisible && !contactVisible;
+  return visible;
 };
 
 /** A slim bar pinned to the bottom of phones: always one tap from the calendar. */
