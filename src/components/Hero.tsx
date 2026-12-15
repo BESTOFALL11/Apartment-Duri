@@ -23,24 +23,26 @@ const Hero: React.FC = () => {
           src={HERO_IMAGE.large}
           alt={t.hero.imageAlt}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_34%] brightness-[0.98] contrast-[1.03]"
         />
       </picture>
 
       <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-5xl grid-rows-[1fr_auto_1fr] justify-items-center px-4 pt-20 pb-[max(3rem,calc(1.25rem+env(safe-area-inset-bottom)))] text-center [@media(max-height:480px)]:pb-4">
-        <p className="self-end text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[#ffdfb9] text-balance [text-shadow:0_1px_5px_#092131] sm:text-xs sm:tracking-[0.2em]">
-          {t.hero.place}
+      <div className="relative mx-auto flex min-h-[100svh] max-w-5xl flex-col items-center justify-end px-4 pt-24 pb-[max(3.25rem,calc(2rem+env(safe-area-inset-bottom)))] text-center sm:pb-16 lg:pb-20 [@media(max-height:480px)]:pt-18 [@media(max-height:480px)]:pb-4">
+        <p className="inline-flex max-w-full items-center justify-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[#F9D5A0] [text-shadow:0_1px_3px_rgba(4,18,28,0.9),0_2px_12px_rgba(4,18,28,0.7)] sm:gap-3 sm:text-xs sm:tracking-[0.2em]">
+          <span aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-[#F9D5A0]/55 min-[360px]:block sm:w-7" />
+          <span className="text-balance">{t.hero.place}</span>
+          <span aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-[#F9D5A0]/55 min-[360px]:block sm:w-7" />
         </p>
 
-        <h1 className="mt-3 max-w-[21ch] animate-rise font-serif text-[clamp(2rem,min(10.6vw,9svh),4.8rem)] font-medium leading-[1.08] tracking-[-0.02em] text-balance [text-shadow:0_1px_6px_#09213191] [&:lang(de)]:text-[clamp(1.625rem,min(8.6vw,9svh),4.8rem)]">
+        <h1 className="mt-3 max-w-[21ch] animate-rise font-serif text-[clamp(2rem,min(10.6vw,9svh),4.8rem)] font-[540] leading-[1.08] tracking-[-0.02em] text-white text-balance [text-shadow:0_2px_10px_rgba(4,18,28,0.45)] [&:lang(de)]:text-[clamp(1.625rem,min(8.6vw,9svh),4.8rem)]">
           {t.hero.title}{' '}
-          <span className="mt-[0.16em] block text-[0.72em]">{t.hero.distance}</span>
+          <span className="mt-[0.16em] block text-[0.72em] font-[450] text-[#FBF4E8]">{t.hero.distance}</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 104 14"
-            className="hero-wave mx-auto mt-4 w-24 text-[#ffdfb9] sm:w-28 [@media(max-height:480px)]:hidden"
+            className="hero-wave mx-auto mt-3.5 w-24 text-[#F7CE96] [filter:drop-shadow(0_1px_4px_rgba(4,18,28,0.55))] sm:mt-4 sm:w-28 [@media(max-height:480px)]:hidden"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.7"
@@ -51,7 +53,7 @@ const Hero: React.FC = () => {
           </svg>
         </h1>
 
-        <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 self-end sm:mt-8 sm:w-auto sm:flex-row sm:gap-3.5 sm:self-start [@media(max-height:480px)]:mt-4 [@media(max-height:480px)]:flex-row">
+        <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 sm:mt-7 sm:w-auto sm:flex-row sm:gap-3.5 [@media(max-height:480px)]:mt-4 [@media(max-height:480px)]:flex-row">
           <a
             href="#book"
             onClick={(e) => jump(e, 'book')}

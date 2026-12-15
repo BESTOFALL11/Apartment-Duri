@@ -85,13 +85,18 @@
   }
 }
 
-/* Darken the lettering over the rooftops without muting the whole coastline. */
+/* Keep the sunlit sky and village bright above while grounding the lettering over the lagoon below. */
 .hero-shade {
   background:
-    linear-gradient(to top, var(--color-lagoon), transparent min(15svh, 9rem)),
-    linear-gradient(to bottom, #08213b99, transparent 8rem),
-    radial-gradient(ellipse 75% 44% at 50% 49%, #04131d8a, transparent),
-    linear-gradient(to bottom, transparent 13%, #0a212f4a 46%, #0a212f70);
+    linear-gradient(to bottom, rgba(6, 24, 42, 0.5) 0%, transparent 18%),
+    linear-gradient(
+      to top,
+      var(--color-lagoon) 0%,
+      rgba(7, 38, 50, 0.94) 30%,
+      rgba(6, 30, 42, 0.8) 48%,
+      rgba(6, 26, 38, 0.24) 64%,
+      transparent 80%
+    );
 }
 
 @media (prefers-reduced-motion: no-preference) {
