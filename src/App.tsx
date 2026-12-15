@@ -6,8 +6,8 @@ import Facts from './components/Facts';
 import Apartment from './components/Apartment';
 import Hosts from './components/Hosts';
 import Reviews from './components/Reviews';
-import Location from './components/Location';
 import Booking from './components/Booking';
+import Location from './components/Location';
 import Footer from './components/Footer';
 import MobileBookBar from './components/MobileBookBar';
 
@@ -31,8 +31,8 @@ const App: React.FC = () => {
         <Apartment />
         <Hosts />
         <Reviews />
-        <Location />
         <Booking />
+        <Location />
       </main>
 
       <Footer />

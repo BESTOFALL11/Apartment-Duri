@@ -17,7 +17,7 @@ const Booking: React.FC = () => {
   );
 
   return (
-    <section id="book" aria-labelledby="book-title" className="bg-sand py-14 md:py-22">
+    <section id="book" aria-labelledby="book-title" className="border-y border-sand-line bg-sand-soft py-14 md:py-22">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <div
           className={

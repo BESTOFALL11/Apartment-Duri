@@ -50,7 +50,7 @@ export const de: Dictionary = {
     },
     bedroom: {
       title: 'Schlafzimmer',
-      text: 'Bequemes Doppelbett, Einbauschrank und schallisolierte Fenster — der Straßenlärm bleibt draußen.',
+      text: 'Bequemes Doppelbett, Einbauschrank und schallisolierte Fenster, die den Straßenlärm draußen halten.',
     },
     bath: {
       title: 'Bad',

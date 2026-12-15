@@ -20,6 +20,8 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
   const sectionRefs = useRef<Partial<Record<RoomId, HTMLElement | null>>>({});
   const tabRefs = useRef<Partial<Record<RoomId, HTMLButtonElement | null>>>({});
   const backButtonRef = useRef<HTMLButtonElement>(null);
+  const photoButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const lastZoomIndexRef = useRef<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const total = PHOTOS.length;
@@ -116,12 +118,22 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
     setZoomIndex((idx) => (idx === null ? null : (idx - 1 + total) % total));
   }, [total]);
 
-  // Focus the back button when entering full-screen photo zoom.
+  // Move focus into the full-screen photo preview when opening it, and back to the photo card when closing it.
   useEffect(() => {
-    if (zoomed) {
-      backButtonRef.current?.focus();
+    if (!open) {
+      lastZoomIndexRef.current = null;
+      return;
     }
-  }, [zoomed]);
+    if (zoomIndex !== null) {
+      const enteredZoom = lastZoomIndexRef.current === null;
+      lastZoomIndexRef.current = zoomIndex;
+      if (enteredZoom) backButtonRef.current?.focus();
+    } else if (lastZoomIndexRef.current !== null) {
+      const previousIndex = lastZoomIndexRef.current;
+      lastZoomIndexRef.current = null;
+      photoButtonRefs.current[previousIndex]?.focus({ preventScroll: true });
+    }
+  }, [open, zoomIndex]);
 
   // Arrow keys step through photos while zoomed in.
   useEffect(() => {
@@ -143,13 +155,32 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
     }
   }, [open, zoomed, current, total]);
 
+  const closeZoom = useCallback(() => {
+    const room = zoomIndex !== null ? PHOTOS[zoomIndex].room : null;
+    setZoomIndex(null);
+    if (room && room !== activeRoom) {
+      setActiveRoom(room);
+      const container = scrollRef.current;
+      const target = sectionRefs.current[room];
+      if (container && target) {
+        if (room === ROOM_ORDER[0]) {
+          container.scrollTop = 0;
+        } else {
+          const containerTop = container.getBoundingClientRect().top;
+          const targetTop = target.getBoundingClientRect().top;
+          container.scrollTop = Math.max(0, container.scrollTop + (targetTop - containerTop) - 24);
+        }
+      }
+    }
+  }, [zoomIndex, activeRoom]);
+
   const handleModalClose = useCallback(() => {
     if (zoomIndex !== null) {
-      setZoomIndex(null);
+      closeZoom();
     } else {
       onClose();
     }
-  }, [zoomIndex, onClose]);
+  }, [zoomIndex, closeZoom, onClose]);
 
   const renderRoomTabs = (extraClass = '') => (
     <div className={`no-scrollbar flex items-center gap-2 overflow-x-auto ${extraClass}`}>
@@ -190,6 +221,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
       {/* Scrollable Room-by-Room Photo Tour */}
       <div
         aria-hidden={zoomed}
+        inert={zoomed}
         className={`flex h-full flex-col ${zoomed ? 'pointer-events-none' : ''}`}
       >
         <header className="shrink-0 border-b border-sand-line bg-sand/95 backdrop-blur-md">
@@ -256,6 +288,9 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
                       return (
                         <figure key={photo.id} className={isWide ? 'sm:col-span-2' : ''}>
                           <button
+                            ref={(el) => {
+                              photoButtonRefs.current[globalIndex] = el;
+                            }}
                             type="button"
                             onClick={() => setZoomIndex(globalIndex)}
                             className={`group relative block w-full overflow-hidden rounded-2xl bg-sand-soft cursor-zoom-in ${
@@ -304,7 +339,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
               <button
                 ref={backButtonRef}
                 type="button"
-                onClick={() => setZoomIndex(null)}
+                onClick={closeZoom}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 cursor-pointer"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
@@ -320,7 +355,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
             </div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={closeZoom}
               aria-label={t.lightbox.close}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20 cursor-pointer"
             >
@@ -331,7 +366,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
           <div
             className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-4 sm:px-20"
             onClick={(e) => {
-              if (e.target === e.currentTarget) setZoomIndex(null);
+              if (e.target === e.currentTarget) closeZoom();
             }}
             onTouchStart={(e) => {
               touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };

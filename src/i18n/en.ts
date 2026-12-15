@@ -95,7 +95,7 @@ export const en = {
     eyebrow: 'Your hosts',
     title: 'A family place, looked after by a family',
     body: [
-      'We own, clean, and look after Apartment Duri ourselves — and we are always happy to share our favorite beaches and tavernas.',
+      'We own, clean, and look after Apartment Duri ourselves, and we are always happy to share our favorite beaches and tavernas.',
       'Book direct and you talk straight to us from your first message to check-out.',
     ],
     quote: 'The hosts are a lovely family. They made us feel safe and at home.',

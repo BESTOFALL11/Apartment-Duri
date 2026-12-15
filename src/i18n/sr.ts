@@ -98,7 +98,7 @@ export const sr: Dictionary = {
     eyebrow: 'Vaši domaćini',
     title: 'Porodično mesto o kom brine porodica',
     body: [
-      'Sami brinemo o apartmanu i održavamo ga besprekorno — uvek smo tu da preporučimo plaže i taverne.',
+      'Sami brinemo o apartmanu i održavamo ga besprekorno. Uvek smo tu da preporučimo plaže i taverne.',
       'Direktnom rezervacijom dogovarate se direktno sa nama od prve poruke do odjave.',
     ],
     quote: 'Domaćini su divna porodica. Uz njih smo se osećali sigurno i kao kod kuće.',

@@ -167,7 +167,7 @@ export const REVIEWS: Review[] = [
     name: 'Milos',
     country: 'RS',
     rating: 10,
-    text: 'Clean, comfortable, hosts always available. Apartment in excellent location — 100m from the beach, 50m from the supermarket. Excellent for vacation with small children. Highly recommend!',
+    text: 'Clean, comfortable, hosts always available. Apartment in excellent location, 100m from the beach, 50m from the supermarket. Excellent for vacation with small children. Highly recommend!',
     date: '2025-06',
   },
   {
@@ -181,7 +181,7 @@ export const REVIEWS: Review[] = [
     name: 'Kalina',
     country: 'BG',
     rating: 9,
-    text: 'Superb studio apartment. Super close to the beach and a supermarket. It has a big balcony to chill at for a lazy evening. A kitchen with everything you need, iron, hair dryer and a washing machine. The hosts are a lovely family — they made us feel safe and at home. Fully recommend!',
+    text: 'Superb studio apartment. Super close to the beach and a supermarket. It has a big balcony to chill at for a lazy evening. A kitchen with everything you need, iron, hair dryer and a washing machine. The hosts are a lovely family. They made us feel safe and at home. Fully recommend!',
     date: '2024-08',
     featured: true,
   },

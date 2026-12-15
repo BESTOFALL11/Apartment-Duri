@@ -96,7 +96,7 @@ export const sq: Dictionary = {
     eyebrow: 'Mikpritësit tuaj',
     title: 'Një vend familjar, i kujdesur nga një familje',
     body: [
-      'Apartment Duri e kemi në pronësi, e pastrojmë dhe e kujdesemi vetë — dhe gjithmonë ndajmë me kënaqësi plazhet dhe tavernat tona të preferuara.',
+      'Apartment Duri e kemi në pronësi, e pastrojmë dhe e kujdesemi vetë. Gjithmonë ndajmë me kënaqësi plazhet dhe tavernat tona të preferuara.',
       'Kur rezervoni drejtpërdrejt, flisni me ne që nga mesazhi i parë deri në largim.',
     ],
     quote: 'Mikpritësit janë një familje e mrekullueshme. Me ta u ndjemë të sigurt dhe si në shtëpi.',

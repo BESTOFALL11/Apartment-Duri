@@ -36,7 +36,7 @@ const Location: React.FC = () => {
     <section
       id="location"
       aria-labelledby="location-title"
-      className="border-y border-sand-line bg-sand-soft py-16 md:py-26"
+      className="bg-sand py-16 md:py-26"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
