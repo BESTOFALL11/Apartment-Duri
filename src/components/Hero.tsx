@@ -29,13 +29,26 @@ const Hero: React.FC = () => {
 
       <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-5xl animate-rise grid-rows-[1fr_auto_1fr] justify-items-center px-4 pt-20 pb-[max(3rem,calc(1.25rem+env(safe-area-inset-bottom)))] text-center [@media(max-height:480px)]:pb-4">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-5xl grid-rows-[1fr_auto_1fr] justify-items-center px-4 pt-20 pb-[max(3rem,calc(1.25rem+env(safe-area-inset-bottom)))] text-center [@media(max-height:480px)]:pb-4">
         <p className="self-end text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[#ffdfb9] text-balance [text-shadow:0_1px_5px_#092131] sm:text-xs sm:tracking-[0.2em]">
           {t.hero.place}
         </p>
 
-        <h1 className="mt-3 max-w-[21ch] font-serif text-[clamp(2.05rem,min(9.9vw,9svh),4.6rem)] font-medium leading-[1.08] tracking-[-0.02em] text-balance [text-shadow:0_1px_6px_#09213191]">
-          {t.hero.title}
+        <h1 className="mt-3 max-w-[21ch] animate-rise font-serif text-[clamp(2rem,min(10.6vw,9svh),4.8rem)] font-medium leading-[1.08] tracking-[-0.02em] text-balance [text-shadow:0_1px_6px_#09213191] [&:lang(de)]:text-[clamp(1.625rem,min(8.6vw,9svh),4.8rem)]">
+          {t.hero.title}{' '}
+          <span className="mt-[0.16em] block text-[0.72em]">{t.hero.distance}</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 104 14"
+            className="hero-wave mx-auto mt-4 w-24 text-[#ffdfb9] sm:w-28 [@media(max-height:480px)]:hidden"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          >
+            <path pathLength="1" d="M2 7 Q14 0 27 6 T52 6 T77 6 T102 6" />
+            <path pathLength="1" d="M27 11 Q40 16 52 11 T77 11" opacity=".65" />
+          </svg>
         </h1>
 
         <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 self-end sm:mt-8 sm:w-auto sm:flex-row sm:gap-3.5 sm:self-start [@media(max-height:480px)]:mt-4 [@media(max-height:480px)]:flex-row">

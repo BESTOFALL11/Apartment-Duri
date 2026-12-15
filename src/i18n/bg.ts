@@ -15,7 +15,8 @@ export const bg: Dictionary = {
   },
   hero: {
     place: 'Пефкохори · Халкидики, Гърция',
-    title: 'Дни на плажа, вечери на терасата',
+    title: 'Малък дом',
+    distance: 'на 100 м от плажа',
     primary: 'Провери дати',
     secondary: 'Разгледай апартамента',
     imageAlt: 'Пефкохори отвисоко: селото, кейът и дългият пясъчен плаж',
@@ -23,9 +24,9 @@ export const bg: Dictionary = {
   facts: {
     label: 'Основна информация',
     beach: { value: '100 м', label: 'до плажа' },
-    guests: { value: 'До 4', label: 'гости' },
+    guests: { value: 'До 4 гости', label: '2 възрастни + 2 деца' },
     bedroom: { value: '1 спалня', label: '+ разтегателен диван' },
-    parking: { value: 'Безплатен', label: 'паркинг отпред' },
+    parking: { value: 'Безплатен паркинг', label: 'пред сградата' },
   },
   apartment: {
     eyebrow: 'Апартаментът',

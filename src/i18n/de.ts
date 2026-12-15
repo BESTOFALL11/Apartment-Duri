@@ -15,7 +15,8 @@ export const de: Dictionary = {
   },
   hero: {
     place: 'Pefkochori · Chalkidiki, Griechenland',
-    title: 'Tags am Strand, abends auf dem Balkon',
+    title: 'Ein kleines Zuhause,',
+    distance: '100 m vom Strand',
     primary: 'Termine prüfen',
     secondary: 'Wohnung ansehen',
     imageAlt: 'Pefkochori von oben: der Ort, die Mole und der lange Sandstrand',
@@ -23,9 +24,9 @@ export const de: Dictionary = {
   facts: {
     label: 'Auf einen Blick',
     beach: { value: '100 m', label: 'zum Strand' },
-    guests: { value: 'Bis zu 4', label: 'Gäste' },
+    guests: { value: 'Bis zu 4 Gäste', label: '2 Erwachsene + 2 Kinder' },
     bedroom: { value: '1 Schlafzimmer', label: '+ Schlafsofa' },
-    parking: { value: 'Kostenlos', label: 'parken vor der Tür' },
+    parking: { value: 'Kostenlos parken', label: 'direkt vor der Tür' },
   },
   apartment: {
     eyebrow: 'Die Wohnung',

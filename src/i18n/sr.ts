@@ -17,7 +17,8 @@ export const sr: Dictionary = {
   },
   hero: {
     place: 'Pefkohori · Halkidiki, Grčka',
-    title: 'Dani na plaži, večeri na terasi',
+    title: 'Mali dom,',
+    distance: '100 m od plaže',
     primary: 'Proveri datume',
     secondary: 'Pogledaj apartman',
     imageAlt: 'Pefkohori iz vazduha: mesto, mol i duga peščana plaža',
@@ -25,9 +26,9 @@ export const sr: Dictionary = {
   facts: {
     label: 'Osnovne informacije',
     beach: { value: '100 m', label: 'do plaže' },
-    guests: { value: 'Do 4', label: 'osobe' },
+    guests: { value: 'Do 4 osobe', label: '2 odrasla + 2 deteta' },
     bedroom: { value: '1 spavaća soba', label: '+ kauč na razvlačenje' },
-    parking: { value: 'Besplatan', label: 'parking ispred' },
+    parking: { value: 'Besplatan parking', label: 'ispred zgrade' },
   },
   apartment: {
     eyebrow: 'Apartman',

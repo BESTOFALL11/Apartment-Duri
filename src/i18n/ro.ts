@@ -17,7 +17,8 @@ export const ro: Dictionary = {
   },
   hero: {
     place: 'Pefkochori · Halkidiki, Grecia',
-    title: 'Zile la plajă, seri pe balcon',
+    title: 'Un mic cămin,',
+    distance: 'la 100 m de plajă',
     primary: 'Verifică datele',
     secondary: 'Vezi apartamentul',
     imageAlt: 'Pefkochori văzut de sus: satul, debarcaderul și plaja lungă cu nisip',
@@ -25,9 +26,9 @@ export const ro: Dictionary = {
   facts: {
     label: 'Pe scurt',
     beach: { value: '100 m', label: 'până la plajă' },
-    guests: { value: 'Până la 4', label: 'persoane' },
+    guests: { value: 'Până la 4 persoane', label: '2 adulți + 2 copii' },
     bedroom: { value: '1 dormitor', label: '+ canapea extensibilă' },
-    parking: { value: 'Gratuită', label: 'parcare în față' },
+    parking: { value: 'Parcare gratuită', label: 'în fața clădirii' },
   },
   apartment: {
     eyebrow: 'Apartamentul',

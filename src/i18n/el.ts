@@ -15,7 +15,8 @@ export const el: Dictionary = {
   },
   hero: {
     place: 'Πευκοχώρι · Χαλκιδική, Ελλάδα',
-    title: 'Μέρες στην παραλία, βράδια στο μπαλκόνι',
+    title: 'Ένα σπιτάκι',
+    distance: '100 μ. από την παραλία',
     primary: 'Δείτε διαθεσιμότητα',
     secondary: 'Δείτε το διαμέρισμα',
     imageAlt: 'Το Πευκοχώρι από ψηλά: το χωριό, η προβλήτα και η μεγάλη αμμουδιά',
@@ -23,9 +24,9 @@ export const el: Dictionary = {
   facts: {
     label: 'Με μια ματιά',
     beach: { value: '100 μ.', label: 'από την παραλία' },
-    guests: { value: 'Έως 4', label: 'άτομα' },
+    guests: { value: 'Έως 4 άτομα', label: '2 ενήλικες + 2 παιδιά' },
     bedroom: { value: '1 υπνοδωμάτιο', label: '+ καναπές-κρεβάτι' },
-    parking: { value: 'Δωρεάν', label: 'στάθμευση μπροστά' },
+    parking: { value: 'Δωρεάν πάρκινγκ', label: 'μπροστά στο κτίριο' },
   },
   apartment: {
     eyebrow: 'Το διαμέρισμα',

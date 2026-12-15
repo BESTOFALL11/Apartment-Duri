@@ -16,6 +16,7 @@
   --color-aegean-deep: #083B51;
   --color-aegean-bright: #0F6A8B;
   --color-aegean-mist: #E6F1F5;
+  --color-lagoon: #082F3B;
 
   --color-terracotta: #A3502A;
   --color-terracotta-soft: #F6E7DC;
@@ -87,9 +88,27 @@
 /* Darken the lettering over the rooftops without muting the whole coastline. */
 .hero-shade {
   background:
+    linear-gradient(to top, var(--color-lagoon), transparent min(15svh, 9rem)),
     linear-gradient(to bottom, #08213b99, transparent 8rem),
     radial-gradient(ellipse 75% 44% at 50% 49%, #04131d8a, transparent),
     linear-gradient(to bottom, transparent 13%, #0a212f4a 46%, #0a212f70);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wave path {
+    stroke-dasharray: 1;
+    animation: trace-wave 850ms ease-in-out 380ms backwards;
+  }
+
+  .hero-wave path + path {
+    animation-delay: 640ms;
+    animation-duration: 650ms;
+  }
+
+  @keyframes trace-wave {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
 }
 
 /* Reserve only the height needed by each language, including wrapped dates. */

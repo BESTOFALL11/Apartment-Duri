@@ -14,7 +14,8 @@ export const en = {
   },
   hero: {
     place: 'Pefkochori · Halkidiki, Greece',
-    title: 'Beach days, balcony evenings',
+    title: 'A little home,',
+    distance: '100 m from the beach',
     primary: 'Check dates',
     secondary: 'See the apartment',
     imageAlt: 'Pefkochori from above: the village, the pier and the long sandy beach',
@@ -22,9 +23,9 @@ export const en = {
   facts: {
     label: 'Key facts',
     beach: { value: '100 m', label: 'to the beach' },
-    guests: { value: 'Up to 4', label: 'guests' },
+    guests: { value: 'Up to 4 guests', label: '2 adults + 2 children' },
     bedroom: { value: '1 bedroom', label: '+ sofa bed' },
-    parking: { value: 'Free', label: 'parking outside' },
+    parking: { value: 'Free parking', label: 'right outside' },
   },
   apartment: {
     eyebrow: 'The apartment',

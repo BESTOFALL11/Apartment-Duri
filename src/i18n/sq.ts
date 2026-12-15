@@ -15,7 +15,8 @@ export const sq: Dictionary = {
   },
   hero: {
     place: 'Pefkohori · Halkidiki, Greqi',
-    title: 'Ditët në plazh, mbrëmjet në ballkon',
+    title: 'Një shtëpizë,',
+    distance: '100 m nga plazhi',
     primary: 'Shiko datat',
     secondary: 'Shiko apartamentin',
     imageAlt: 'Pefkohori nga lart: fshati, skela dhe plazhi i gjatë me rërë',
@@ -23,9 +24,9 @@ export const sq: Dictionary = {
   facts: {
     label: 'Të dhëna kryesore',
     beach: { value: '100 m', label: 'nga plazhi' },
-    guests: { value: 'Deri në 4', label: 'mysafirë' },
+    guests: { value: 'Deri në 4 mysafirë', label: '2 të rritur + 2 fëmijë' },
     bedroom: { value: '1 dhomë gjumi', label: '+ divan krevat' },
-    parking: { value: 'Falas', label: 'parkim përpara' },
+    parking: { value: 'Parkim falas', label: 'para ndërtesës' },
   },
   apartment: {
     eyebrow: 'Apartamenti',
