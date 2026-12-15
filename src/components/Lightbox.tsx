@@ -29,9 +29,8 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
 
   const groupedRooms = useMemo(
     () =>
-      ROOM_ORDER.map((room, roomIdx) => ({
+      ROOM_ORDER.map((room) => ({
         room,
-        chapter: String(roomIdx + 1).padStart(2, '0'),
         items: PHOTOS.map((photo, globalIndex) => ({ photo, globalIndex })).filter(
           ({ photo }) => photo.room === room
         ),
@@ -223,7 +222,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
           className="flex-1 overflow-y-auto overscroll-contain"
         >
           <div className="mx-auto max-w-6xl px-4 py-8 pb-20 sm:px-6 sm:py-12 sm:pb-24 lg:px-8">
-            {groupedRooms.map(({ room, chapter, items }, groupIndex) => (
+            {groupedRooms.map(({ room, items }, groupIndex) => (
               <section
                 key={room}
                 ref={(el) => {
@@ -238,15 +237,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
               >
                 <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start">
-                    <div className="flex items-center gap-2.5 text-aegean">
-                      <span className="font-serif text-base font-medium tabular-nums text-aegean/70">
-                        {chapter}
-                      </span>
-                      <span aria-hidden="true" className="h-px w-6 bg-aegean/30" />
-                      <span className="text-[0.72rem] font-bold uppercase tracking-[0.14em]">
-                        {t.photosCount(items.length)}
-                      </span>
-                    </div>
+                    <p className="text-sm font-semibold text-aegean">{t.photosCount(items.length)}</p>
                     <h2
                       id={`gallery-room-${room}`}
                       className="mt-2 font-serif text-2xl font-medium tracking-[-0.015em] text-ink sm:text-3xl"

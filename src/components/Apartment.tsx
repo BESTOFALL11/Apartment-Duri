@@ -16,14 +16,13 @@ const Apartment: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="apartment-title"
-          chapter="01"
           eyebrow={t.apartment.eyebrow}
           title={t.apartment.title}
           lead={t.apartment.lead}
         />
 
         {/* Photo grid: one big, four small — one per space. Tap any to open the room-by-room gallery. */}
-        <Reveal className="relative mt-10 md:mt-14">
+        <Reveal className="relative mt-8 md:mt-12">
           <div className="grid grid-cols-2 gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:h-[36rem] md:grid-cols-4 md:grid-rows-2">
             {MOSAIC.map((id, i) => {
               const photo = PHOTOS[indexOf(id)];
@@ -60,24 +59,24 @@ const Apartment: React.FC = () => {
           <button
             type="button"
             onClick={() => setGalleryRoom('living')}
-            className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-sm font-semibold text-ink shadow-soft backdrop-blur transition-colors hover:bg-white sm:bottom-5 sm:right-5 cursor-pointer"
+            className="absolute bottom-3 right-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-white/95 px-3.5 py-2.5 text-[0.82rem] font-semibold text-ink shadow-soft backdrop-blur transition-colors hover:bg-white sm:bottom-5 sm:right-5 sm:px-4 sm:text-sm cursor-pointer"
           >
-            <Images size={17} aria-hidden="true" />
-            {t.apartment.showAll(PHOTOS.length)}
+            <Images size={16} aria-hidden="true" className="shrink-0" />
+            <span>{t.apartment.showAll(PHOTOS.length)}</span>
           </button>
         </Reveal>
 
         {/* What's in the apartment — balanced 2/3/4-column grid below the photos */}
-        <Reveal className="mt-10 md:mt-12">
-          <div className="rounded-[1.75rem] border border-sand-line/70 bg-sand-soft p-6 sm:p-8 lg:p-10">
-            <h3 className="font-serif text-2xl font-medium text-ink sm:text-[1.65rem]">
+        <Reveal className="mt-8 md:mt-10">
+          <div className="rounded-[1.75rem] border border-sand-line/70 bg-sand-soft p-5 sm:p-8 lg:p-10">
+            <h3 className="font-serif text-[1.35rem] font-medium text-ink sm:text-[1.6rem]">
               {t.apartment.includedTitle}
             </h3>
-            <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5 sm:mt-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-4 lg:grid-cols-4">
               {AMENITIES.map(({ id, icon: Icon }) => (
-                <li key={id} className="flex items-center gap-2.5 text-[0.94rem] text-ink sm:gap-3 sm:text-[0.97rem]">
+                <li key={id} className="flex items-center gap-2.5 text-[0.88rem] leading-snug text-ink sm:gap-3 sm:text-[0.95rem]">
                   <Icon size={18} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-aegean" />
-                  <span>{t.amenities[id]}</span>
+                  <span className="min-w-0 hyphens-auto wrap-anywhere">{t.amenities[id]}</span>
                 </li>
               ))}
             </ul>

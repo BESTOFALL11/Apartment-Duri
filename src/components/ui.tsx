@@ -23,7 +23,6 @@ export const Reveal: React.FC<RevealProps> = ({ delay = 0, className = '', style
 
 interface SectionHeadingProps {
   id?: string;
-  chapter?: string;
   eyebrow: string;
   title: string;
   lead?: string;
@@ -33,7 +32,6 @@ interface SectionHeadingProps {
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
   id,
-  chapter,
   eyebrow,
   title,
   lead,
@@ -41,33 +39,17 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   className = '',
 }) => (
   <Reveal className={className}>
-    <div className="flex items-center gap-3">
-      {chapter && (
-        <span
-          aria-hidden="true"
-          className={`font-serif text-lg sm:text-xl font-normal tracking-tight tabular-nums ${
-            tone === 'dark' ? 'text-sun/85' : 'text-aegean/55'
-          }`}
-        >
-          {chapter}
-        </span>
-      )}
-      <span
-        aria-hidden="true"
-        className={`h-px w-8 ${tone === 'dark' ? 'bg-sun/55' : 'bg-aegean/35'}`}
-      />
-      <p
-        className={`text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] ${
-          tone === 'dark' ? 'text-sun' : 'text-aegean'
-        }`}
-      >
-        {eyebrow}
-      </p>
-    </div>
+    <p
+      className={`text-xs font-bold uppercase tracking-[0.16em] ${
+        tone === 'dark' ? 'text-sun' : 'text-aegean'
+      }`}
+    >
+      {eyebrow}
+    </p>
 
     <h2
       id={id}
-      className={`mt-3.5 max-w-3xl font-serif text-[2.2rem] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[3.05rem] lg:text-[3.35rem] ${
+      className={`mt-2.5 max-w-3xl font-serif text-[1.95rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[2.75rem] lg:text-[3.15rem] ${
         tone === 'dark' ? 'text-white' : 'text-ink'
       }`}
     >
@@ -76,7 +58,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
     {lead && (
       <p
-        className={`mt-4 max-w-xl text-base leading-relaxed sm:text-[1.08rem] ${
+        className={`mt-3.5 max-w-xl text-base leading-relaxed sm:mt-4 sm:text-[1.0625rem] ${
           tone === 'dark' ? 'text-white/80' : 'text-muted'
         }`}
       >

@@ -84,6 +84,71 @@
   }
 }
 
+/* Darken the lettering over the rooftops without muting the whole coastline. */
+.hero-shade {
+  background:
+    linear-gradient(to bottom, #08213b99, transparent 8rem),
+    radial-gradient(ellipse 75% 44% at 50% 49%, #04131d8a, transparent),
+    linear-gradient(to bottom, transparent 13%, #0a212f4a 46%, #0a212f70);
+}
+
+/* Reserve only the height needed by each language, including wrapped dates. */
+.contact-options {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 260ms ease, opacity 160ms ease, visibility 260ms;
+}
+
+.contact-options[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 420ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 250ms ease;
+}
+
+.contact-links a {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.875rem;
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  color: white;
+  font-size: clamp(0.78rem, 4.2cqi, 0.95rem);
+  font-weight: 650;
+  transition: background-color 160ms ease;
+}
+
+.contact-links svg {
+  width: 1.12em;
+  height: 1.12em;
+}
+
+@container (max-width: 18rem) {
+  .contact-links a {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-options[data-expanded="true"] .contact-links a {
+    animation: rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 90ms backwards;
+  }
+
+  .contact-options[data-expanded="true"] .contact-links a:nth-child(2) {
+    animation-delay: 135ms;
+  }
+
+  .contact-options[data-expanded="true"] .contact-links a:nth-child(3) {
+    animation-delay: 180ms;
+  }
+}
+
 /* Scroll reveal: gentle, once, and switched off for people who prefer less motion. */
 .reveal {
   opacity: 0;
@@ -119,7 +184,8 @@
 
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }

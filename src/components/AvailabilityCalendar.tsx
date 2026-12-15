@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, CircleAlert, RefreshCw } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { BOOKING_COM_URL, LONG_CLOSURE_NIGHTS, asset } from '../data';
 import { addDays, capitalize, dateToYMD, diffDays, parseYMD, toYMD } from '../utils';
+import ContactOptions from './ContactOptions';
 
 /* ── Types ── */
 
@@ -14,7 +15,7 @@ export interface DateRange {
   hasRequestNights: boolean;
 }
 
-export const EMPTY_RANGE: DateRange = { checkIn: null, checkOut: null, nights: 0, hasRequestNights: false };
+const EMPTY_RANGE: DateRange = { checkIn: null, checkOut: null, nights: 0, hasRequestNights: false };
 
 type NightStatus = 'free' | 'request' | 'booked';
 type SyncStatus = 'loading' | 'ok' | 'error';
@@ -75,13 +76,10 @@ async function loadFeed(): Promise<{ ranges: FeedRange[]; syncedAt: string | nul
 
 /* ── Component ── */
 
-interface AvailabilityCalendarProps {
-  value: DateRange;
-  onChange: (range: DateRange) => void;
-}
-
-const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onChange }) => {
+const AvailabilityCalendar: React.FC = () => {
   const { t, locale } = useI18n();
+  const [value, setRange] = useState<DateRange>(EMPTY_RANGE);
+  const days = useRef<HTMLDivElement>(null);
   const today = useMemo(() => dateToYMD(new Date()), []);
   const todayDate = parseYMD(today);
 
@@ -90,7 +88,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
   const [status, setStatus] = useState<SyncStatus>('loading');
   const [syncedAt, setSyncedAt] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [hint, setHint] = useState<string | null>(null);
+  type Hint = keyof typeof t.calendar.hints;
+  const [hint, setHint] = useState<Hint | null>(null);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
@@ -164,26 +163,26 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
     if (status === 'loading' || ymd < today) return;
     const s = nightStatus(ymd);
 
-    const startOver = (message: string) => {
+    const startOver = (message: Hint) => {
       if (s === 'booked') {
-        setHint(t.calendar.hints.bookedNight);
+        setHint('bookedNight');
         return;
       }
       setHint(message);
-      onChange({ checkIn: ymd, checkOut: null, nights: 0, hasRequestNights: s === 'request' });
+      setRange({ checkIn: ymd, checkOut: null, nights: 0, hasRequestNights: s === 'request' });
     };
 
-    if (!value.checkIn || value.checkOut) return startOver(t.calendar.hints.chooseCheckout);
-    if (ymd <= value.checkIn) return startOver(t.calendar.hints.checkinChanged);
+    if (!value.checkIn || value.checkOut) return startOver('chooseCheckout');
+    if (ymd <= value.checkIn) return startOver('checkinChanged');
 
     // Check-out morning can be a booked night (someone else arrives that day).
     const scan = scanNights(value.checkIn, ymd);
     if (scan.booked) {
-      setHint(t.calendar.hints.rangeBlocked);
+      setHint('rangeBlocked');
       return;
     }
     setHint(null);
-    onChange({
+    setRange({
       checkIn: value.checkIn,
       checkOut: ymd,
       nights: diffDays(value.checkIn, ymd),
@@ -191,10 +190,13 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
     });
   };
 
-  // Clear a stale hint when the selection is reset from outside (the "Clear" button).
-  useEffect(() => {
-    if (!value.checkIn) setHint(null);
-  }, [value.checkIn]);
+  const clearDates = () => {
+    const selected = days.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]:enabled');
+    const next = selected ?? days.current?.querySelector<HTMLButtonElement>('button:enabled');
+    next?.focus({ preventScroll: !document.activeElement?.matches(':focus-visible') });
+    setRange(EMPTY_RANGE);
+    setHint(null);
+  };
 
   /* ── Formatting ── */
 
@@ -243,7 +245,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-sand-line bg-white shadow-soft">
       {/* Header */}
-      <div className="border-b border-sand-line px-5 py-5 sm:px-7">
+      <div className="border-b border-sand-line px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-semibold text-ink">{t.calendar.title}</h3>
@@ -266,7 +268,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-between">
+        <div className="mt-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => moveMonth(-1)}
@@ -276,7 +278,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <p className="font-serif text-2xl font-medium text-ink" aria-live="polite">
+          <p className="font-serif text-xl font-medium text-ink sm:text-2xl" aria-live="polite">
             {monthTitle}
           </p>
           <button
@@ -290,7 +292,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
         </div>
 
         {/* On narrow cards (phones, tablets) the label gets its own line, so the five months stay together. */}
-        <div className="@container mt-3">
+        <div className="@container mt-2.5">
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             <span className="w-full text-center text-xs font-medium text-muted @md:mr-1 @md:w-auto">
               {t.calendar.summer(summerYear)}
@@ -316,9 +318,9 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
       </div>
 
       {/* Body */}
-      <div className="px-4 py-5 sm:px-7 sm:py-6">
+      <div className="px-3.5 py-4 sm:px-6 sm:py-5">
         {status === 'error' && (
-          <div role="status" className="mb-5 flex gap-3 rounded-2xl bg-terracotta-soft p-4 text-sm text-ink">
+          <div role="status" className="mb-4 flex gap-3 rounded-2xl bg-terracotta-soft p-3.5 text-sm text-ink">
             <CircleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-terracotta" />
             <p>
               <strong className="font-semibold">{t.calendar.errorTitle}</strong>{' '}
@@ -332,7 +334,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
 
         <div className="grid grid-cols-7 gap-1 sm:gap-1.5" aria-hidden="true">
           {weekdays.map((day) => (
-            <div key={day} className="pb-2 text-center text-xs font-semibold text-muted">
+            <div key={day} className="pb-1.5 text-center text-xs font-semibold text-muted">
               {day}
             </div>
           ))}
@@ -341,11 +343,11 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
         {status === 'loading' ? (
           <div className="grid grid-cols-7 gap-1 sm:gap-1.5" aria-busy="true" aria-label={t.calendar.loading}>
             {Array.from({ length: 35 }, (_, i) => (
-              <div key={i} className="h-11 animate-pulse rounded-xl bg-sand sm:h-12" />
+              <div key={i} className="h-11 animate-pulse rounded-xl bg-sand" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+          <div ref={days} className="grid grid-cols-7 gap-1 sm:gap-1.5">
             {cells.map((ymd, i) => {
               if (!ymd) return <div key={`empty-${i}`} />;
               const past = ymd < today;
@@ -384,7 +386,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
                   onClick={() => handleDay(ymd)}
                   aria-pressed={isStart || isEnd || inRange}
                   aria-label={`${dayLabel.format(parseYMD(ymd))}: ${state}${role}`}
-                  className={`relative h-11 rounded-xl text-sm tabular-nums transition-colors sm:h-12 sm:text-[0.95rem] ${look} ${
+                  className={`relative h-11 rounded-xl text-sm tabular-nums transition-colors sm:text-[0.95rem] ${look} ${
                     disabled ? 'cursor-default' : 'cursor-pointer'
                   } ${ymd === today && !isStart && !isEnd ? 'ring-2 ring-inset ring-aegean/60' : ''}`}
                 >
@@ -401,18 +403,29 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ value, onCh
           </div>
         )}
 
-        <p aria-live="polite" className={`text-center text-sm font-medium text-aegean ${hint ? 'mt-4' : ''}`}>
-          {hint}
-        </p>
+        <div className={`flex items-center justify-between gap-2 text-sm font-medium text-aegean ${hint ? 'mt-3' : ''}`}>
+          <p role="status">{hint && t.calendar.hints[hint]}</p>
+          {choosingCheckout && (
+            <button
+              type="button"
+              onClick={clearDates}
+              className="min-h-10 shrink-0 cursor-pointer px-1 text-muted underline underline-offset-4"
+            >
+              {t.contact.clear}
+            </button>
+          )}
+        </div>
 
-        {monthHasRequest && (
+        <ContactOptions range={value} onClear={clearDates} />
+
+        {monthHasRequest && !value.checkOut && (
           <p className="mt-4 rounded-2xl bg-terracotta-soft/60 px-4 py-3 text-sm leading-relaxed text-ink/85">
             {t.calendar.requestNote}
           </p>
         )}
 
         {/* Legend */}
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-sand-line pt-4 text-xs text-muted">
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-sand-line pt-3.5 text-xs text-muted">
           <li className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="h-3.5 w-3.5 rounded bg-olive/20" />
             {t.calendar.legend.free}

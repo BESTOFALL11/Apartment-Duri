@@ -11,7 +11,7 @@ Modern multilingual direct-booking website for **Apartment Duri** in Pefkochori,
 - **Optimized responsive WebP photos** via `sharp`
 
 ## Easy Owner Settings
-- `src/data.ts` — Booking.com score, optional host names & photo (`HOST_NAMES`, `HOST_PHOTO`), optional nightly euro prices (`RATES`), phone/email, photos, and reviews.
+- `src/data.ts` — Optional host names & photo (`HOST_NAMES`, `HOST_PHOTO`), optional nightly euro prices (`RATES`), phone/email, photos, and reviews. The displayed average is calculated from the selected reviews in `REVIEWS`, including the quote in the hosts section.
 - `src/i18n/en.ts` (and `el.ts`, `sr.ts`, `bg.ts`, `ro.ts`, `de.ts`, `sq.ts`) — All UI copy. `npm run typecheck` checks every language file against `en.ts`.
 - `src/i18n/meta.json` — Page titles, descriptions, and social share previews per language.
 

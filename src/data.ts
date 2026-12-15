@@ -18,9 +18,6 @@ import {
  * Things only you can fill in. Everything on the page adapts.
  * ───────────────────────────────────────────────────────────── */
 
-/** Copy the score from your Booking.com listing so the site always matches it. */
-export const BOOKING_SCORE = 9.7;
-
 /** Your first names, e.g. 'Maria & Nikos'. Shown under the note from the hosts. Leave '' to hide. */
 export const HOST_NAMES = '';
 
@@ -203,3 +200,8 @@ export const REVIEWS: Review[] = [
     date: '2023-07',
   },
 ];
+
+/** Only the reviews we publish here, including the one quoted in Hosts. */
+export const SELECTED_REVIEW_AVERAGE = REVIEWS.length
+  ? REVIEWS.reduce((total, review) => total + review.rating, 0) / REVIEWS.length
+  : null;

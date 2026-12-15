@@ -1,13 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { scrollToSection } from '../utils';
 import LanguageSwitcher from './LanguageSwitcher';
 
+const DESKTOP_QUERY = '(min-width: 64rem)';
+
 const Navbar: React.FC = () => {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<'navigation' | 'languages' | null>(null);
+  const open = menu === 'navigation';
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -17,9 +21,21 @@ const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => setMenu(null);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault();
+        setMenu(null);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -31,12 +47,21 @@ const Navbar: React.FC = () => {
     { id: 'location', label: t.nav.location },
   ];
 
+  const mobileItems = [
+    ...items,
+    { id: 'contact', label: t.footer.contact },
+  ];
+
   const go = (id: string, fromDrawer = false) => {
     // Blurring first stops Android Chrome from cancelling the smooth scroll when the drawer closes.
     if (fromDrawer && document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    setOpen(false);
+    setMenu(null);
     scrollToSection(id, fromDrawer ? 160 : 0);
   };
+
+  const setLanguagesOpen = useCallback((show: boolean) => {
+    setMenu((current) => (show ? 'languages' : current === 'languages' ? null : current));
+  }, []);
 
   const solid = scrolled || open;
   const tone = solid ? 'dark' : 'light';
@@ -45,36 +70,41 @@ const Navbar: React.FC = () => {
     <>
       <div
         aria-hidden="true"
-        onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] transition-opacity duration-200 md:hidden ${
+        onClick={() => setMenu(null)}
+        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
 
       <header
+        onBlur={(e) => {
+          if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+            setMenu(null);
+          }
+        }}
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300 ${
           solid
             ? 'bg-sand/95 py-2.5 shadow-[0_1px_0_var(--color-sand-line)] backdrop-blur-md'
-            : 'py-4 md:py-5'
+            : 'py-4 lg:py-5'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="relative z-20 mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
           <a
             href="#top"
             aria-label={t.nav.home}
             onClick={(e) => {
               e.preventDefault();
-              setOpen(false);
+              setMenu(null);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className={`whitespace-nowrap font-serif text-[1.35rem] font-medium tracking-[-0.01em] transition-colors sm:text-2xl ${
+            className={`min-w-0 truncate font-serif text-[1.2rem] font-medium tracking-[-0.01em] transition-colors min-[360px]:text-[1.35rem] sm:text-2xl ${
               solid ? 'text-ink' : 'text-white'
             }`}
           >
             Apartment Duri
           </a>
 
-          <nav aria-label={t.nav.main} className="hidden items-center gap-1 md:flex">
+          <nav aria-label={t.nav.main} className="flex shrink-0 items-center gap-0.5 lg:gap-1">
             {items.map((item) => (
               <a
                 key={item.id}
@@ -83,60 +113,62 @@ const Navbar: React.FC = () => {
                   e.preventDefault();
                   go(item.id);
                 }}
-                className={`rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors ${
+                className={`hidden rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors lg:block ${
                   solid ? 'text-ink/80 hover:bg-sand-soft hover:text-ink' : 'text-white/90 hover:bg-white/15 hover:text-white'
                 }`}
               >
                 {item.label}
               </a>
             ))}
-            <LanguageSwitcher tone={tone} />
+            <LanguageSwitcher
+              tone={tone}
+              disabled={open}
+              isOpen={menu === 'languages'}
+              setOpen={setLanguagesOpen}
+            />
             <a
               href="#book"
               onClick={(e) => {
                 e.preventDefault();
                 go('book');
               }}
-              className={`ml-2 rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+              className={`ml-2 hidden rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors lg:block ${
                 solid ? 'bg-aegean text-white hover:bg-aegean-bright' : 'bg-white text-ink hover:bg-sand'
               }`}
             >
               {t.nav.book}
             </a>
-          </nav>
-
-          <div className="flex items-center gap-0.5 md:hidden">
-            <LanguageSwitcher tone={tone} />
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setMenu(open ? null : 'navigation')}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-              className={`grid h-11 w-11 place-items-center rounded-full transition-colors cursor-pointer ${
+              className={`grid h-11 w-11 place-items-center rounded-full transition-colors cursor-pointer lg:hidden ${
                 solid ? 'text-ink hover:bg-sand-soft' : 'text-white hover:bg-white/15'
               }`}
             >
               {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
-          </div>
+          </nav>
         </div>
 
         <nav
           id="mobile-menu"
           aria-label={t.nav.main}
           inert={!open}
-          className={`absolute inset-x-0 top-full border-t border-sand-line bg-sand shadow-lift transition-[opacity,transform] duration-200 md:hidden ${
-            open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
+          className={`absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-sand-line bg-sand shadow-lift transition-[opacity,transform,visibility] duration-200 lg:hidden ${
+            open ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-2 opacity-0'
           }`}
         >
-          <div className="space-y-1 px-4 py-4">
-            {items.map((item) => (
+          <div className="space-y-1 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            {mobileItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => go(item.id, true)}
-                className="block w-full rounded-xl px-4 py-3.5 text-left text-lg font-medium text-ink transition-colors hover:bg-sand-soft active:bg-sand-soft cursor-pointer"
+                className="block w-full rounded-xl px-4 py-3 text-left text-[1.0625rem] font-medium text-ink transition-colors hover:bg-sand-soft active:bg-sand-soft cursor-pointer"
               >
                 {item.label}
               </button>

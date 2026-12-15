@@ -1,14 +1,16 @@
-import React from 'react';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { LANGS, pathForLang } from '../i18n/languages';
-import { BOOKING_COM_URL, EMAIL_ADDRESS, GOOGLE_MAPS_URL, PHONE_DIGITS, PHONE_NUMBER } from '../data';
+import { BOOKING_COM_URL, EMAIL_ADDRESS, GOOGLE_MAPS_URL, PHONE_NUMBER } from '../data';
+import ContactOptions from './ContactOptions';
 
 const Footer: React.FC = () => {
   const { t, lang, setLang } = useI18n();
+  const [phoneOpen, setPhoneOpen] = useState(false);
 
   return (
-    <footer className="bg-ink pb-28 text-white/75 md:pb-16">
+    <footer className="bg-ink pb-10 text-white/75 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -17,14 +19,25 @@ const Footer: React.FC = () => {
             <p className="mt-4 max-w-sm leading-relaxed">{t.footer.tagline}</p>
           </div>
 
-          <div className="md:col-span-4">
+          <div id="contact" className="scroll-mt-24 md:col-span-4">
             <h2 className="text-sm font-bold text-sun">{t.footer.contact}</h2>
             <ul className="mt-4 space-y-3">
               <li>
-                <a href={`tel:+${PHONE_DIGITS}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => setPhoneOpen((open) => !open)}
+                  aria-controls="phone-options"
+                  aria-expanded={phoneOpen}
+                  className="-my-2 inline-flex min-h-11 items-center gap-2.5 text-left transition-colors hover:text-white cursor-pointer"
+                >
                   <Phone size={15} aria-hidden="true" />
-                  {PHONE_NUMBER}
-                </a>
+                  <span>
+                    <span className="sr-only">{t.footer.contact}: </span>
+                    {PHONE_NUMBER}
+                  </span>
+                  <ChevronDown size={16} aria-hidden="true" className={`transition-transform ${phoneOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <ContactOptions phoneOpen={phoneOpen} />
               </li>
               <li>
                 <a href={`mailto:${EMAIL_ADDRESS}`} className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-white">

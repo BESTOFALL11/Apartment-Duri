@@ -12,11 +12,10 @@ const Hosts: React.FC = () => {
       aria-labelledby="hosts-title"
       className="relative overflow-hidden bg-aegean text-white"
     >
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-18 sm:px-6 md:py-26 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-4 py-16 sm:px-6 md:py-26 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-6">
           <SectionHeading
             id="hosts-title"
-            chapter="02"
             eyebrow={t.hosts.eyebrow}
             title={t.hosts.title}
             tone="dark"
@@ -45,17 +44,17 @@ const Hosts: React.FC = () => {
         </div>
 
         <Reveal delay={120} className="lg:col-span-6">
-          <figure className="rounded-[2rem] border border-white/15 bg-white/[0.07] p-7 sm:p-10">
-            <svg viewBox="0 0 40 30" width="40" height="30" aria-hidden="true" className="text-sun">
+          <figure className="rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-6 sm:p-10">
+            <svg viewBox="0 0 40 30" width="32" height="24" aria-hidden="true" className="text-sun">
               <path
                 fill="currentColor"
                 d="M0 30V18C0 8 5 2 15 0l2 4C11 6 9 10 9 14h7v16H0zm23 0V18c0-10 5-16 15-18l2 4c-6 2-8 6-8 10h7v16H23z"
               />
             </svg>
-            <blockquote className="mt-5 font-serif text-2xl leading-snug sm:text-[1.95rem]">
+            <blockquote className="mt-5 font-serif text-[1.35rem] leading-snug sm:text-[1.85rem]">
               {t.hosts.quote}
             </blockquote>
-            <figcaption className="mt-5 text-sm font-medium text-white/70">
+            <figcaption className="mt-5 text-sm font-medium text-white/75">
               {t.hosts.quoteBy} · Booking.com
             </figcaption>
           </figure>

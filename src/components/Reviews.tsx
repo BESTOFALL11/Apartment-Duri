@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import { BOOKING_COM_URL, BOOKING_SCORE, REVIEWS } from '../data';
+import { BOOKING_COM_URL, REVIEWS, SELECTED_REVIEW_AVERAGE } from '../data';
 import { capitalize } from '../utils';
 import { Reveal, SectionHeading } from './ui';
 
@@ -49,35 +49,39 @@ const Reviews: React.FC = () => {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             id="reviews-title"
-            chapter="03"
             eyebrow={t.reviews.eyebrow}
             title={t.reviews.title}
           />
 
-          <Reveal delay={80}>
-            <a
-              href={BOOKING_COM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 rounded-2xl border border-sand-line bg-sand py-3 pl-3 pr-5 shadow-soft transition-colors hover:border-aegean/40"
-            >
-              <span className="grid h-14 w-14 place-items-center rounded-xl bg-aegean font-serif text-2xl font-semibold text-white tabular-nums">
-                {BOOKING_SCORE.toLocaleString(locale, { minimumFractionDigits: 1 })}
-              </span>
-              <span>
-                <span className="block font-semibold text-ink">{t.reviews.scoreLabel}</span>
-                <span className="block text-sm text-muted">{t.reviews.outOf}</span>
-              </span>
-              <ArrowUpRight
-                size={18}
-                aria-hidden="true"
-                className="text-muted transition-colors group-hover:text-aegean"
-              />
-            </a>
-          </Reveal>
+          {SELECTED_REVIEW_AVERAGE !== null && (
+            <Reveal delay={80}>
+              <a
+                href={BOOKING_COM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-sand-line bg-sand py-2.5 pl-2.5 pr-4 shadow-soft transition-colors hover:border-aegean/40 sm:gap-4 sm:py-3 sm:pl-3 sm:pr-5"
+              >
+                <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-aegean font-serif text-2xl font-semibold text-white tabular-nums">
+                  {SELECTED_REVIEW_AVERAGE.toLocaleString(locale, {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug text-ink">{t.reviews.scoreLabel}</span>
+                  <span className="block text-sm text-muted">{t.reviews.outOf}</span>
+                </span>
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-muted transition-colors group-hover:text-aegean"
+                />
+              </a>
+            </Reveal>
+          )}
         </div>
 
-        <Reveal className="mt-10 md:mt-12">
+        <Reveal className="mt-8 md:mt-11">
           <div
             ref={trackRef}
             onScroll={onTrackScroll}
@@ -94,7 +98,7 @@ const Reviews: React.FC = () => {
                   </span>
                   <span className="text-sm text-muted">{formatters.date(review.date)}</span>
                 </div>
-                <blockquote lang="en" className="mt-4 text-[1.05rem] leading-relaxed text-ink/90">
+                <blockquote lang="en" className="mt-4 text-[1.02rem] leading-relaxed text-ink/90 sm:text-[1.05rem]">
                   “{review.text}”
                 </blockquote>
                 <figcaption className="mt-auto pt-5 text-sm">

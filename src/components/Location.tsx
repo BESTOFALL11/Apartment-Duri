@@ -41,16 +41,14 @@ const Location: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="location-title"
-          chapter="04"
           eyebrow={t.location.eyebrow}
           title={t.location.title}
-          lead={t.location.lead}
         />
 
-        <div className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-7 grid gap-5 md:mt-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-7">
             <div className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-sand-line bg-white shadow-soft">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-line bg-sand/70 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-line bg-sand/70 px-3 py-3 sm:px-4">
                 <div
                   role="group"
                   aria-label={t.location.mapStyleLabel}
@@ -66,7 +64,7 @@ const Location: React.FC = () => {
                         : 'text-ink/75 hover:text-aegean'
                     }`}
                   >
-                    <Layers size={13} aria-hidden="true" />
+                    <Layers size={13} aria-hidden="true" className="hidden sm:block" />
                     {t.location.mapSatellite}
                   </button>
                   <button
@@ -79,7 +77,7 @@ const Location: React.FC = () => {
                         : 'text-ink/75 hover:text-aegean'
                     }`}
                   >
-                    <MapIcon size={13} aria-hidden="true" />
+                    <MapIcon size={13} aria-hidden="true" className="hidden sm:block" />
                     {t.location.mapStreet}
                   </button>
                 </div>
@@ -88,9 +86,11 @@ const Location: React.FC = () => {
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sand-line bg-white px-3.5 py-1.5 text-xs font-semibold text-aegean transition-colors hover:bg-aegean hover:text-white"
+                  aria-label={t.location.openMaps}
+                  className="inline-flex items-center gap-1 py-2 text-xs font-semibold text-aegean transition-colors hover:text-aegean-bright sm:mr-2"
                 >
-                  {t.location.openMaps}
+                  <span className="sm:hidden">Google Maps</span>
+                  <span className="hidden sm:inline">{t.location.openMaps}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -102,24 +102,24 @@ const Location: React.FC = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="h-[22rem] w-full grow border-0 sm:h-[28rem] lg:min-h-[30rem]"
+                className="h-72 w-full grow border-0 sm:h-96 lg:h-80"
               />
             </div>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
+          <div className="grid gap-5 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
             <Reveal delay={60}>
-              <ul className="divide-y divide-sand-line rounded-3xl border border-sand-line bg-white px-6 sm:px-7">
+              <ul className="divide-y divide-sand-line rounded-3xl border border-sand-line bg-white px-4 sm:px-6">
                 {DISTANCES.map(({ key, icon: Icon }) => {
                   const d = t.location.distances[key];
                   return (
-                    <li key={key} className="flex items-center gap-4 py-4">
+                    <li key={key} className="flex items-center gap-3 py-3.5">
                       <Icon size={20} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-aegean" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-ink">{d.label}</span>
-                        <span className="block text-sm text-muted">{d.detail}</span>
+                      <span className="min-w-0 flex-1 text-sm font-medium sm:text-base">{d.label}</span>
+                      <span className="shrink-0 text-right">
+                        <span className="font-serif text-lg font-medium tabular-nums">{d.value}</span>
+                        {'detail' in d && <span className="block text-xs text-muted">{d.detail}</span>}
                       </span>
-                      <span className="font-serif text-xl font-medium text-ink tabular-nums">{d.value}</span>
                     </li>
                   );
                 })}
@@ -127,12 +127,12 @@ const Location: React.FC = () => {
             </Reveal>
 
             <Reveal delay={120}>
-              <div className="flex gap-5 rounded-3xl border border-sand-line bg-white p-5 sm:p-6">
+              <div className="flex h-full items-center gap-4 rounded-3xl border border-sand-line bg-white p-4 sm:p-5">
                 <button
                   type="button"
                   onClick={() => setShowEntrance(true)}
                   aria-label={t.location.seeEntrance}
-                  className="group relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-sand-soft cursor-zoom-in"
+                  className="group relative size-20 shrink-0 overflow-hidden rounded-2xl bg-sand-soft sm:size-24 cursor-zoom-in"
                 >
                   <img
                     src={ENTRANCE_PHOTO.smSrc}
