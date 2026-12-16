@@ -17,7 +17,7 @@ const Booking: React.FC = () => {
   );
 
   return (
-    <section id="book" aria-labelledby="book-title" className="border-y border-sand-line bg-sand-soft py-14 md:py-22">
+    <section aria-labelledby="book-title" className="border-y border-sand-line bg-sand-soft py-14 md:py-22">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <div
           className={
@@ -34,16 +34,15 @@ const Booking: React.FC = () => {
             className={hasRates ? 'lg:col-start-1 lg:row-start-1 lg:self-start' : 'lg:col-start-1'}
           />
 
-          <Reveal
-            delay={80}
-            className={
-              hasRates
-                ? 'lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start'
-                : 'lg:col-start-2'
-            }
+          {/* Keep the scroll target stationary while the calendar fades in. */}
+          <div
+            id="book"
+            className={hasRates ? 'lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start' : 'lg:col-start-2'}
           >
-            <AvailabilityCalendar />
-          </Reveal>
+            <Reveal delay={80}>
+              <AvailabilityCalendar />
+            </Reveal>
+          </div>
 
           {hasRates && (
             <Reveal delay={120} className="lg:col-start-1 lg:row-start-2 lg:self-start">

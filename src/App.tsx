@@ -8,7 +8,6 @@ import Reviews from './components/Reviews';
 import Booking from './components/Booking';
 import Location from './components/Location';
 import Footer from './components/Footer';
-import MobileBookBar from './components/MobileBookBar';
 
 const App: React.FC = () => {
   const { t } = useI18n();
@@ -34,7 +33,6 @@ const App: React.FC = () => {
       </main>
 
       <Footer />
-      <MobileBookBar />
     </div>
   );
 };
