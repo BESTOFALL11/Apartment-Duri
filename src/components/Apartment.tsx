@@ -34,12 +34,12 @@ const Apartment: React.FC = () => {
           />
         </div>
 
-        <Reveal className="mt-6 md:mt-9">
+        <Reveal className="apartment-views mt-6 md:mt-9">
           {view === 'plan' ? (
             <FloorPlan onOpenRoom={setGalleryRoom} />
           ) : (
-            <div className="view-enter relative">
-              <div className="grid grid-cols-2 gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:h-[36rem] md:grid-cols-4 md:grid-rows-2">
+            <div className="relative">
+              <div className="room-mosaic grid grid-cols-2 gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:h-[36rem] md:grid-cols-4 md:grid-rows-2">
                 {MOSAIC.map((id, i) => {
                   const photo = PHOTOS[indexOf(id)];
                   const big = i === 0;

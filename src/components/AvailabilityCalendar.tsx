@@ -232,6 +232,10 @@ const AvailabilityCalendar: React.FC = () => {
   }, [view]);
 
   const monthHasRequest = verified && cells.some((ymd) => ymd && ymd >= today && nightStatus(ymd) === 'request');
+  // Start the ripple at the first visible night, even when check-in was last month.
+  const rippleStart = value.checkIn ? Math.max(cells.indexOf(value.checkIn) + 1, cells.findIndex(Boolean)) : 0;
+  // Keep the whole sweep under 200 ms without bunching up the end of a long stay.
+  const rippleStep = Math.min(28, 196 / Math.max(1, value.nights - 2));
 
   const moveMonth = (delta: number) =>
     setView((v) => {
@@ -361,7 +365,7 @@ const AvailabilityCalendar: React.FC = () => {
 
               let look: string;
               if (isStart || isEnd) look = 'bg-aegean font-bold text-white';
-              else if (inRange) look = 'bg-aegean-mist font-semibold text-accent';
+              else if (inRange) look = 'date-between bg-aegean-mist font-semibold text-accent';
               else if (past) look = 'text-muted/35';
               else if (!verified) look = 'bg-sand text-ink hover:bg-aegean-mist';
               else if (s === 'booked')
@@ -384,6 +388,7 @@ const AvailabilityCalendar: React.FC = () => {
                   type="button"
                   disabled={disabled}
                   onClick={() => handleDay(ymd)}
+                  style={inRange ? { animationDelay: `${(i - rippleStart) * rippleStep}ms` } : undefined}
                   aria-pressed={isStart || isEnd || inRange}
                   aria-label={`${dayLabel.format(parseYMD(ymd))}: ${state}${role}`}
                   className={`relative h-11 rounded-xl text-sm tabular-nums transition-colors sm:text-[0.95rem] ${look} ${

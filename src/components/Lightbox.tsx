@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { PHOTOS, ROOM_ORDER, type RoomId } from '../data';
 import { scrollBehavior, useExitTransition } from '../utils';
 import Modal from './Modal';
+import { movePhoto, type PhotoMotion } from './photoMotion';
 
 interface LightboxProps {
   /** Room to open the photo tour at, or null when closed. */
@@ -22,6 +23,8 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
   const tabRefs = useRef<Partial<Record<RoomId, HTMLButtonElement | null>>>({});
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const photoButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const photoRef = useRef<HTMLImageElement>(null);
+  const motion = useRef<PhotoMotion>('open');
   const lastZoomIndexRef = useRef<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -113,12 +116,30 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
   }, []);
 
   const next = useCallback(() => {
+    motion.current = 'next';
     setZoomIndex((idx) => (idx === null ? null : (idx + 1) % total));
   }, [total]);
 
   const prev = useCallback(() => {
+    motion.current = 'previous';
     setZoomIndex((idx) => (idx === null ? null : (idx - 1 + total) % total));
   }, [total]);
+
+  // Measure only once the image has its actual dimensions. Interrupt cleanly on fast swipes.
+  useLayoutEffect(() => {
+    const image = photoRef.current;
+    if (!image || visibleIndex === null) return;
+    let cancel: (() => void) | undefined;
+    const play = () => {
+      cancel = movePhoto(image, photoButtonRefs.current[visibleIndex], zoomed ? motion.current : 'close');
+    };
+    if (image.complete) play();
+    else if (zoomed) image.addEventListener('load', play, { once: true });
+    return () => {
+      image.removeEventListener('load', play);
+      cancel?.();
+    };
+  }, [visibleIndex, zoomed]);
 
   // Move focus into the full-screen photo preview when opening it, and back to the photo card when closing it.
   useEffect(() => {
@@ -294,7 +315,10 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
                               photoButtonRefs.current[globalIndex] = el;
                             }}
                             type="button"
-                            onClick={() => setZoomIndex(globalIndex)}
+                            onClick={() => {
+                              motion.current = 'open';
+                              setZoomIndex(globalIndex);
+                            }}
                             className={`group relative block w-full overflow-hidden rounded-2xl bg-sand-soft cursor-zoom-in ${
                               isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
                             }`}
@@ -390,11 +414,11 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
             }}
           >
             <img
-              key={zoomedPhoto.src}
+              ref={photoRef}
               src={zoomedPhoto.src}
               alt={t.photos[zoomedPhoto.id]}
               draggable={false}
-              className="photo-frame max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
+              className="max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
             />
 
             <button
@@ -432,7 +456,10 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
                 <button
                   key={room}
                   type="button"
-                  onClick={() => setZoomIndex(first)}
+                  onClick={() => {
+                    motion.current = first > current ? 'next' : 'previous';
+                    setZoomIndex(first);
+                  }}
                   aria-pressed={active}
                   className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                     active

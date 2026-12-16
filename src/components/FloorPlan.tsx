@@ -115,7 +115,7 @@ const FloorPlan: React.FC<{ onOpenRoom: (room: RoomId) => void }> = ({ onOpenRoo
               className="view-enter absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </span>
-          <span className="block w-full p-5 sm:p-7">
+          <span key={room} className="view-enter block w-full p-5 sm:p-7">
             <span className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-serif text-xl font-medium sm:text-2xl">{t.rooms[room].title}</span>
               <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">

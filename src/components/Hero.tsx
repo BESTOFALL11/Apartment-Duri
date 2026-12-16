@@ -5,6 +5,18 @@ import { useI18n } from '../i18n/I18nProvider';
 import { HERO_IMAGE } from '../data';
 import { scrollToSection } from '../utils';
 
+// The two wings rotate around the same shoulder, mirrored in the bird's local coordinates.
+const Gull = ({ transform }: { transform: string }) => (
+  <g transform={transform}>
+    <path d="M-2 1 Q0 -2 2 1 L0 4Z" />
+    {[1, -1].map((side) => (
+      <g key={side} transform={`scale(${side} 1)`}>
+        <path className="gull-wing" d="M-1 1Q7 -8 14 -6Q19 -5 24 -2Q17 -4 13 -4Q8 -4 1 3Z" />
+      </g>
+    ))}
+  </g>
+);
+
 const Hero: React.FC = () => {
   const { t } = useI18n();
 
@@ -29,6 +41,12 @@ const Hero: React.FC = () => {
         />
       </picture>
 
+      <svg aria-hidden="true" className="hero-flight" viewBox="0 0 200 80" fill="currentColor">
+        <Gull transform="translate(34 24) rotate(-10) scale(.48)" />
+        <Gull transform="translate(92 54) rotate(7) scale(.68)" />
+        <Gull transform="translate(166 28) rotate(-5) scale(.94)" />
+      </svg>
+
       <div className="hero-poster relative flex min-h-svh flex-col justify-end text-center">
         <div className="hero-copy relative isolate flex flex-col items-center px-4">
           <p className="hero-place inline-flex max-w-full items-center justify-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[#F9D5A0] sm:gap-3 sm:text-xs sm:tracking-[0.2em]">
@@ -38,8 +56,8 @@ const Hero: React.FC = () => {
           </p>
 
           <h1 className="hero-title mt-3 max-w-[21ch] font-serif font-[540] leading-[1.08] tracking-[-0.02em] text-balance">
-            {t.hero.title}{' '}
-            <span className="mt-[0.16em] block text-[0.72em] font-[450] text-[#FBF4E8]">{t.hero.distance}</span>
+            <span className="hero-line block">{t.hero.title}</span>{' '}
+            <span className="hero-line mt-[0.16em] block text-[0.72em] font-[450] text-[#FBF4E8]">{t.hero.distance}</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 104 14"

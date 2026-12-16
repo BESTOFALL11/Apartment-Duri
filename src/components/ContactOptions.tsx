@@ -9,6 +9,22 @@ type ContactOptionsProps =
   | { range: DateRange; onClear: () => void }
   | { phoneOpen: boolean };
 
+const StayDivider = () => (
+  <div className="stay-divider" aria-hidden="true">
+    <svg width="106" height="34" viewBox="0 0 120 38" fill="none" strokeLinecap="round">
+      <g className="stay-boat" fill="currentColor">
+        <path d="M47 25h27l-5 5H52Z" />
+        <path d="M59 3v19H48Q56 14 59 3Z" />
+        <path d="M62 7q7 5 10 15H62Z" fill="var(--color-terracotta)" />
+      </g>
+      <g className="stay-wake" stroke="currentColor" strokeWidth="1.6">
+        <path pathLength="1" d="M3 31q7-4 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" />
+        <path pathLength="1" d="M31 35q7-4 14 0t14 0 14 0 14 0" opacity=".5" />
+      </g>
+    </svg>
+  </div>
+);
+
 /** Viber opens a chat by number but doesn't accept a prefilled message. */
 const CopyForViber: React.FC<{ message: string }> = ({ message }) => {
   const { t } = useI18n();
@@ -74,9 +90,10 @@ const ContactOptions: React.FC<ContactOptionsProps> = (props) => {
       inert={!expanded}
     >
       <div className="min-h-0 overflow-hidden">
-        <div ref={content} className={range ? 'pt-4' : 'max-w-sm py-3'}>
+        <div ref={content} className={range ? 'pt-2' : 'max-w-sm py-3'}>
           {dated && 'range' in props && (
-            <div className="mb-3 border-t border-sand-line pt-3">
+            <div className="mb-3">
+              <StayDivider />
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent">
                   <CalendarRange size={16} aria-hidden="true" />
