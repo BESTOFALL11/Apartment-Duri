@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { BOOKING_COM_URL, REVIEWS, SELECTED_REVIEW_AVERAGE } from '../data';
-import { capitalize } from '../utils';
+import { capitalize, scrollBehavior } from '../utils';
 import { Reveal, SectionHeading } from './ui';
 
 const Reviews: React.FC = () => {
@@ -34,6 +34,13 @@ const Reviews: React.FC = () => {
   /* Phones show the reviews as a swipeable row; the dots follow the card in view. */
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const showReview = (index: number) => {
+    const track = trackRef.current;
+    if (!track || track.scrollWidth <= track.clientWidth) return;
+    const first = track.children[0] as HTMLElement;
+    const card = track.children[index] as HTMLElement | undefined;
+    if (card) track.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: scrollBehavior() });
+  };
   const onTrackScroll = () => {
     const track = trackRef.current;
     const [first, second] = track ? Array.from(track.children as HTMLCollectionOf<HTMLElement>) : [];
@@ -44,7 +51,7 @@ const Reviews: React.FC = () => {
   };
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="bg-white py-16 md:py-26">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-surface py-16 md:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -59,7 +66,7 @@ const Reviews: React.FC = () => {
                 href={BOOKING_COM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-sand-line bg-sand py-2.5 pl-2.5 pr-4 shadow-soft transition-colors hover:border-aegean/40 sm:gap-4 sm:py-3 sm:pl-3 sm:pr-5"
+                className="group inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-sand-line bg-sand py-2.5 pl-2.5 pr-4 shadow-soft transition-colors hover:border-accent/40 sm:gap-4 sm:py-3 sm:pl-3 sm:pr-5"
               >
                 <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-aegean font-serif text-2xl font-semibold text-white tabular-nums">
                   {SELECTED_REVIEW_AVERAGE.toLocaleString(locale, {
@@ -74,7 +81,7 @@ const Reviews: React.FC = () => {
                 <ArrowUpRight
                   size={18}
                   aria-hidden="true"
-                  className="shrink-0 text-muted transition-colors group-hover:text-aegean"
+                  className="shrink-0 text-muted transition-colors group-hover:text-accent"
                 />
               </a>
             </Reveal>
@@ -84,6 +91,15 @@ const Reviews: React.FC = () => {
         <Reveal className="mt-8 md:mt-11">
           <div
             ref={trackRef}
+            role="group"
+            aria-labelledby="reviews-title"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                showReview(active + (event.key === 'ArrowRight' ? 1 : -1));
+              }
+            }}
             onScroll={onTrackScroll}
             className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:block md:columns-2 md:gap-6 md:overflow-visible md:px-0 lg:columns-3"
           >
@@ -93,7 +109,7 @@ const Reviews: React.FC = () => {
                 className="flex w-[85%] shrink-0 snap-start flex-col break-inside-avoid rounded-3xl border border-sand-line bg-sand p-6 sm:w-[58%] sm:p-7 md:mb-6 md:w-auto"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-aegean-mist px-2 text-sm font-bold text-aegean tabular-nums">
+                  <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-aegean-mist px-2 text-sm font-bold text-accent tabular-nums">
                     {formatters.score(review.rating)}
                   </span>
                   <span className="text-sm text-muted">{formatters.date(review.date)}</span>
@@ -109,14 +125,20 @@ const Reviews: React.FC = () => {
             ))}
           </div>
 
-          <div aria-hidden="true" className="mt-5 flex justify-center gap-1.5 md:hidden">
+          <div className="mt-2 flex justify-center md:hidden">
             {reviews.map((review, i) => (
-              <span
+              <button
+                type="button"
                 key={`${review.name}-${review.date}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === active ? 'w-5 bg-aegean' : 'w-1.5 bg-ink/15'
-                }`}
-              />
+                aria-label={`${review.name}, ${formatters.country(review.country)}`}
+                aria-current={i === active ? 'true' : undefined}
+                onClick={() => showReview(i)}
+                className="grid h-10 w-8 cursor-pointer place-items-center rounded-full"
+              >
+                <span className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-glide ${
+                  i === active ? 'w-6 bg-accent' : 'w-1.5 bg-muted/60'
+                }`} />
+              </button>
             ))}
           </div>
         </Reveal>
@@ -131,7 +153,7 @@ const Reviews: React.FC = () => {
             href={BOOKING_COM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-aegean transition-colors hover:text-aegean-bright"
+            className="inline-flex items-center gap-1.5 font-semibold text-accent transition-colors hover:text-accent-hover"
           >
             {t.reviews.readAll}
             <ArrowUpRight size={17} aria-hidden="true" />

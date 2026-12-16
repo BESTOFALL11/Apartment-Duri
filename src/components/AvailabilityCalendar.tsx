@@ -243,7 +243,7 @@ const AvailabilityCalendar: React.FC = () => {
   const canGoBack = view.year > todayDate.getFullYear() || view.month > todayDate.getMonth();
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-sand-line bg-white shadow-soft">
+    <div className="overflow-hidden rounded-[1.75rem] border border-sand-line bg-surface shadow-soft">
       {/* Header */}
       <div className="border-b border-sand-line px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-start justify-between gap-3">
@@ -262,7 +262,7 @@ const AvailabilityCalendar: React.FC = () => {
             disabled={refreshing}
             aria-label={t.calendar.refresh}
             title={t.calendar.refresh}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sand-line text-muted transition-colors hover:border-aegean/40 hover:text-aegean disabled:opacity-50 cursor-pointer"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sand-line text-muted transition-colors hover:border-accent/40 hover:text-accent disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw size={16} aria-hidden="true" className={refreshing ? 'animate-spin' : ''} />
           </button>
@@ -278,8 +278,8 @@ const AvailabilityCalendar: React.FC = () => {
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <p className="font-serif text-xl font-medium text-ink sm:text-2xl" aria-live="polite">
-            {monthTitle}
+          <p className="text-center font-serif text-xl font-medium text-ink sm:text-2xl" aria-live="polite">
+            <span key={monthTitle} className="view-enter block">{monthTitle}</span>
           </p>
           <button
             type="button"
@@ -306,7 +306,7 @@ const AvailabilityCalendar: React.FC = () => {
                   onClick={() => setView({ year: summerYear, month })}
                   aria-pressed={active}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                    active ? 'bg-aegean text-white' : 'bg-sand text-ink/75 hover:bg-aegean-mist hover:text-aegean'
+                    active ? 'bg-aegean text-white' : 'bg-sand text-ink/75 hover:bg-aegean-mist hover:text-accent'
                   }`}
                 >
                   {capitalize(shortMonth.format(new Date(summerYear, month, 1)), locale).replace('.', '')}
@@ -347,7 +347,7 @@ const AvailabilityCalendar: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div ref={days} className="grid grid-cols-7 gap-1 sm:gap-1.5">
+          <div key={`${view.year}-${view.month}`} ref={days} className="calendar-days view-enter grid grid-cols-7 gap-1 sm:gap-1.5">
             {cells.map((ymd, i) => {
               if (!ymd) return <div key={`empty-${i}`} />;
               const past = ymd < today;
@@ -361,7 +361,7 @@ const AvailabilityCalendar: React.FC = () => {
 
               let look: string;
               if (isStart || isEnd) look = 'bg-aegean font-bold text-white';
-              else if (inRange) look = 'bg-aegean-mist font-semibold text-aegean';
+              else if (inRange) look = 'bg-aegean-mist font-semibold text-accent';
               else if (past) look = 'text-muted/35';
               else if (!verified) look = 'bg-sand text-ink hover:bg-aegean-mist';
               else if (s === 'booked')
@@ -388,9 +388,9 @@ const AvailabilityCalendar: React.FC = () => {
                   aria-label={`${dayLabel.format(parseYMD(ymd))}: ${state}${role}`}
                   className={`relative h-11 rounded-xl text-sm tabular-nums transition-colors sm:text-[0.95rem] ${look} ${
                     disabled ? 'cursor-default' : 'cursor-pointer'
-                  } ${ymd === today && !isStart && !isEnd ? 'ring-2 ring-inset ring-aegean/60' : ''}`}
+                  } ${ymd === today && !isStart && !isEnd ? 'ring-2 ring-inset ring-accent/60' : ''}`}
                 >
-                  {Number(ymd.slice(8))}
+                  <span className={isStart || isEnd ? 'date-endpoint' : undefined}>{Number(ymd.slice(8))}</span>
                   {verified && s === 'request' && !past && !isStart && !isEnd && !inRange && (
                     <span
                       aria-hidden="true"
@@ -403,7 +403,7 @@ const AvailabilityCalendar: React.FC = () => {
           </div>
         )}
 
-        <div className={`flex items-center justify-between gap-2 text-sm font-medium text-aegean ${hint ? 'mt-3' : ''}`}>
+        <div className={`flex items-center justify-between gap-2 text-sm font-medium text-accent ${hint ? 'mt-3' : ''}`}>
           <p role="status">{hint && t.calendar.hints[hint]}</p>
           {choosingCheckout && (
             <button
@@ -437,7 +437,7 @@ const AvailabilityCalendar: React.FC = () => {
             {t.calendar.legend.request}
           </li>
           <li className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="text-muted/60 line-through">12</span>
+            <span aria-hidden="true" className="line-through">12</span>
             {t.calendar.legend.booked}
           </li>
           <li className="inline-flex items-center gap-2">

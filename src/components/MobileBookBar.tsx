@@ -46,7 +46,7 @@ const MobileBookBar: React.FC = () => {
   return (
     <div
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-sand-line bg-sand/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-[transform,visibility] duration-300 md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-sand-line bg-sand/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-[translate,visibility] duration-300 ease-glide md:hidden ${
         show ? 'visible translate-y-0' : 'invisible pointer-events-none translate-y-full'
       }`}
     >

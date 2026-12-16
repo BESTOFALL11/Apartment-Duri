@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useExitTransition } from '../utils';
 
 interface ModalProps {
   open: boolean;
@@ -21,10 +22,11 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   label,
   className = '',
-  backdropClassName = 'bg-ink',
+  backdropClassName = 'bg-night',
   children,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  const [overlayRef, visible] = useExitTransition(open ? true : null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -36,9 +38,11 @@ const Modal: React.FC<ModalProps> = ({
     root.style.overflow = 'hidden';
 
     const panel = panelRef.current;
-    const focusables = () =>
-      panel ? Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)) : [];
-    (focusables()[0] ?? panel)?.focus();
+    const focusables = () => panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE))
+          .filter((item) => !item.closest('[inert]') && item.getClientRects().length)
+      : [];
+    (focusables()[0] ?? panel)?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -64,14 +68,21 @@ const Modal: React.FC<ModalProps> = ({
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       root.style.overflow = previousOverflow;
-      returnFocusTo?.focus?.();
+      returnFocusTo?.focus?.({ preventScroll: true });
     };
   }, [open]);
 
-  if (!open || typeof document === 'undefined') return null;
+  if (!visible || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-[120] animate-fade-in">
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      inert={!open}
+      className="overlay-motion fixed inset-0 z-[120]"
+    >
       <div className={`absolute inset-0 ${backdropClassName}`} aria-hidden="true" />
       <div
         ref={panelRef}

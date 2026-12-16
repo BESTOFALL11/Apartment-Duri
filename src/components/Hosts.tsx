@@ -10,7 +10,7 @@ const Hosts: React.FC = () => {
     <section
       id="hosts"
       aria-labelledby="hosts-title"
-      className="relative overflow-hidden bg-aegean text-white"
+      className="relative overflow-hidden bg-hosts text-white"
     >
       <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-4 py-16 sm:px-6 md:py-26 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-6">

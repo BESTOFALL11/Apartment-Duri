@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import { scrollToSection } from '../utils';
+import { scrollBehavior, scrollToSection } from '../utils';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const DESKTOP_QUERY = '(min-width: 64rem)';
@@ -71,7 +70,7 @@ const Navbar: React.FC = () => {
       <div
         aria-hidden="true"
         onClick={() => setMenu(null)}
-        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-night/30 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
@@ -95,7 +94,7 @@ const Navbar: React.FC = () => {
             onClick={(e) => {
               e.preventDefault();
               setMenu(null);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: scrollBehavior() });
             }}
             className={`min-w-0 truncate font-serif text-[1.2rem] font-medium tracking-[-0.01em] transition-colors min-[360px]:text-[1.35rem] sm:text-2xl ${
               solid ? 'text-ink' : 'text-white'
@@ -133,7 +132,7 @@ const Navbar: React.FC = () => {
                 go('book');
               }}
               className={`ml-2 hidden rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors lg:block ${
-                solid ? 'bg-aegean text-white hover:bg-aegean-bright' : 'bg-white text-ink hover:bg-sand'
+                solid ? 'bg-aegean text-white hover:bg-aegean-bright' : 'bg-ivory text-night hover:bg-[#ffe1b8] dark:bg-[#f7d4a3]'
               }`}
             >
               {t.nav.book}
@@ -149,7 +148,7 @@ const Navbar: React.FC = () => {
                 solid ? 'text-ink hover:bg-sand-soft' : 'text-white hover:bg-white/15'
               }`}
             >
-              {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              <span className="menu-mark" aria-hidden="true"><span /></span>
             </button>
           </nav>
         </div>
@@ -158,7 +157,7 @@ const Navbar: React.FC = () => {
           id="mobile-menu"
           aria-label={t.nav.main}
           inert={!open}
-          className={`absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-sand-line bg-sand shadow-lift transition-[opacity,transform,visibility] duration-200 lg:hidden ${
+          className={`absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-sand-line bg-sand shadow-lift transition-[opacity,translate,visibility] duration-200 ease-glide lg:hidden ${
             open ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-2 opacity-0'
           }`}
         >

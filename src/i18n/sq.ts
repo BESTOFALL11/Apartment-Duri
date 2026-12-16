@@ -18,43 +18,47 @@ export const sq: Dictionary = {
     title: 'Një shtëpizë,',
     distance: '100 m nga plazhi',
     primary: 'Shiko datat',
-    secondary: 'Shiko apartamentin',
+    secondary: 'Zbulo apartamentin',
     imageAlt: 'Pefkohori nga lart: fshati, skela dhe plazhi i gjatë me rërë',
   },
   facts: {
     label: 'Të dhëna kryesore',
-    beach: { value: '100 m', label: 'nga plazhi' },
+    area: { value: '35 m²', label: 'Kati i parë' },
     guests: { value: 'Deri në 4 mysafirë', label: '2 të rritur + 2 fëmijë' },
     bedroom: { value: '1 dhomë gjumi', label: '+ divan krevat' },
     parking: { value: 'Parkim falas', label: 'para ndërtesës' },
   },
   apartment: {
     eyebrow: 'Apartamenti',
-    title: 'I ndritshëm, i pastër dhe pothuajse i ri',
-    lead: 'Apartament në katin e parë me hyrje private, dhomë ndenjieje dhe kuzhinë të hapur, dhomë gjumi të izoluar nga zhurma, banjo dhe ballkon të gjatë me hije.',
+    title: 'Mëngjes në ballkon',
+    lead: 'Nga salloni dilni në ballkon, ku ju pret një tavolinë për katër veta në hije. Në dhomën e gjumit ka një krevat dopio, ndërsa divani hapet për fëmijët.',
     showAll: (n: number) => `Shiko të ${n} fotot`,
-    includedTitle: 'Çfarë ka apartamenti',
+    includedTitle: 'Pajisjet dhe shërbimet',
+    photos: 'Fotot',
+    plan: 'Planimetria',
+    planNote: 'Skicë orientuese pa shkallë matëse',
+    chooseRoom: 'Zgjidhni një dhomë për të parë fotot.',
   },
   rooms: {
     living: {
-      title: 'Dhoma e ndenjies',
-      text: 'Sallon i ndritshëm me divan këndor që hapet në krevat për dy, Smart TV dhe dyer që dalin në ballkon.',
+      title: 'Salloni',
+      text: 'Divani këndor hapet në krevat për dy veta. Nga dyert e xhamit dilni drejt në ballkon.',
     },
     balcony: {
       title: 'Ballkoni',
-      text: 'Tarracë e gjatë me hije, tavolinë ngrënieje për katër, rrjeta kundër insekteve dhe supermarketi përballë rrugës.',
+      text: 'Nën tendë ka një tavolinë për katër veta. Supermarketin e keni përballë, matanë rrugës.',
     },
     kitchen: {
       title: 'Kuzhina',
-      text: 'Kuzhinë e plotë me furrë, pllakë qeramike, frigorifer me ngrirës, makinë kafeje me kapsula, ibrik elektrik dhe banak për 4 persona.',
+      text: 'Banaku ka katër vende. Në kuzhinë gjeni aparat kafeje, pianurë, furrë dhe frigorifer me ngrirës.',
     },
     bedroom: {
       title: 'Dhoma e gjumit',
-      text: 'Krevat dopio i rehatshëm, dollap në mur dhe dritare të izoluara që e mbajnë zhurmën e rrugës jashtë.',
+      text: 'Dhoma ka krevat dopio dhe dollap muri. Dritaret me izolim akustik zbusin zhurmën e rrugës.',
     },
     bath: {
-      title: 'Banjo',
-      text: 'Banjo e ndritshme me dush shiu, dritare, tharëse flokësh, peshqirë të pastër dhe produkte higjienike.',
+      title: 'Banja',
+      text: 'Pas plazhit ju pret një dush freskues. Peshqirët, produktet e higjienës dhe tharësen e flokëve i gjeni në banjë.',
     },
   },
   photos: {
@@ -94,10 +98,10 @@ export const sq: Dictionary = {
   },
   hosts: {
     eyebrow: 'Mikpritësit tuaj',
-    title: 'Një vend familjar, i kujdesur nga një familje',
+    title: 'Mirë se vini te familja jonë',
     body: [
-      'Apartment Duri e kemi në pronësi, e pastrojmë dhe e kujdesemi vetë. Gjithmonë ndajmë me kënaqësi plazhet dhe tavernat tona të preferuara.',
-      'Kur rezervoni drejtpërdrejt, flisni me ne që nga mesazhi i parë deri në largim.',
+      'E përgatisim vetë apartamentin për ju. Nga mesazhi i parë deri në ditën e largimit, flisni drejtpërdrejt me ne.',
+      'Na pyesni për plazhet e përshtatshme për fëmijë ose për tavernën tonë të preferuar.',
     ],
     quote: 'Mikpritësit janë një familje e mrekullueshme. Me ta u ndjemë të sigurt dhe si në shtëpi.',
     quoteBy: 'Kalina, Bullgari',
@@ -131,8 +135,8 @@ export const sq: Dictionary = {
   },
   book: {
     eyebrow: 'Rezervo drejtpërdrejt',
-    title: 'Zgjidhni datat',
-    lead: 'Na shkruani për të konfirmuar datat dhe çmimin. Pa tarifë rezervimi.',
+    title: 'Kur dëshironi të vini?',
+    lead: 'Zgjidhni datat e mbërritjes dhe të largimit. Na shkruani për çmimin dhe datat e lira. Pa tarifë rezervimi.',
   },
   calendar: {
     title: 'Disponueshmëria',
@@ -153,7 +157,7 @@ export const sq: Dictionary = {
     },
     requestNote: 'Datat e shënuara me “Na pyesni” i konfirmojmë me mesazh.',
     errorTitle: 'Nuk mund ta ngarkojmë kalendarin tani.',
-    errorText: 'Mund të zgjidhni datat dhe të na shkruani, ose të shikoni Booking.com.',
+    errorText: 'Mund të na i dërgoni datat me mesazh.',
     day: {
       free: 'e lirë',
       request: 'na pyesni',
@@ -194,7 +198,7 @@ export const sq: Dictionary = {
     counter: (i: number, n: number) => `${i} nga ${n}`,
   },
   footer: {
-    tagline: 'Një apartament i ndritshëm dhe i qetë, 100 metra nga plazhi në Pefkohori, Halkidiki.',
+    tagline: 'Keni pyetje? Na shkruani edhe nëse ende nuk i keni vendosur datat.',
     contact: 'Kontakt',
     languages: 'Gjuhët',
     rights: 'Të gjitha të drejtat e rezervuara.',

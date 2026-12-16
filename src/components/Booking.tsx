@@ -47,7 +47,7 @@ const Booking: React.FC = () => {
 
           {hasRates && (
             <Reveal delay={120} className="lg:col-start-1 lg:row-start-2 lg:self-start">
-              <div className="rounded-2xl border border-sand-line bg-white/80 p-5 shadow-soft lg:max-w-md">
+              <div className="rounded-2xl border border-sand-line bg-surface/80 p-5 shadow-soft lg:max-w-md">
                 <h3 className="text-sm font-bold text-ink">{t.contact.pricesTitle}</h3>
                 <ul className="mt-3 divide-y divide-sand-line/70 text-sm">
                   {RATES.map((rate) => (

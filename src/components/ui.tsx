@@ -1,5 +1,38 @@
 import React from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { useInView } from '../utils';
+
+interface SwitchOption<T> {
+  value: T;
+  label: string;
+  icon: LucideIcon;
+}
+
+/** A shared two-way view selector. The indicator slides independently of the labels. */
+export function ViewSwitch<T extends string>({ label, options, value, onChange, compact = false }: {
+  label: string;
+  options: [SwitchOption<T>, SwitchOption<T>];
+  value: T;
+  onChange: (value: T) => void;
+  compact?: boolean;
+}) {
+  return (
+    <div role="group" aria-label={label} className="view-switch" data-second={value === options[1].value}>
+      {options.map(({ value: id, label: text, icon: Icon }) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={value === id}
+          onClick={() => onChange(id)}
+          className={compact ? 'min-h-9 px-3 text-xs' : 'min-h-11 px-3 text-sm sm:px-5'}
+        >
+          <Icon aria-hidden="true" size={compact ? 14 : 17} className={compact ? 'hidden sm:block' : ''} />
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Delay in milliseconds, for gentle staggering. */
@@ -41,7 +74,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   <Reveal className={className}>
     <p
       className={`text-xs font-bold uppercase tracking-[0.16em] ${
-        tone === 'dark' ? 'text-sun' : 'text-aegean'
+        tone === 'dark' ? 'text-sun' : 'text-accent'
       }`}
     >
       {eyebrow}

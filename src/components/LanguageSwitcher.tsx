@@ -126,42 +126,42 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         />
       </button>
 
-      {shown && (
-        <ul
-          id={menuId}
-          aria-label={t.nav.language}
-          className="absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-6rem)] w-48 max-w-[calc(100vw-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-sand-line bg-white p-1.5 shadow-lift animate-fade-in"
-        >
-          {LANGS.map((l, index) => {
-            const active = l.code === lang;
-            return (
-              <li key={l.code}>
-                <a
-                  ref={(el) => {
-                    itemRefs.current[index] = el;
-                  }}
-                  href={pathForLang(l.code)}
-                  hrefLang={l.code}
-                  lang={l.code}
-                  aria-current={active ? 'true' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setLang(l.code);
-                    setOpen(false);
-                    buttonRef.current?.focus();
-                  }}
-                  className={`flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.95rem] transition-colors ${
-                    active ? 'bg-aegean-mist font-semibold text-aegean' : 'text-ink hover:bg-sand'
-                  }`}
-                >
-                  {l.name}
-                  {active && <Check size={16} aria-hidden="true" />}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ul
+        id={menuId}
+        inert={!shown}
+        hidden={disabled}
+        aria-label={t.nav.language}
+        className="language-list absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-6rem)] w-48 max-w-[calc(100vw-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-sand-line bg-surface p-1.5 shadow-lift"
+      >
+        {LANGS.map((l, index) => {
+          const active = l.code === lang;
+          return (
+            <li key={l.code}>
+              <a
+                ref={(el) => {
+                  itemRefs.current[index] = el;
+                }}
+                href={pathForLang(l.code)}
+                hrefLang={l.code}
+                lang={l.code}
+                aria-current={active ? 'true' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLang(l.code);
+                  setOpen(false);
+                  buttonRef.current?.focus();
+                }}
+                className={`flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.95rem] transition-colors ${
+                  active ? 'bg-aegean-mist font-semibold text-accent' : 'text-ink hover:bg-sand'
+                }`}
+              >
+                {l.name}
+                {active && <Check size={16} aria-hidden="true" />}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };

@@ -23,38 +23,42 @@ export const de: Dictionary = {
   },
   facts: {
     label: 'Auf einen Blick',
-    beach: { value: '100 m', label: 'zum Strand' },
+    area: { value: '35 m²', label: '1. Stock' },
     guests: { value: 'Bis zu 4 Gäste', label: '2 Erwachsene + 2 Kinder' },
     bedroom: { value: '1 Schlafzimmer', label: '+ Schlafsofa' },
     parking: { value: 'Kostenlos parken', label: 'direkt vor der Tür' },
   },
   apartment: {
     eyebrow: 'Die Wohnung',
-    title: 'Hell, sauber und fast neu',
-    lead: 'Wohnung im 1. Stock mit eigenem Eingang: offener Wohn- und Küchenbereich, ruhiges Schlafzimmer, Bad und langer, schattiger Balkon.',
+    title: 'Frühstück auf dem Balkon',
+    lead: 'Vom Wohnzimmer geht es direkt zum schattigen Tisch für vier. Im Schlafzimmer steht ein Doppelbett, im Wohnzimmer ein Schlafsofa für die Kinder.',
     showAll: (n: number) => `Alle ${n} Fotos ansehen`,
-    includedTitle: 'Das finden Sie in der Wohnung',
+    includedTitle: 'Ausstattung',
+    photos: 'Fotos',
+    plan: 'Grundriss',
+    planNote: 'Skizze, nicht maßstabsgetreu',
+    chooseRoom: 'Wählen Sie einen Raum, um die Fotos zu sehen.',
   },
   rooms: {
     living: {
       title: 'Wohnzimmer',
-      text: 'Helles Wohnzimmer mit großem Schlafsofa für zwei, Smart-TV und direktem Zugang zum Balkon.',
+      text: 'Das Ecksofa lässt sich zum Bett für zwei ausziehen. Durch die Glastür geht es direkt auf den Balkon.',
     },
     balcony: {
       title: 'Balkon',
-      text: 'Langer, beschatteter Balkon mit Tisch für vier, Insektenschutz und Supermarkt direkt gegenüber.',
+      text: 'Unter der Markise ist Platz für vier am Tisch. Der Supermarkt liegt gleich gegenüber.',
     },
     kitchen: {
       title: 'Küche',
-      text: 'Voll ausgestattete Küche mit Backofen, Ceranfeld, Kühl-Gefrierkombi, Kaffeemaschine, Wasserkocher und 4er-Essbar.',
+      text: 'Am Küchentresen sitzen vier. Zum Kochen gibt es ein Ceranfeld, einen Backofen, eine Kühl-Gefrierkombination und eine Kaffeemaschine.',
     },
     bedroom: {
       title: 'Schlafzimmer',
-      text: 'Bequemes Doppelbett, Einbauschrank und schallisolierte Fenster, die den Straßenlärm draußen halten.',
+      text: 'Ein Doppelbett und ein Einbauschrank stehen im Schlafzimmer. Schallschutzfenster dämpfen den Straßenlärm.',
     },
     bath: {
       title: 'Bad',
-      text: 'Hell und schlicht, mit Regendusche, Fenster, Föhn, frischen Handtüchern und Pflegeprodukten.',
+      text: 'Nach dem Strand geht es unter die Regendusche. Handtücher, Pflegeprodukte und Föhn liegen bereit.',
     },
   },
   photos: {
@@ -94,10 +98,10 @@ export const de: Dictionary = {
   },
   hosts: {
     eyebrow: 'Ihre Gastgeber',
-    title: 'Ein Familienort, von einer Familie betreut',
+    title: 'Willkommen bei unserer Familie',
     body: [
-      'Wir pflegen die Wohnung selbst und teilen gern unsere liebsten Strände und Tavernen vor Ort.',
-      'Bei Direktbuchung sprechen Sie von der ersten Nachricht bis zur Abreise direkt mit uns.',
+      'Wir bereiten die Wohnung selbst für Sie vor. Von der ersten Nachricht bis zur Abreise haben Sie direkt mit uns Kontakt.',
+      'Fragen Sie uns gern nach Stränden für Kinder oder unserer Lieblingstaverne.',
     ],
     quote: 'Die Gastgeber sind eine liebe Familie. Bei ihnen haben wir uns sicher und wie zu Hause gefühlt.',
     quoteBy: 'Kalina, Bulgarien',
@@ -131,8 +135,8 @@ export const de: Dictionary = {
   },
   book: {
     eyebrow: 'Direkt buchen',
-    title: 'Reisezeit wählen',
-    lead: 'Schreiben Sie uns für Verfügbarkeit und Preis. Keine Buchungsgebühren.',
+    title: 'Wann möchten Sie kommen?',
+    lead: 'Wählen Sie An- und Abreise und fragen Sie uns nach Preis und Verfügbarkeit. Ohne Buchungsgebühren.',
   },
   calendar: {
     title: 'Verfügbarkeit',
@@ -153,7 +157,7 @@ export const de: Dictionary = {
     },
     requestNote: 'Tage mit „Auf Anfrage“ bestätigen wir per Nachricht.',
     errorTitle: 'Der Kalender lässt sich gerade nicht laden.',
-    errorText: 'Sie können trotzdem Termine wählen und uns schreiben oder auf Booking.com nachsehen.',
+    errorText: 'Sie können uns Ihre Reisedaten trotzdem schicken.',
     day: {
       free: 'frei',
       request: 'auf Anfrage',
@@ -194,7 +198,7 @@ export const de: Dictionary = {
     counter: (i: number, n: number) => `${i} von ${n}`,
   },
   footer: {
-    tagline: 'Eine helle, ruhige Ferienwohnung 100 Meter vom Strand in Pefkochori, Chalkidiki.',
+    tagline: 'Noch Fragen? Schreiben Sie uns gern, auch wenn Ihre Reisedaten noch offen sind.',
     contact: 'Kontakt',
     languages: 'Sprachen',
     rights: 'Alle Rechte vorbehalten.',

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
+import { scrollBehavior } from '../utils';
 import { LANGS, pathForLang } from '../i18n/languages';
 import { BOOKING_COM_URL, EMAIL_ADDRESS, GOOGLE_MAPS_URL, PHONE_NUMBER } from '../data';
 import ContactOptions from './ContactOptions';
@@ -10,7 +11,7 @@ const Footer: React.FC = () => {
   const [phoneOpen, setPhoneOpen] = useState(false);
 
   return (
-    <footer className="bg-ink pb-10 text-white/75 md:pb-16">
+    <footer className="bg-night pb-10 text-white/75 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -83,7 +84,7 @@ const Footer: React.FC = () => {
                     onClick={(e) => {
                       e.preventDefault();
                       setLang(l.code);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      window.scrollTo({ top: 0, behavior: scrollBehavior() });
                     }}
                     className={`transition-colors hover:text-white ${l.code === lang ? 'font-semibold text-white' : ''}`}
                   >

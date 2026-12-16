@@ -22,38 +22,42 @@ export const en = {
   },
   facts: {
     label: 'Key facts',
-    beach: { value: '100 m', label: 'to the beach' },
+    area: { value: '35 m²', label: 'First floor' },
     guests: { value: 'Up to 4 guests', label: '2 adults + 2 children' },
     bedroom: { value: '1 bedroom', label: '+ sofa bed' },
     parking: { value: 'Free parking', label: 'right outside' },
   },
   apartment: {
     eyebrow: 'The apartment',
-    title: 'Bright, clean and nearly new',
-    lead: 'First-floor apartment with a private entrance, open living room and kitchen, soundproof bedroom, bathroom, and long shaded balcony.',
+    title: 'Breakfast on the balcony',
+    lead: 'Take your coffee out to the shaded table for four. The bedroom has a double bed, and the sofa opens up for the kids.',
     showAll: (n: number) => `Show all ${n} photos`,
-    includedTitle: "What's in the apartment",
+    includedTitle: 'Amenities',
+    photos: 'Photos',
+    plan: 'Floor plan',
+    planNote: 'Illustrative layout, not to scale',
+    chooseRoom: 'Choose a room to see inside.',
   },
   rooms: {
     living: {
       title: 'Living room',
-      text: 'Bright lounge with an L-shaped sofa bed for two, a Smart TV, and doors out to the balcony.',
+      text: 'The corner sofa folds out for two. The balcony is just through the glass doors.',
     },
     balcony: {
       title: 'Balcony',
-      text: "Long shaded terrace with a dining table for four, insect screens, and the supermarket right across the street.",
+      text: 'Pull up a chair under the awning. There’s room for four, and the supermarket is just across the street.',
     },
     kitchen: {
       title: 'Kitchen',
-      text: 'Full kitchen with oven, ceramic hob, fridge-freezer, capsule coffee machine, kettle, and 4-seat bar.',
+      text: 'Coffee at the counter or dinner for four? There’s a coffee machine, a hob, an oven and a fridge-freezer.',
     },
     bedroom: {
       title: 'Bedroom',
-      text: 'Comfortable double bed, built-in wardrobe, and soundproof windows that keep street noise outside.',
+      text: 'A double bed and a built-in wardrobe, with soundproof windows to soften the street noise.',
     },
     bath: {
       title: 'Bathroom',
-      text: 'Bright bathroom with rain shower, window, hairdryer, fresh towels, and toiletries.',
+      text: 'Rinse off after the beach under the rain shower. We provide towels, toiletries and a hairdryer.',
     },
   },
   photos: {
@@ -93,10 +97,10 @@ export const en = {
   },
   hosts: {
     eyebrow: 'Your hosts',
-    title: 'A family place, looked after by a family',
+    title: 'A welcome from our family',
     body: [
-      'We own, clean, and look after Apartment Duri ourselves, and we are always happy to share our favorite beaches and tavernas.',
-      'Book direct and you talk straight to us from your first message to check-out.',
+      'We get the apartment ready for you ourselves. When you write to us, you’re talking to the same people who look after your stay.',
+      'Ask us where to swim with the kids or which taverna we’d pick for dinner.',
     ],
     quote: 'The hosts are a lovely family. They made us feel safe and at home.',
     quoteBy: 'Kalina, Bulgaria',
@@ -130,8 +134,8 @@ export const en = {
   },
   book: {
     eyebrow: 'Book direct',
-    title: 'Choose your dates',
-    lead: 'Message us to confirm availability and price. No booking fees.',
+    title: 'When would you like to stay?',
+    lead: 'Choose your dates and message us. We’ll confirm availability and the total price, with no booking fees.',
   },
   calendar: {
     title: 'Availability',
@@ -152,7 +156,7 @@ export const en = {
     },
     requestNote: 'We’ll confirm dates marked “Ask us” by message.',
     errorTitle: "We can't load the calendar right now.",
-    errorText: 'You can still choose dates and message us, or check Booking.com.',
+    errorText: 'You can still send us your dates.',
     day: {
       free: 'free',
       request: 'ask us',
@@ -193,7 +197,7 @@ export const en = {
     counter: (i: number, n: number) => `${i} of ${n}`,
   },
   footer: {
-    tagline: 'A bright, quiet apartment 100 metres from the beach in Pefkochori, Halkidiki.',
+    tagline: 'Questions before you book? Send us a message, even if you haven’t picked your dates.',
     contact: 'Contact',
     languages: 'Languages',
     rights: 'All rights reserved.',

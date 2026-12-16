@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./hero.css";
 
 /* Sunny, whitewashed, Aegean blue — with a little terracotta warmth. */
 @theme {
@@ -8,15 +9,20 @@
   --color-sand: #FBF8F3;
   --color-sand-soft: #F4EEE4;
   --color-sand-line: #E8DFD2;
+  --color-surface: #fff;
+  --color-night: #16222C;
+  --color-ivory: #FFF9EE;
 
   --color-ink: #16222C;
   --color-muted: #5A6670;
 
   --color-aegean: #0B4F6C;
-  --color-aegean-deep: #083B51;
   --color-aegean-bright: #0F6A8B;
   --color-aegean-mist: #E6F1F5;
   --color-lagoon: #082F3B;
+  --color-accent: #0B4F6C;
+  --color-accent-hover: #0F6A8B;
+  --color-hosts: #0B4F6C;
 
   --color-terracotta: #A3502A;
   --color-terracotta-soft: #F6E7DC;
@@ -30,23 +36,12 @@
 
   --shadow-soft: 0 1px 2px rgba(22, 34, 44, 0.04), 0 10px 30px -14px rgba(22, 34, 44, 0.14);
   --shadow-lift: 0 30px 70px -30px rgba(22, 34, 44, 0.35);
-
-  --animate-fade-in: fade-in 0.35s ease-out both;
-  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
+  --ease-glide: cubic-bezier(0.2, 0.75, 0.22, 1);
 }
 
 @layer base {
   html {
+    color-scheme: light dark;
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
     scrollbar-gutter: stable;
@@ -79,41 +74,174 @@
 
   /* A white + blue double ring reads on light and dark backgrounds alike. */
   :focus-visible {
-    outline: 3px solid var(--color-aegean-bright);
+    outline: 3px solid var(--color-accent-hover);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px #fff;
   }
 }
 
-/* Keep the sunlit sky and village bright above while grounding the lettering over the lagoon below. */
-.hero-shade {
-  background:
-    linear-gradient(to bottom, rgba(6, 24, 42, 0.5) 0%, transparent 18%),
-    linear-gradient(
-      to top,
-      var(--color-lagoon) 0%,
-      rgba(7, 38, 50, 0.94) 30%,
-      rgba(6, 30, 42, 0.8) 48%,
-      rgba(6, 26, 38, 0.24) 64%,
-      transparent 80%
-    );
+/* Keep photo overlays and white-on-blue controls independent of the reading surfaces. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-sand: #0B1E26;
+    --color-sand-soft: #102932;
+    --color-sand-line: #314851;
+    --color-surface: #16313B;
+    --color-ink: #F6F2E9;
+    --color-muted: #B5C8CD;
+    --color-night: #06161D;
+    --color-lagoon: #092631;
+    --color-hosts: #0A3444;
+    --color-aegean: #116580;
+    --color-aegean-bright: #15718C;
+    --color-aegean-mist: #204654;
+    --color-accent: #93DBEA;
+    --color-accent-hover: #D2F4FA;
+    --color-terracotta: #F9BD90;
+    --color-terracotta-soft: #50352B;
+    --color-olive: #8EE0B7;
+    --shadow-soft: 0 8px 24px -10px #010F1799;
+    --shadow-lift: 0 18px 38px -16px #010A12BF;
+  }
+
+  #location iframe { filter: brightness(0.78) saturate(0.85); }
+}
+
+.menu-mark, .menu-mark::before, .menu-mark::after, .menu-mark span {
+  display: block;
+  width: 1.2rem;
+}
+
+.menu-mark { position: relative; }
+
+.menu-mark::before, .menu-mark::after, .menu-mark span {
+  content: "";
+  position: absolute;
+  top: -1px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 280ms var(--ease-glide), opacity 160ms;
+}
+
+.menu-mark::before { transform: translateY(-6px); }
+.menu-mark::after { transform: translateY(6px); }
+[aria-expanded="true"] .menu-mark::before { transform: rotate(45deg); }
+[aria-expanded="true"] .menu-mark span { transform: scaleX(0); opacity: 0; }
+[aria-expanded="true"] .menu-mark::after { transform: rotate(-45deg); }
+
+.language-list {
+  transform-origin: top right;
+  transition: transform 240ms var(--ease-glide), opacity 180ms;
+}
+
+.language-list[inert] {
+  transform: translateY(-5px) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 180ms var(--ease-glide), opacity 160ms, visibility 180ms;
+}
+
+.view-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--color-sand-line);
+  border-radius: 2rem;
+  background: var(--color-surface);
+}
+
+.view-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: inherit;
+  background: var(--color-aegean);
+  transition: transform 340ms var(--ease-glide);
+}
+
+.view-switch[data-second="true"]::before { transform: translateX(100%); }
+
+.view-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.view-switch button svg { flex-shrink: 0; }
+.view-switch button[aria-pressed="false"]:hover { color: var(--color-accent); }
+.view-switch button[aria-pressed="true"] { color: white; }
+
+/* Keep the image large when a phone is turned sideways. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .zoom-toolbar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    padding: calc(0.4rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
+    background: linear-gradient(#04111ecc, transparent);
+    text-shadow: 0 1px 3px #04111e;
+    pointer-events: none;
+  }
+  .zoom-toolbar button { pointer-events: auto; background: #06151fbf; }
+  .zoom-stage { padding: 0 max(3.25rem, env(safe-area-inset-right)) 0 max(3.25rem, env(safe-area-inset-left)); }
+  .zoom-caption { display: none; }
+  .zoom-rooms { padding-block: 0.375rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-wave path {
-    stroke-dasharray: 1;
-    animation: trace-wave 850ms ease-in-out 380ms backwards;
+  .view-enter { animation: change-view 360ms var(--ease-glide) backwards; }
+  @keyframes change-view {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
   }
 
-  .hero-wave path + path {
-    animation-delay: 640ms;
-    animation-duration: 650ms;
+  .overlay-motion {
+    transition: opacity 240ms var(--ease-glide);
+  }
+  .overlay-motion[inert] { opacity: 0; transition-duration: 180ms; }
+  @starting-style {
+    .overlay-motion { opacity: 0; }
   }
 
-  @keyframes trace-wave {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
+  .photo-frame { animation: focus-photo 380ms var(--ease-glide) backwards; }
+  @keyframes focus-photo {
+    from { opacity: 0.4; transform: scale(0.965); }
+    to { opacity: 1; transform: none; }
   }
+
+  .calendar-days { animation-duration: 240ms; }
+  .date-endpoint { display: inline-block; animation: pick-day 260ms var(--ease-glide); }
+  @keyframes pick-day {
+    from { transform: scale(0.85); }
+    55% { transform: scale(1.14); }
+  }
+
+  :is(button, a).transition-colors, .view-switch button, .contact-links a {
+    transition-property: color, background-color, border-color, scale;
+    transition-timing-function: var(--ease-glide);
+  }
+  button.transition-colors:enabled:active, a.transition-colors:active,
+  .view-switch button:active, .contact-links a:active {
+    scale: 0.965;
+    transition-duration: 100ms;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lucide-arrow-up-right { transition: transform 220ms var(--ease-glide); }
+  :is(a, button):hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
 }
 
 /* Reserve only the height needed by each language, including wrapped dates. */
@@ -144,7 +272,7 @@
   color: white;
   font-size: clamp(0.78rem, 4.2cqi, 0.95rem);
   font-weight: 650;
-  transition: background-color 160ms ease;
+  transition: background-color 160ms ease, scale 200ms var(--ease-glide);
 }
 
 .contact-links svg {
@@ -161,7 +289,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .contact-options[data-expanded="true"] .contact-links a {
-    animation: rise 380ms cubic-bezier(0.16, 1, 0.3, 1) 90ms backwards;
+    animation: change-view 380ms var(--ease-glide) 90ms backwards;
   }
 
   .contact-options[data-expanded="true"] .contact-links a:nth-child(2) {
@@ -205,6 +333,10 @@
     transform: none;
     transition: none;
   }
+
+  .hero-action:is(:hover, :active), .hero-action:is(:hover, :active) svg,
+  .plan-drawing button:is(:hover, :active) span { transform: none; }
+  .group:hover img { scale: 1; }
 
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

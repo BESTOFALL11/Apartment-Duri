@@ -25,38 +25,42 @@ export const ro: Dictionary = {
   },
   facts: {
     label: 'Pe scurt',
-    beach: { value: '100 m', label: 'până la plajă' },
+    area: { value: '35 m²', label: 'Etajul 1' },
     guests: { value: 'Până la 4 persoane', label: '2 adulți + 2 copii' },
     bedroom: { value: '1 dormitor', label: '+ canapea extensibilă' },
     parking: { value: 'Parcare gratuită', label: 'în fața clădirii' },
   },
   apartment: {
     eyebrow: 'Apartamentul',
-    title: 'Luminos, curat și aproape nou',
-    lead: 'Apartament la etajul 1 cu intrare separată: living cu bucătărie, dormitor fonoizolat, baie și terasă lungă umbrită.',
+    title: 'Mic dejun pe balcon',
+    lead: 'Din living ieșiți pe balcon, unde aveți o masă la umbră pentru patru persoane. Dormitorul are un pat dublu, iar canapeaua se extinde pentru copii.',
     showAll: (n: number) => `Vezi toate fotografiile (${n})`,
-    includedTitle: 'Ce găsiți în apartament',
+    includedTitle: 'Dotări',
+    photos: 'Fotografii',
+    plan: 'Planul locuinței',
+    planNote: 'Schiță orientativă, fără scară',
+    chooseRoom: 'Alegeți o cameră pentru a vedea fotografiile.',
   },
   rooms: {
     living: {
       title: 'Living',
-      text: 'Living luminos cu canapea de colț extensibilă pentru două persoane, Smart TV și ieșire directă pe terasă.',
+      text: 'Colțarul se transformă într-un pat pentru două persoane. Din living ieșiți direct pe balcon.',
     },
     balcony: {
-      title: 'Terasă',
-      text: 'Terasă lungă cu copertină, masă pentru patru, plase de insecte și supermarketul chiar vizavi.',
+      title: 'Balcon',
+      text: 'La masa de sub copertină sunt patru locuri. Supermarketul este chiar peste drum.',
     },
     kitchen: {
       title: 'Bucătărie',
-      text: 'Bucătărie completă cu cuptor, plită vitroceramică, frigider cu congelator, espressor, fierbător și bar pentru patru.',
+      text: 'La bar sunt patru locuri. Aveți la dispoziție un espressor, o plită, un cuptor și un frigider cu congelator.',
     },
     bedroom: {
       title: 'Dormitor',
-      text: 'Pat dublu confortabil, dulap încastrat și ferestre fonoizolante care țin zgomotul afară.',
+      text: 'Dormitorul are un pat dublu și un dulap încastrat. Ferestrele izolate fonic atenuează zgomotul străzii.',
     },
     bath: {
       title: 'Baie',
-      text: 'Luminoasă și simplă, cu duș tip ploaie, fereastră, uscător de păr, prosoape curate și articole de toaletă.',
+      text: 'După plajă, vă puteți răcori sub dușul cu efect de ploaie. Vă oferim prosoape, articole de toaletă și un uscător de păr.',
     },
   },
   photos: {
@@ -96,10 +100,10 @@ export const ro: Dictionary = {
   },
   hosts: {
     eyebrow: 'Gazdele dumneavoastră',
-    title: 'Un loc de familie, îngrijit de o familie',
+    title: 'Bun venit din partea familiei noastre',
     body: [
-      'Avem grijă singuri de apartament și vă recomandăm cu drag plajele și tavernele noastre preferate.',
-      'Când rezervați direct, vorbiți direct cu noi de la primul mesaj până la plecare.',
+      'Pregătim personal apartamentul pentru dumneavoastră. De la primul mesaj până la plecare, vorbiți direct cu noi.',
+      'Întrebați-ne ce plajă vă recomandăm pentru copii sau unde mergem noi la cină.',
     ],
     quote: 'Gazdele sunt o familie minunată. Ne-au făcut să ne simțim în siguranță și ca acasă.',
     quoteBy: 'Kalina, Bulgaria',
@@ -133,8 +137,8 @@ export const ro: Dictionary = {
   },
   book: {
     eyebrow: 'Rezervare directă',
-    title: 'Alegeți datele',
-    lead: 'Scrieți-ne pentru a confirma disponibilitatea și prețul. Fără comision.',
+    title: 'Când doriți să veniți?',
+    lead: 'Alegeți data sosirii și data plecării, apoi scrieți-ne pentru preț și disponibilitate. Fără comision de rezervare.',
   },
   calendar: {
     title: 'Disponibilitate',
@@ -155,7 +159,7 @@ export const ro: Dictionary = {
     },
     requestNote: 'Confirmăm prin mesaj datele marcate „Întrebați-ne”.',
     errorTitle: 'Momentan nu putem încărca calendarul.',
-    errorText: 'Puteți totuși să alegeți datele și să ne scrieți sau să verificați pe Booking.com.',
+    errorText: 'Ne puteți trimite datele prin mesaj.',
     day: {
       free: 'liber',
       request: 'întrebați-ne',
@@ -206,7 +210,7 @@ export const ro: Dictionary = {
     counter: (i: number, n: number) => `${i} din ${n}`,
   },
   footer: {
-    tagline: 'Un apartament luminos și liniștit, la 100 de metri de plajă, în Pefkochori, Halkidiki.',
+    tagline: 'Aveți întrebări? Ne puteți scrie chiar dacă nu ați ales încă perioada sejurului.',
     contact: 'Contact',
     languages: 'Limbi',
     rights: 'Toate drepturile rezervate.',

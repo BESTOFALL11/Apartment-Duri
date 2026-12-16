@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CalendarRange, Check, Copy, Mail, MessageCircle, Phone } from 'lucide-react';
 import { EMAIL_ADDRESS, PHONE_DIGITS } from '../data';
 import { useI18n } from '../i18n/I18nProvider';
-import { copyText, formatDate } from '../utils';
+import { copyText, formatDate, scrollBehavior } from '../utils';
 import type { DateRange } from './AvailabilityCalendar';
 
 type ContactOptionsProps =
@@ -25,7 +25,7 @@ const CopyForViber: React.FC<{ message: string }> = ({ message }) => {
       <button
         type="button"
         onClick={async () => setResult((await copyText(message)) ? 'copied' : 'manual')}
-        className="mx-auto mt-1 flex min-h-10 cursor-pointer items-center justify-center gap-1.5 text-xs font-semibold text-aegean hover:underline sm:text-sm"
+        className="mx-auto mt-1 flex min-h-10 cursor-pointer items-center justify-center gap-1.5 text-xs font-semibold text-accent hover:underline sm:text-sm"
       >
         {result === 'copied' ? <Check size={15} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
         <span aria-live="polite">{result === 'copied' ? t.contact.copied : t.contact.copy}</span>
@@ -61,7 +61,7 @@ const ContactOptions: React.FC<ContactOptionsProps> = (props) => {
     if (bottom > window.innerHeight) {
       window.scrollBy({
         top: Math.ceil(bottom - window.innerHeight),
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: scrollBehavior(),
       });
     }
   }, [expanded, range]);
@@ -78,7 +78,7 @@ const ContactOptions: React.FC<ContactOptionsProps> = (props) => {
           {dated && 'range' in props && (
             <div className="mb-3 border-t border-sand-line pt-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-aegean">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent">
                   <CalendarRange size={16} aria-hidden="true" />
                   {t.contact.yourDates}
                 </span>
@@ -92,7 +92,7 @@ const ContactOptions: React.FC<ContactOptionsProps> = (props) => {
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-ink" role="status">
                 <span className="text-[0.95rem] tabular-nums sm:text-base">{dated.start} → {dated.end}</span>
-                <span className="rounded-full bg-aegean-mist px-2 py-1 text-xs text-aegean">{dated.nights}</span>
+                <span className="rounded-full bg-aegean-mist px-2 py-1 text-xs text-accent">{dated.nights}</span>
               </div>
               {props.range.hasRequestNights && (
                 <p className="mt-1.5 text-[0.82rem] text-terracotta">{t.contact.requestNote}</p>

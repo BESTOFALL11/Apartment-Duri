@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { ArrowLeft, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { PHOTOS, ROOM_ORDER, type RoomId } from '../data';
+import { scrollBehavior, useExitTransition } from '../utils';
 import Modal from './Modal';
 
 interface LightboxProps {
@@ -26,7 +27,8 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
 
   const total = PHOTOS.length;
   const zoomed = zoomIndex !== null;
-  const current = zoomIndex ?? 0;
+  const [zoomRef, visibleIndex] = useExitTransition(zoomIndex);
+  const current = visibleIndex ?? 0;
   const zoomedPhoto = PHOTOS[current];
 
   const groupedRooms = useMemo(
@@ -71,7 +73,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
     tabRefs.current[activeRoom]?.scrollIntoView({
       inline: 'nearest',
       block: 'nearest',
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   }, [activeRoom, open, zoomed]);
 
@@ -84,7 +86,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
     const targetTop = target.getBoundingClientRect().top;
     container.scrollTo({
       top: Math.max(0, container.scrollTop + (targetTop - containerTop) - 24),
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   }, []);
 
@@ -200,7 +202,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
               active
                 ? 'bg-aegean text-white shadow-sm'
-                : 'border border-sand-line bg-white/90 text-ink/80 hover:border-aegean/40 hover:text-ink'
+                : 'border border-sand-line bg-surface/90 text-ink/80 hover:border-accent/40 hover:text-ink'
             }`}
           >
             {t.rooms[room].title}
@@ -237,7 +239,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
               type="button"
               onClick={onClose}
               aria-label={t.lightbox.close}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sand-line bg-white text-ink transition-colors hover:bg-sand-soft cursor-pointer"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sand-line bg-surface text-ink transition-colors hover:bg-sand-soft cursor-pointer"
             >
               <X size={20} aria-hidden="true" />
             </button>
@@ -269,7 +271,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
               >
                 <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start">
-                    <p className="text-sm font-semibold text-aegean">{t.photosCount(items.length)}</p>
+                    <p className="text-sm font-semibold text-accent">{t.photosCount(items.length)}</p>
                     <h2
                       id={`gallery-room-${room}`}
                       className="mt-2 font-serif text-2xl font-medium tracking-[-0.015em] text-ink sm:text-3xl"
@@ -312,7 +314,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
                             />
                             <span
                               aria-hidden="true"
-                              className="pointer-events-none absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-ink/55 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
+                              className="pointer-events-none absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-night/55 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
                             >
                               <Maximize2 size={15} />
                             </span>
@@ -332,9 +334,13 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
       </div>
 
       {/* Full-screen single-photo zoom overlay */}
-      {zoomed && (
-        <div className="fixed inset-0 z-30 flex flex-col bg-ink text-white animate-fade-in pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-          <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
+      {visibleIndex !== null && (
+        <div
+          ref={zoomRef}
+          inert={!zoomed}
+          className="overlay-motion photo-zoom fixed inset-0 z-30 flex flex-col bg-night text-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+        >
+          <div className="zoom-toolbar flex items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 ref={backButtonRef}
@@ -364,7 +370,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
           </div>
 
           <div
-            className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-4 sm:px-20"
+            className="zoom-stage relative flex min-h-0 flex-1 items-center justify-center px-3 py-4 sm:px-20"
             onClick={(e) => {
               if (e.target === e.currentTarget) closeZoom();
             }}
@@ -388,7 +394,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
               src={zoomedPhoto.src}
               alt={t.photos[zoomedPhoto.id]}
               draggable={false}
-              className="max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl animate-fade-in"
+              className="photo-frame max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
             />
 
             <button
@@ -409,7 +415,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
             </button>
           </div>
 
-          <div className="px-6 text-center">
+          <div key={zoomedPhoto.id} className="zoom-caption view-enter px-6 text-center">
             <p aria-hidden="true" className="text-sm font-medium text-white/95">
               {t.photos[zoomedPhoto.id]}
             </p>
@@ -418,7 +424,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
             </p>
           </div>
 
-          <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-4 sm:justify-center sm:px-6">
+          <div className="zoom-rooms no-scrollbar flex justify-center-safe gap-2 overflow-x-auto px-4 py-4 sm:px-6">
             {ROOM_ORDER.map((room) => {
               const first = PHOTOS.findIndex((p) => p.room === room);
               const active = zoomedPhoto.room === room;
@@ -430,7 +436,7 @@ const Lightbox: React.FC<LightboxProps> = ({ initialRoom, onClose }) => {
                   aria-pressed={active}
                   className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white text-ink'
+                      ? 'bg-ivory text-night'
                       : 'bg-white/10 text-white/85 hover:bg-white/20'
                   }`}
                 >

@@ -25,38 +25,42 @@ export const sr: Dictionary = {
   },
   facts: {
     label: 'Osnovne informacije',
-    beach: { value: '100 m', label: 'do plaže' },
+    area: { value: '35 m²', label: 'Prvi sprat' },
     guests: { value: 'Do 4 osobe', label: '2 odrasla + 2 deteta' },
     bedroom: { value: '1 spavaća soba', label: '+ kauč na razvlačenje' },
     parking: { value: 'Besplatan parking', label: 'ispred zgrade' },
   },
   apartment: {
     eyebrow: 'Apartman',
-    title: 'Svetao, čist i skoro nov',
-    lead: 'Apartman na 1. spratu sa posebnim ulazom: dnevna soba sa kuhinjom, zvučno izolovana spavaća soba, kupatilo i dugačka natkrivena terasa.',
+    title: 'Doručak na terasi',
+    lead: 'Iz dnevne sobe izlazite na terasu sa stolom za četvoro u hladu. U spavaćoj sobi je bračni krevet, a u dnevnoj kauč na razvlačenje za decu.',
     showAll: (n: number) => `Pogledaj sve fotografije (${n})`,
-    includedTitle: 'Šta ima u apartmanu',
+    includedTitle: 'Oprema apartmana',
+    photos: 'Fotografije',
+    plan: 'Raspored',
+    planNote: 'Okvirna skica, nije u razmeri',
+    chooseRoom: 'Izaberite prostoriju da vidite fotografije.',
   },
   rooms: {
     living: {
       title: 'Dnevna soba',
-      text: 'Svetla dnevna soba sa ugaonom garniturom na razvlačenje za dvoje, Smart TV-om i izlazom na terasu.',
+      text: 'Ugaona garnitura se razvlači u krevet za dvoje. Kroz staklena vrata izlazite pravo na terasu.',
     },
     balcony: {
       title: 'Terasa',
-      text: 'Dugačka terasa sa tendom, stolom za četvoro, komarnicima i supermarketom odmah preko puta.',
+      text: 'Ispod tende je sto za četvoro. Supermarket je odmah preko puta.',
     },
     kitchen: {
       title: 'Kuhinja',
-      text: 'Opremljena kuhinja sa rernom, pločom, frižiderom sa zamrzivačem, aparatom za kafu, kuvalom i šankom za četvoro.',
+      text: 'Za šankom ima mesta za četvoro. Tu su i aparat za kafu, ploča za kuvanje, rerna i frižider sa zamrzivačem.',
     },
     bedroom: {
       title: 'Spavaća soba',
-      text: 'Udoban bračni krevet, ugradni orman i zvučno izolovani prozori koji zadržavaju buku napolju.',
+      text: 'U sobi su bračni krevet i ugradni orman. Prozori sa zvučnom izolacijom prigušuju buku sa ulice.',
     },
     bath: {
       title: 'Kupatilo',
-      text: 'Svetlo i jednostavno, sa tušem tipa kiša, prozorom, fenom, svežim peškirima i kozmetikom.',
+      text: 'Posle plaže prija osveženje pod tušem. Čekaju vas čisti peškiri, pribor za higijenu i fen.',
     },
   },
   photos: {
@@ -96,10 +100,10 @@ export const sr: Dictionary = {
   },
   hosts: {
     eyebrow: 'Vaši domaćini',
-    title: 'Porodično mesto o kom brine porodica',
+    title: 'Dobro došli kod nas',
     body: [
-      'Sami brinemo o apartmanu i održavamo ga besprekorno. Uvek smo tu da preporučimo plaže i taverne.',
-      'Direktnom rezervacijom dogovarate se direktno sa nama od prve poruke do odjave.',
+      'Naša porodica priprema apartman za vas. Od prve poruke do odlaska razgovarate direktno sa nama.',
+      'Pitajte nas koje su plaže pogodne za decu ili u kojoj taverni volimo da večeramo.',
     ],
     quote: 'Domaćini su divna porodica. Uz njih smo se osećali sigurno i kao kod kuće.',
     quoteBy: 'Kalina, Bugarska',
@@ -133,8 +137,8 @@ export const sr: Dictionary = {
   },
   book: {
     eyebrow: 'Direktna rezervacija',
-    title: 'Izaberite datume',
-    lead: 'Pišite nam za potvrdu termina i cenu. Bez provizije.',
+    title: 'Kada želite da dođete?',
+    lead: 'Izaberite datume dolaska i odlaska, pa nam pišite za cenu i raspoloživost. Bez naknade za rezervaciju.',
   },
   calendar: {
     title: 'Slobodni termini',
@@ -155,7 +159,7 @@ export const sr: Dictionary = {
     },
     requestNote: 'Datume označene sa „Pitajte nas“ potvrđujemo porukom.',
     errorTitle: 'Kalendar trenutno ne može da se učita.',
-    errorText: 'I dalje možete da izaberete datume i pošaljete nam poruku ili da proverite Booking.com.',
+    errorText: 'Datume nam možete poslati porukom.',
     day: {
       free: 'slobodno',
       request: 'pitajte nas',
@@ -199,7 +203,7 @@ export const sr: Dictionary = {
     counter: (i: number, n: number) => `${i} od ${n}`,
   },
   footer: {
-    tagline: 'Svetao, tih apartman 100 metara od plaže u Pefkohoriju, Halkidiki.',
+    tagline: 'Imate pitanje? Pišite nam i ako još niste izabrali datume.',
     contact: 'Kontakt',
     languages: 'Jezici',
     rights: 'Sva prava zadržana.',

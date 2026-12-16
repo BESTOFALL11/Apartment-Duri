@@ -1,0 +1,50 @@
+.plan-drawing {
+  position: relative;
+  width: min(100%, 37.5rem);
+  margin-block: 0.75rem;
+  container-type: inline-size;
+}
+
+.plan-drawing svg { width: 100%; color: var(--color-muted); }
+.plan-walls { stroke: var(--color-ink); }
+.furnishings { fill: var(--color-sand); stroke-width: 2; }
+.furnishings path { fill: none; }
+
+.plan-drawing button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: background-color 280ms ease;
+}
+
+.plan-drawing button span {
+  background: var(--color-surface);
+  border: 1px solid var(--color-sand-line);
+  box-shadow: var(--shadow-soft);
+  border-radius: 1rem;
+  padding: 0.42em 0.75em;
+  line-height: 1.25;
+  text-wrap: balance;
+  font-size: clamp(0.7rem, 3cqi, 0.9375rem);
+  font-weight: 650;
+  transition: color 220ms, background-color 220ms, transform 260ms var(--ease-glide);
+}
+
+.plan-drawing button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.plan-drawing button[aria-pressed="true"] span {
+  background: var(--color-aegean);
+  border-color: var(--color-aegean);
+  color: white;
+}
+
+@media (hover: hover) {
+  .plan-drawing button:hover span { transform: translateY(-2px); }
+}
+
+.plan-drawing button:active span { transform: scale(0.95); }

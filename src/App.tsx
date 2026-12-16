@@ -2,7 +2,6 @@ import React from 'react';
 import { useI18n } from './i18n/I18nProvider';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Facts from './components/Facts';
 import Apartment from './components/Apartment';
 import Hosts from './components/Hosts';
 import Reviews from './components/Reviews';
@@ -27,7 +26,6 @@ const App: React.FC = () => {
 
       <main id="main">
         <Hero />
-        <Facts />
         <Apartment />
         <Hosts />
         <Reviews />

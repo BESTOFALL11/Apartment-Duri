@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /* ── Dates: plain YYYY-MM-DD strings in local calendar time, no UTC shifts ── */
 
@@ -32,19 +32,48 @@ export const capitalize = (text: string, locale: string): string =>
 
 /* ── Scrolling ── */
 
+export const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
 /** Smooth scroll that accounts for the fixed header and survives mobile menu closing. */
 export function scrollToSection(id: string, delayMs = 0, headerOffset = 72): void {
   const run = () => {
     const el = document.getElementById(id);
     if (!el) return;
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
-    window.scrollTo({ top, behavior: 'smooth' });
+    window.scrollTo({ top, behavior: scrollBehavior() });
   };
   if (delayMs > 0) window.setTimeout(run, delayMs);
   else run();
 }
 
 /* ── Visibility ── */
+
+/** Keep the last view only while its CSS exit transition runs. Focus is released immediately. */
+export function useExitTransition<T>(value: T | null) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [last, setLast] = useState(value);
+
+  useLayoutEffect(() => {
+    if (value !== null) {
+      setLast(value);
+      return;
+    }
+    if (last === null) return;
+    const transitions = ref.current?.getAnimations?.() ?? [];
+    if (!transitions.length) {
+      setLast(null);
+      return;
+    }
+    let cancelled = false;
+    Promise.allSettled(transitions.map((animation) => animation.finished)).then(() => {
+      if (!cancelled) setLast(null);
+    });
+    return () => { cancelled = true; };
+  }, [value, last]);
+
+  return [ref, value ?? last] as const;
+}
 
 /** True once (or while, with once=false) the element is on screen. */
 export function useInView<T extends Element>(
