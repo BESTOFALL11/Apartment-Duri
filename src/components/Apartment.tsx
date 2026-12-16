@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { Images, PanelsTopLeft } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
-import { AMENITIES, MOSAIC, PHOTOS, type PhotoId, type RoomId } from '../data';
+import { AMENITIES, PHOTOS, ROOM_COVERS, type RoomId } from '../data';
 import { Reveal, SectionHeading, ViewSwitch } from './ui';
 import Lightbox from './Lightbox';
 import FloorPlan from './FloorPlan';
-
-const indexOf = (id: PhotoId) => PHOTOS.findIndex((p) => p.id === id);
 
 const Apartment: React.FC = () => {
   const { t } = useI18n();
@@ -34,54 +32,45 @@ const Apartment: React.FC = () => {
           />
         </div>
 
-        <Reveal className="apartment-views mt-6 md:mt-9">
-          {view === 'plan' ? (
-            <FloorPlan onOpenRoom={setGalleryRoom} />
-          ) : (
-            <div className="relative">
-              <div className="room-mosaic grid grid-cols-2 gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:h-[36rem] md:grid-cols-4 md:grid-rows-2">
-                {MOSAIC.map((id, i) => {
-                  const photo = PHOTOS[indexOf(id)];
-                  const big = i === 0;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setGalleryRoom(photo.room)}
-                      className={`group relative overflow-hidden bg-sand-soft text-left cursor-zoom-in ${
-                        big ? 'col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto' : 'aspect-[4/3] md:aspect-auto'
-                      }`}
-                    >
-                      <img
-                        src={big ? photo.src : photo.smSrc}
-                        srcSet={`${photo.smSrc} 720w, ${photo.src} 1280w`}
-                        sizes={big ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'}
-                        alt={t.photos[id]}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-night/50 px-2.5 py-1 text-[0.72rem] font-medium tracking-wide text-white/95 backdrop-blur-sm sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-xs"
-                      >
-                        {t.rooms[photo.room].title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setGalleryRoom('living')}
-                className="absolute bottom-3 right-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-surface/95 px-3.5 py-2.5 text-[0.82rem] font-semibold text-ink shadow-soft backdrop-blur transition-colors hover:bg-surface sm:bottom-5 sm:right-5 sm:px-4 sm:text-sm cursor-pointer"
-              >
-                <Images size={16} aria-hidden="true" className="shrink-0" />
-                <span>{t.apartment.showAll(PHOTOS.length)}</span>
-              </button>
+        <Reveal className="apartment-views mt-6 grid min-w-0 md:mt-9 md:min-h-[36rem]">
+          <div className="room-photos relative [grid-area:1/1]" inert={view !== 'photos'}>
+            <div className="room-mosaic absolute inset-0 grid grid-cols-2 grid-rows-[2fr_1fr_1fr] gap-2 overflow-hidden rounded-[1.75rem] sm:gap-3 md:grid-cols-4 md:grid-rows-2">
+              {ROOM_COVERS.map(({ id, room, image }, i) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setGalleryRoom(room)}
+                  className={`group relative cursor-zoom-in overflow-hidden bg-sand-soft text-left ${
+                    i === 0 ? 'col-span-2 md:row-span-2' : ''
+                  }`}
+                >
+                  <img
+                    {...image}
+                    alt={t.photos[id]}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-night/50 px-2.5 py-1 text-[0.72rem] font-medium tracking-wide text-white/95 backdrop-blur-sm sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-xs"
+                  >
+                    {t.rooms[room].title}
+                  </span>
+                </button>
+              ))}
             </div>
-          )}
+
+            <button
+              type="button"
+              onClick={() => setGalleryRoom('living')}
+              className="absolute right-3 bottom-[calc(50%+1.25rem)] inline-flex min-h-11 max-w-[calc(100%-1.5rem)] cursor-pointer items-center gap-2 rounded-full bg-surface/95 px-3.5 py-2.5 text-[0.82rem] font-semibold text-ink shadow-soft backdrop-blur transition-colors hover:bg-surface sm:right-5 sm:bottom-[calc(50%+2rem)] sm:px-4 sm:text-sm md:bottom-5"
+            >
+              <Images size={16} aria-hidden="true" className="shrink-0" />
+              <span>{t.apartment.showAll(PHOTOS.length)}</span>
+            </button>
+          </div>
+          <FloorPlan active={view === 'plan'} onOpenRoom={setGalleryRoom} />
         </Reveal>
 
         {/* What's in the apartment — balanced 2/3/4-column grid below the photos */}

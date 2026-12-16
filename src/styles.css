@@ -107,6 +107,13 @@
   #location iframe { filter: brightness(0.78) saturate(0.85); }
 }
 
+/* Google adds a compact “Open in Maps” link after a tap on narrow embeds.
+   Frame that strip above the viewport, keeping the pin, controls and credits visible. */
+.map-viewport { container-type: inline-size; }
+@container (width < 400px) {
+  .map-viewport > iframe { height: calc(100% + 48px); }
+}
+
 .menu-mark, .menu-mark::before, .menu-mark::after, .menu-mark span {
   display: block;
   width: 1.2rem;
@@ -167,6 +174,12 @@
 }
 
 .view-switch[data-second="true"]::before { transform: translateX(100%); }
+
+@media (width < 64rem) {
+  .room-strip {
+    mask-image: linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent);
+  }
+}
 
 .view-switch button {
   display: flex;
@@ -368,38 +381,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Uncover the rooms in reading order, once the mosaic is actually on screen. */
-  .apartment-views.reveal { transform: none; transition: opacity 240ms ease; }
-  .room-mosaic > button:nth-child(2) { --room-delay: 70ms; }
-  .room-mosaic > button:nth-child(3) { --room-delay: 130ms; }
-  .room-mosaic > button:nth-child(4) { --room-delay: 190ms; }
-  .room-mosaic > button:nth-child(5) { --room-delay: 250ms; }
-
-  .is-shown .room-mosaic > button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--color-sand-soft);
-    transform: translateY(-101%);
-    animation: uncover-room 640ms var(--ease-glide) var(--room-delay, 0ms) backwards;
-  }
-  .is-shown .room-mosaic > button:focus-visible::after { animation: none; }
-  .is-shown .room-mosaic img {
-    animation: settle-room 960ms var(--ease-glide) var(--room-delay, 0ms) backwards;
-  }
-  .is-shown .room-mosaic + button:not(:focus-visible) {
-    animation: change-view 400ms var(--ease-glide) 340ms backwards;
-  }
+  .apartment-views.reveal { transform: none; transition: opacity 320ms ease; }
   .photo-zoom.overlay-motion[inert] { transition: opacity 210ms ease 70ms; }
-
-  @keyframes uncover-room {
-    from { transform: translateY(0); }
-  }
-  @keyframes settle-room {
-    from { transform: scale(1.07); }
-    to { transform: none; }
-  }
 }
 
 .no-scrollbar {

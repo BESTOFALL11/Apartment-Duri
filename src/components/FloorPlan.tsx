@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { PHOTOS, type RoomId } from '../data';
+import { ROOM_COVERS, type RoomId } from '../data';
 import { useI18n } from '../i18n/I18nProvider';
 import './floor-plan.css';
 
@@ -71,15 +71,16 @@ const RoomDrawing = () => (
   </svg>
 );
 
-const FloorPlan: React.FC<{ onOpenRoom: (room: RoomId) => void }> = ({ onOpenRoom }) => {
+const FloorPlan: React.FC<{ active: boolean; onOpenRoom: (room: RoomId) => void }> = ({ active, onOpenRoom }) => {
   const { t } = useI18n();
   const [room, setRoom] = useState<RoomId>('living');
-  const photos = PHOTOS.filter((photo) => photo.room === room);
-  const cover = photos[0];
 
   return (
-    <div className="view-enter grid overflow-hidden rounded-[1.75rem] border border-sand-line bg-surface md:grid-cols-[1.35fr_1fr]">
-      <div className="flex flex-col items-center justify-center bg-sand-soft px-2 py-5 sm:px-5 sm:py-7">
+    <div
+      inert={!active}
+      className="floor-plan relative grid min-w-0 overflow-hidden rounded-[1.75rem] border border-sand-line bg-surface [grid-area:1/1] md:grid-cols-[1.35fr_1fr]"
+    >
+      <div className="flex flex-col items-center justify-center bg-sand-soft px-2 py-2.5 sm:px-5 sm:py-7">
         <p className="text-center text-sm font-medium text-muted">
           <strong className="mr-2 font-serif text-lg text-ink">{t.facts.area.value}</strong>
           {t.apartment.planNote}
@@ -107,22 +108,31 @@ const FloorPlan: React.FC<{ onOpenRoom: (room: RoomId) => void }> = ({ onOpenRoo
           className="group flex grow cursor-zoom-in flex-col text-left"
           onClick={() => onOpenRoom(room)}
         >
-          <span className="relative min-h-40 w-full grow overflow-hidden sm:min-h-64">
-            <img
-              key={cover.id}
-              src={cover.smSrc}
-              alt={t.photos[cover.id]}
-              className="view-enter absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+          <span className="plan-covers relative min-h-[clamp(8rem,32vw,10rem)] w-full grow overflow-hidden sm:min-h-64">
+            {ROOM_COVERS.map(({ id, room: name, image }) => (
+              <img
+                key={id}
+                {...image}
+                alt={t.photos[id]}
+                aria-hidden={room !== name}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
+            ))}
           </span>
-          <span key={room} className="view-enter block w-full p-5 sm:p-7">
-            <span className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-serif text-xl font-medium sm:text-2xl">{t.rooms[room].title}</span>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                {t.photosCount(photos.length)} <ArrowUpRight size={16} aria-hidden="true" />
+          <span className="plan-captions grid w-full p-3.5 sm:p-7">
+            {ROOM_COVERS.map(({ room: name, count }) => (
+              <span key={name} aria-hidden={room !== name} className="[grid-area:1/1]">
+                <span className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-serif text-xl font-medium sm:text-2xl">{t.rooms[name].title}</span>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                    {t.photosCount(count)} <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted sm:text-base">{t.rooms[name].text}</span>
               </span>
-            </span>
-            <span className="mt-2 block text-sm leading-relaxed text-muted sm:text-base">{t.rooms[room].text}</span>
+            ))}
           </span>
         </button>
       </div>

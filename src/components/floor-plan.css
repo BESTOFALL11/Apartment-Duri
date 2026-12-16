@@ -1,8 +1,43 @@
+/* The two views share one frame. Only the opaque upper layer dissolves, so the
+   photos stay at full brightness behind it even when the switch is reversed. */
+.apartment-views {
+  --view-duration: 340ms;
+}
+.room-photos[inert] {
+  visibility: hidden;
+  transition: visibility 0s var(--view-duration);
+}
+.floor-plan {
+  transition: opacity var(--view-duration) cubic-bezier(0.3, 0, 0.2, 1), visibility var(--view-duration);
+}
+
+.floor-plan[inert],
+.plan-covers img[aria-hidden="true"],
+.plan-captions > [aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.plan-covers img {
+  transition: opacity 320ms ease, visibility 320ms;
+}
+
+/* Reserve the tallest caption. Fade out the old words before the new ones appear. */
+.plan-captions > span {
+  transition: opacity 180ms ease 100ms, visibility 180ms;
+}
+.plan-captions > [aria-hidden="true"] {
+  transition: opacity 100ms ease, visibility 100ms;
+}
+
 .plan-drawing {
   position: relative;
   width: min(100%, 37.5rem);
   margin-block: 0.75rem;
   container-type: inline-size;
+}
+@media (width < 40rem) {
+  .plan-drawing { margin-block: 0.375rem; }
 }
 
 .plan-drawing svg { width: 100%; color: var(--color-muted); }
@@ -51,13 +86,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* The longest continuous wall is 687 drawing units. Each new subpath restarts the stroke. */
-  .plan-walls {
+  .floor-plan:not([inert]) .plan-walls {
     stroke-dasharray: 700;
     animation: draw-plan 850ms var(--ease-glide) backwards;
   }
 
-  .plan-drawing .furnishings { animation: furnish 520ms ease-out 180ms backwards; }
-  .plan-drawing button[aria-pressed="true"] span { animation: mark-room 420ms var(--ease-glide); }
+  .floor-plan:not([inert]) .furnishings { animation: furnish 520ms ease-out 180ms backwards; }
+  .floor-plan:not([inert]) .plan-drawing button[aria-pressed="true"] span { animation: mark-room 420ms var(--ease-glide); }
 
   @keyframes draw-plan {
     from { stroke-dashoffset: 700; }

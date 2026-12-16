@@ -28,8 +28,6 @@ const Location: React.FC = () => {
   const { t, lang } = useI18n();
   const [showEntrance, setShowEntrance] = useState(false);
   const [mapType, setMapType] = useState<'k' | 'm'>('k');
-  // Pinning by coordinates (not by place name) keeps Google's "Open in Maps" card off the map;
-  // the toolbar above already links to the listing.
   const mapSrc = `https://maps.google.com/maps?q=${COORDS.lat},${COORDS.lon}&hl=${lang}&t=${mapType}&z=17&ie=UTF8&output=embed`;
 
   return (
@@ -73,15 +71,16 @@ const Location: React.FC = () => {
                 </a>
               </div>
 
-              <iframe
-                key={`${lang}-${mapType}`}
-                title={t.location.mapTitle}
-                src={mapSrc}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="view-enter h-72 w-full grow border-0 sm:h-96 lg:h-80"
-              />
+              <div key={`${lang}-${mapType}`} className="map-viewport view-enter relative h-80 grow overflow-clip sm:h-96 lg:h-80">
+                <iframe
+                  title={t.location.mapTitle}
+                  src={mapSrc}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="absolute inset-x-0 bottom-0 h-full w-full border-0"
+                />
+              </div>
             </div>
           </Reveal>
 

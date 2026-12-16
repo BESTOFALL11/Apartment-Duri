@@ -103,8 +103,21 @@ export const PHOTOS: Photo[] = [
   photo('bath3', 'bath', 'Bathroom1'),
 ];
 
-/** The five photos in the big grid, first one is the large tile. */
-export const MOSAIC: PhotoId[] = ['living1', 'balcony1', 'kitchen1', 'bedroom1', 'bath1'];
+/** Both the mosaic and the plan use the same responsive image for each room. */
+export const ROOM_COVERS = ROOM_ORDER.map((room, index) => {
+  const photos = PHOTOS.filter((photo) => photo.room === room);
+  const cover = photos[0];
+  return {
+    room,
+    id: cover.id,
+    count: photos.length,
+    image: {
+      src: index === 0 ? cover.src : cover.smSrc,
+      srcSet: `${cover.smSrc} 720w, ${cover.src} 1280w`,
+      sizes: index === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw',
+    },
+  };
+});
 
 export const ENTRANCE_PHOTO = {
   src: asset('images/Outside1.webp'),
